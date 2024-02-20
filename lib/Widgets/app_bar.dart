@@ -6,6 +6,7 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget{
    final Color color;
    final String image;
    final Icon icon;
+   
   AppBar2(
     {
     Key? key,
@@ -26,7 +27,7 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget{
           return InkWell(
             onTap: (){Scaffold.of(context).openDrawer();},
             child: CircleAvatar(
-              backgroundColor: Colors.white,
+              backgroundColor: Color.fromARGB(255, 255, 255, 255),
               backgroundImage:  AssetImage(image),
               radius: 50,
             ),
@@ -35,7 +36,7 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget{
       ),
       toolbarHeight: 60,
       backgroundColor: color,
-      elevation: 10,
+      elevation: 0,
       actions: [
         IconButton(
           onPressed: (){},

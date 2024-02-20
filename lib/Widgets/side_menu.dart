@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/views/Widgets/list_tile.dart';
+import 'package:gestion_patients_flutter/Widgets/list_tile.dart';
 
 class SideMenu extends StatelessWidget{
 
@@ -34,10 +34,11 @@ class SideMenu extends StatelessWidget{
               decoration: BoxDecoration(
                 color: headerColor,
               ),
-              height: 230,
+              height: 225,
               child: InkWell(
                 onTap: (){},
                 child:DrawerHeader(
+                 margin:const EdgeInsets.all(0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

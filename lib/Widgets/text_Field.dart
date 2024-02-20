@@ -1,0 +1,446 @@
+import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
+import 'package:gestion_patients_flutter/util/Input_validation.dart';
+import 'package:get/get.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+
+// ignore: must_be_immutable
+class CustomTextField extends StatelessWidget  {
+
+  final InputValidation inputValidation=InputValidation();
+  final TextEditingController? controller;
+  final Color textColor;
+  TextInputType? keyboardType;
+  late bool? obscureText;
+  String? hintText;
+  Icon? prefixIcon;
+  Icon? suffixIcon;
+  final CustomFieldType? type;
+  
+  CustomTextField.nom({
+    Key? key,
+    required this.controller,
+    this.keyboardType,
+    this.obscureText ,
+    this.hintText ,
+    this.prefixIcon ,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.lastName,
+  }) : super(key: key);
+
+    CustomTextField.prenom({
+    Key? key,
+    required this.controller,
+    this.keyboardType,
+    this.obscureText ,
+    this.hintText ,
+    this.prefixIcon ,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.firstName,
+  }) : super(key: key);
+
+  CustomTextField.cin({
+    Key? key,
+    required this.controller,
+    this.keyboardType,
+    this.obscureText ,
+    this.hintText ,
+    this.prefixIcon ,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.cin,
+  }) : super(key: key);
+
+  CustomTextField.email({
+    Key? key,
+    required this.controller,
+    this.keyboardType,
+    this.obscureText ,
+    this.hintText ,
+    this.prefixIcon ,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.email,
+  }) : super(key: key);
+
+  CustomTextField.number({
+    Key? key,
+    required this.controller,
+    this.keyboardType ,
+    this.obscureText,
+    this.hintText ,
+    this.prefixIcon ,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.number,
+  }) : super(key: key);
+
+  CustomTextField.password({
+    Key? key,
+    required this.controller,
+    this.keyboardType,
+    this.obscureText = true,
+    this.hintText ,
+    this.prefixIcon,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.password,
+  }) : super(key: key);
+
+  CustomTextField.phone({
+    Key? key,
+    required this.controller,
+    this.keyboardType ,
+    this.obscureText,
+    this.hintText ,
+    this.prefixIcon ,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.phone,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    switch (type) {
+      case CustomFieldType.firstName:
+        return TextFormField(
+          validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return InputValidation.isValidFirstName(value);
+                },
+          controller: controller,
+          keyboardType: TextInputType.number,
+          obscureText: false,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            filled: false,
+            labelText:  "Enter your first name",
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            prefixIcon: prefixIcon,
+            
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );  
+      case CustomFieldType.lastName:
+        return TextFormField(
+          validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return InputValidation.isValidLastName(value);
+                },
+          controller: controller,
+          keyboardType: TextInputType.number,
+          obscureText: false,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            filled: false,
+            labelText:  "Enter your last name",
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            prefixIcon: prefixIcon,
+            
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );  
+      case CustomFieldType.cin:
+        return TextFormField(
+          validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return InputValidation.isValidCin(value);
+                },
+          controller: controller,
+          keyboardType: TextInputType.number,
+          obscureText: false,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            filled: false,
+            labelText:  "Enter your cin",
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            prefixIcon: prefixIcon,
+            
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );  
+      //------------------------------ 
+      case CustomFieldType.number:
+        return TextFormField(
+          validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return null;
+                },
+          controller: controller,
+          keyboardType: TextInputType.number,
+          obscureText: false,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            filled: false,
+            labelText:  "Enter the number",
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            prefixIcon: prefixIcon,
+            
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );
+      //------------------------------ 
+      case CustomFieldType.email:
+       
+         return TextFormField(
+          validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return InputValidation.isValidEmail(value);
+                },
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          controller: controller,
+          keyboardType:  TextInputType.emailAddress,
+          obscureText: false,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            filled: false,
+            labelText:  "Email",
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            prefixIcon: const Icon(Icons.email_sharp),
+            
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );
+
+      //------------------------------ 
+      case CustomFieldType.password:
+      
+        return GetBuilder<TextFieldController>(
+        builder: (textFieldController) {
+          return TextFormField(
+              validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return InputValidation.isValidPassword(value);
+                },
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+
+            controller: controller,
+            keyboardType: TextInputType.multiline,
+            obscureText: textFieldController.obscureText,
+            style: const TextStyle(
+              color: Colors.white70,
+            ),
+            decoration: InputDecoration(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+              filled: false,
+              labelText: "Password",
+              labelStyle: const TextStyle(
+                fontSize: 14.0,
+                color: Colors.grey,
+              ),
+              prefixIcon: const Icon(Icons.lock_sharp),
+              suffixIcon: IconButton(
+                onPressed: textFieldController.toggle,
+                icon: textFieldController.switchVisibilityIcon(),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: Colors.grey,
+                  width: 1.0,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: Colors.deepPurple,
+                  width: 2.0,
+                ),
+              ),
+            ),
+          );
+        },
+      );
+
+      //------------------------------         
+      case CustomFieldType.text:
+        return TextFormField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          obscureText: false,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            filled: false,
+            labelText:  hintText,
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            prefixIcon: prefixIcon,
+            
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );
+
+      //------------------------------ 
+      default:
+        return IntlPhoneField(
+          initialCountryCode: 'MA',
+          controller: controller,
+          keyboardType: TextInputType.phone,
+          style: const TextStyle(
+            color: Colors.white70,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+            labelText: "PHONE NUMBER",
+            labelStyle: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.grey,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.grey,
+                width: 1.0,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(
+                color: Colors.deepPurple,
+                width: 2.0,
+              ),
+            ),
+          ),
+        );
+    }
+   
+  }
+}
+
+enum CustomFieldType {
+  email,
+  phone,
+  password,
+  text,
+  cin,
+  firstName,
+  lastName,
+  number
+}

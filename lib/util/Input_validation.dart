@@ -1,0 +1,46 @@
+
+ class  InputValidation {
+
+  //**** Input Validation */
+  static String? isValidEmail(String email) {
+    
+    final RegExp regex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z]{2,})+$',);
+    if(!regex.hasMatch(email)) return"Adresse e-mail invalide";
+    return null;
+
+  }
+
+  static String? isValidPassword(String pasword) {
+    
+    final RegExp regex = RegExp(r'^[a-zA-Z0-9._%+-@#]{9,15}$',);
+    if(!regex.hasMatch(pasword)) return"Mot de passe invalide";
+    return null;
+    
+  }
+
+  static String? isValidLastName(String lastName) {
+    
+    final RegExp regex = RegExp(r'^[a-zA-z ]{3,25}$$',);
+    if(!regex.hasMatch(lastName)) return"Nom invalide";
+    return null;
+    
+  }
+
+  static String? isValidFirstName(String firstName) {
+    
+    final RegExp regex = RegExp(r'^[a-zA-z]{3,18}$$',);
+    if(!regex.hasMatch(firstName)) return"Prenom invalide";
+    return null;
+    
+  }
+
+  static String? isValidCin(String cin) {
+    
+    final RegExp regex = RegExp(r'^[A-z][0-9]{6}$$',);
+    final RegExp regex2 = RegExp(r'^[A-z]{2}[0-9]{5}$$',);
+    if(!regex.hasMatch(cin) && !regex2.hasMatch(cin)) return"Prenom invalide";
+    return null;
+    
+  }
+
+}
