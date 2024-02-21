@@ -26,10 +26,14 @@ class LangugeSheet  {
                   return ListView.builder(
                     itemCount: contoller.languges.length,
                     itemBuilder: (context, index) {
-                      return ListTile2(
+                      return ListTile(
                           tileColor: Colors.transparent, 
                           textColor: const Color.fromARGB(201, 255, 255, 255), 
-                          title: contoller.languges[index], 
+                          titleTextStyle:const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          title: Text(contoller.languges[index],), 
                           onTap: (){
                             //badal langue dial l'app hna a yassin :)
                             /*test*/print(contoller.languges[index]);
