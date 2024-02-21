@@ -65,7 +65,7 @@ class SignUpScreen extends StatelessWidget {
                 [
                   const Center(
                     child: Text(
-                      "Veuillez Saisir vous information",
+                      "Veuillez Saisir vos information",
                       style: TextStyle(
                         color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
