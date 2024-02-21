@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/util/Input_validation.dart';
 import 'package:get/get.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
 
 // ignore: must_be_immutable
 class CustomTextField extends StatelessWidget  {
