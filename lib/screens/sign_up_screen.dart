@@ -81,16 +81,16 @@ class SignUpScreen extends StatelessWidget {
                     children: 
                     [
                       Expanded(
-                        //nom----------------------
-                        child: CustomTextField.nom(
+                        //prnom-----------------------/
+                        child: CustomTextField.prenom(
                           controller: null,
                           textColor: Colors.white,
                         )
                       ),
-                      const SizedBox(width: 10,),             
+                      const SizedBox(width: 10,),   
                       Expanded(
-                        //prnom-----------------------/
-                        child: CustomTextField.prenom(
+                        //nom----------------------
+                        child: CustomTextField.nom(
                           controller: null,
                           textColor: Colors.white,
                         )
@@ -117,7 +117,7 @@ class SignUpScreen extends StatelessWidget {
                   ),
                   //mot de passe ------------/
                   const SizedBox(height: 15,),
-                  CustomTextField.password(
+                  CustomTextField.comfirmPassword(
                     textColor: Colors.white,
                     controller: null,
                   ),

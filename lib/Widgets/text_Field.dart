@@ -81,12 +81,24 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText = true,
+    this.obscureText ,
     this.hintText ,
     this.prefixIcon,
     this.suffixIcon,
     required this.textColor,
     this.type = CustomFieldType.password,
+  }) : super(key: key);
+
+   CustomTextField.comfirmPassword({
+    Key? key,
+    required this.controller,
+    this.keyboardType,
+    this.obscureText ,
+    this.hintText ,
+    this.prefixIcon,
+    this.suffixIcon,
+    required this.textColor,
+    this.type = CustomFieldType.cofirmPassword,
   }) : super(key: key);
 
   CustomTextField.phone({
@@ -167,7 +179,6 @@ class CustomTextField extends StatelessWidget  {
               color: Colors.grey,
             ),
             prefixIcon:const Icon(Icons.account_box_sharp),
-            
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(
@@ -396,42 +407,91 @@ class CustomTextField extends StatelessWidget  {
         );
 
       //------------------------------ 
-      default:
-        return IntlPhoneField(
-          
-          initialCountryCode: 'MA',
-          controller: controller,
-          keyboardType: TextInputType.phone,
-          style: const TextStyle(
-            color: Colors.white70,
-          ),
-          decoration: InputDecoration(
-            
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-        
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
+      case CustomFieldType.phone:
+        return  TextFormField(
+            validator: (value) {
+                  if (value==null||value.isEmpty) {
+                    return "Ce champ est vide";
+                  } 
+                  return InputValidation.isValidPhoneNumber(value);
+                  },
+            controller: controller,
+            keyboardType: TextInputType.number,
+            obscureText: false,
+            style: const TextStyle(
+              color: Colors.white70,
             ),
-            border: OutlineInputBorder(
-              
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
+            decoration: InputDecoration(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+              filled: false,
+              labelText:  "Numero",
+              labelStyle: const TextStyle(
+                fontSize: 14.0,
                 color: Colors.grey,
-                width: 1.0,
+              ),
+              prefixIcon:const Icon(Icons.phone),
+              
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: Colors.grey,
+                  width: 1.0,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: Colors.deepPurple,
+                  width: 2.0,
+                ),
               ),
             ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
+          );
+      default :
+        return GetBuilder<TextFieldController>(
+        builder: (textFieldController) {
+          return TextFormField(
+              validator: (value) {
+                if (value==null||value.isEmpty) {
+                  return "Ce champ est vide";
+                } 
+                return InputValidation.isValidPassword(value);
+                },
+            controller: controller,
+            keyboardType: TextInputType.multiline,
+            obscureText: true,
+            style: const TextStyle(
+              color: Colors.white70,
+            ),
+            decoration: InputDecoration(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+              filled: false,
+              labelText: "Password",
+              labelStyle: const TextStyle(
+                fontSize: 14.0,
+                color: Colors.grey,
+              ),
+              prefixIcon: const Icon(Icons.lock_sharp),
+             
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: Colors.grey,
+                  width: 1.0,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                  color: Colors.deepPurple,
+                  width: 2.0,
+                ),
               ),
             ),
-          ),
-        );
+          );
+        },
+      );
     }
-   
   }
 }
 
@@ -439,6 +499,7 @@ enum CustomFieldType {
   email,
   phone,
   password,
+  cofirmPassword,
   text,
   cin,
   firstName,

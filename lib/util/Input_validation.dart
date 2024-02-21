@@ -20,7 +20,7 @@
 
   static String? isValidLastName(String lastName) {
     
-    final RegExp regex = RegExp(r'^[a-zA-z ]{3,25}$$',);
+    final RegExp regex = RegExp(r'^[a-zA-z ]{3,25}$',);
     if(!regex.hasMatch(lastName)) return"Nom invalide";
     return null;
     
@@ -28,7 +28,7 @@
 
   static String? isValidFirstName(String firstName) {
     
-    final RegExp regex = RegExp(r'^[a-zA-z]{3,18}$$',);
+    final RegExp regex = RegExp(r'^[a-zA-z]{3,18}$',);
     if(!regex.hasMatch(firstName)) return"Prenom invalide";
     return null;
     
@@ -37,10 +37,18 @@
   static String? isValidCin(String cin) {
     
     final RegExp regex = RegExp(r'^[A-z][0-9]{6}$$',);
-    final RegExp regex2 = RegExp(r'^[A-z]{2}[0-9]{5}$$',);
+    final RegExp regex2 = RegExp(r'^[A-z]{2}[0-9]{5}$',);
     if(!regex.hasMatch(cin) && !regex2.hasMatch(cin)) return"Prenom invalide";
     return null;
     
   }
 
+    static String? isValidPhoneNumber(String cin) {
+    
+    final RegExp regex = RegExp(r'^^0[67][0-9]{8}$$',);
+  
+    if(!regex.hasMatch(cin)) return"Numero invalide";
+    return null;
+    
+  }
 }
