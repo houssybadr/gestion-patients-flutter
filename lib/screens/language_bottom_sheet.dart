@@ -1,0 +1,53 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/Widgets/list_tile.dart';
+import 'package:gestion_patients_flutter/controllers/language_controller.dart';
+import 'package:get/get.dart';
+
+class LangugeSheet  {
+  
+
+  static void up(BuildContext context){
+    showModalBottomSheet(
+        context: context, 
+        builder: (BuildContext context){
+          return Container(
+            height: MediaQuery.of(context).size.height * 0.25,
+            decoration:const BoxDecoration(
+              color:Color.fromARGB(255, 29, 29, 29),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+            ),
+            child: Padding(
+              padding:const EdgeInsets.all(8),
+              child: GetBuilder<LanguageController>(
+                builder: (contoller) {
+                  return ListView.builder(
+                    itemCount: contoller.languges.length,
+                    itemBuilder: (context, index) {
+                      return ListTile2(
+                          tileColor: Colors.transparent, 
+                          textColor: const Color.fromARGB(201, 255, 255, 255), 
+                          title: contoller.languges[index], 
+                          onTap: (){
+                            //badal langue dial l'app hna a yassin :)
+                            /*test*/print(contoller.languges[index]);
+                            Navigator.pop(context);
+                          }
+                        );
+                    },
+                  );
+                }
+              ),
+            ),
+          );
+        }
+    );
+  }
+  
+ 
+  
+}

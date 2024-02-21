@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
+import 'package:gestion_patients_flutter/screens/language_bottom_sheet.dart';
 import 'package:get/get.dart';
 
 import 'reset_passwor.dart';
@@ -16,11 +19,28 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor:const  Color.fromARGB(255, 29, 29, 29),
       body:Padding(
-        padding:const  EdgeInsets.all(30.0),
+        padding:const  EdgeInsets.symmetric(horizontal: 30.0,vertical: 20),
         child: ListView(
           children: 
            [
+            Row(
+              children:
+              [
+                Expanded(
+                  child: Container()
+                ) ,
+                IconButton(
+                  onPressed: (){LangugeSheet.up(context);},
+                  icon: const Icon(Icons.language_sharp),
+                  iconSize: 30,
+                  color: Colors.grey,
+                )
+              ],
+            ),
+            
+            const SizedBox(height:20),
             const Column(
+
               children: [
                  Row(
                   children :
@@ -128,4 +148,38 @@ class LoginScreen extends StatelessWidget {
       ) ,
     );
   }
+  void showLanguageSelection(BuildContext context) {
+    final List<String> languages = ['English', 'French', 'العربية']; // Liste des langues prises en charge
+
+    // Afficher le menu de sélection de langue
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),   
+             color: const  Color.fromARGB(255, 29, 29, 29),
+
+          ),
+          height: min(200, MediaQuery.of(context).size.height * 0.5),
+          child: ListView.builder(
+            
+            itemCount: languages.length,
+            itemBuilder: (BuildContext context, int index) {
+              return ListTile(
+                title: Text(languages[index],style:const TextStyle(color: Colors.white),),
+                onTap: () {
+                  
+                  Navigator.pop(context); 
+                },
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
 }
+
+  
+

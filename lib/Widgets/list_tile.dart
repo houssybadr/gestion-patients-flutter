@@ -4,8 +4,8 @@ class ListTile2 extends StatelessWidget{
 
   final Color tileColor;
   final Color textColor;
-  final Color iconColor; 
-  final Icon icon;
+  final Color? iconColor; 
+  final Icon? icon;
   final String title;
   final VoidCallback onTap;
 
@@ -13,8 +13,8 @@ class ListTile2 extends StatelessWidget{
     {
     required this.tileColor,
     required this.textColor,
-    required this.iconColor,
-    required this.icon,
+    this.iconColor,
+    this.icon,
     required this.title,
     required this.onTap,
     super.key, 
