@@ -34,8 +34,7 @@ class LangugeSheet  {
                           ),
                           title: Text(contoller.languges[index],), 
                           onTap: (){
-                            //badal langue dial l'app hna a yassin :)
-                            /*test*/print(contoller.languges[index]);
+                            contoller.choosedLanguage=contoller.languges[index];
                             Navigator.pop(context);
                           }
                         );

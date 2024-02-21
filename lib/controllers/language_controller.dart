@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_getters_setters
+
 import 'package:get/get.dart';
 
 
@@ -7,6 +9,6 @@ class LanguageController extends GetxController{
 
   String _choosedLanguage='';
   
-  void set (String choosedLanguage)=> _choosedLanguage=choosedLanguage;
+  set choosedLanguage(String choosedLanguage )=> _choosedLanguage=choosedLanguage;
   String get choosedLanguage=>_choosedLanguage;
 }
