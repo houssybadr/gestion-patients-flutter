@@ -113,7 +113,7 @@ class CustomTextField extends StatelessWidget  {
                 return InputValidation.isValidFirstName(value);
                 },
           controller: controller,
-          keyboardType: TextInputType.number,
+          keyboardType: TextInputType.text,
           obscureText: false,
           style: const TextStyle(
             color: Colors.white70,
@@ -121,12 +121,12 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Enter your first name",
+            labelText:  "Prenom",
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
             ),
-            prefixIcon: prefixIcon,
+            prefixIcon:const Icon(Icons.account_box_sharp),
             
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -153,7 +153,7 @@ class CustomTextField extends StatelessWidget  {
                 return InputValidation.isValidLastName(value);
                 },
           controller: controller,
-          keyboardType: TextInputType.number,
+          keyboardType: TextInputType.text,
           obscureText: false,
           style: const TextStyle(
             color: Colors.white70,
@@ -161,12 +161,12 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Enter your last name",
+            labelText:  "Nom",
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
             ),
-            prefixIcon: prefixIcon,
+            prefixIcon:const Icon(Icons.account_box_sharp),
             
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -275,7 +275,6 @@ class CustomTextField extends StatelessWidget  {
                 } 
                 return InputValidation.isValidEmail(value);
                 },
-          autovalidateMode: AutovalidateMode.onUserInteraction,
           controller: controller,
           keyboardType:  TextInputType.emailAddress,
           obscureText: false,
@@ -321,7 +320,6 @@ class CustomTextField extends StatelessWidget  {
                 } 
                 return InputValidation.isValidPassword(value);
                 },
-          autovalidateMode: AutovalidateMode.onUserInteraction,
 
             controller: controller,
             keyboardType: TextInputType.multiline,
@@ -400,6 +398,7 @@ class CustomTextField extends StatelessWidget  {
       //------------------------------ 
       default:
         return IntlPhoneField(
+          
           initialCountryCode: 'MA',
           controller: controller,
           keyboardType: TextInputType.phone,
@@ -407,13 +406,15 @@ class CustomTextField extends StatelessWidget  {
             color: Colors.white70,
           ),
           decoration: InputDecoration(
+            
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-            labelText: "PHONE NUMBER",
+        
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
             ),
             border: OutlineInputBorder(
+              
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(
                 color: Colors.grey,

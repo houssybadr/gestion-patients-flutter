@@ -17,7 +17,10 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor:const  Color.fromARGB(255, 29, 29, 29),
       body:Padding(
-        padding:const  EdgeInsets.symmetric(horizontal: 30.0,vertical: 20),
+        padding:  EdgeInsets.symmetric(
+          horizontal: MediaQuery.of(context).size.height * 0.03,
+          vertical: MediaQuery.of(context).size.height * 0.02
+          ),
         child: ListView(
           children: 
            [
@@ -25,7 +28,8 @@ class LoginScreen extends StatelessWidget {
               children:
               [
                 Expanded(
-                  child: Container()
+                  child: Container(
+                  )
                 ) ,
                 IconButton(
                   onPressed: (){LangugeSheet.up(context);},
@@ -37,22 +41,22 @@ class LoginScreen extends StatelessWidget {
             ),
             
             const SizedBox(height:20),
-            const Column(
-
+            Column(
               children: [
                  Row(
                   children :
                   [ 
                     Expanded(
                       child: Image(
-                        image: AssetImage('images/image1.png'),
+                        height: MediaQuery.of(context).size.height * 0.38,
+                        image:const AssetImage('images/image1.png'),
                       )
                     ),
                   ] 
                 ),
               ],
             ),
-            const SizedBox(height:50),
+             SizedBox(height:MediaQuery.of(context).size.height * 0.06),
             Form(
                key: _formKey,
               child: Column(
@@ -62,7 +66,7 @@ class LoginScreen extends StatelessWidget {
                 [
                   const Center(
                     child: Text(
-                      "Veuillez Saisir vous information",
+                      "Veuillez Saisir vos information",
                       style: TextStyle(
                         color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
@@ -108,9 +112,9 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
                         GestureDetector(
-                          onTap:(){ Get.to(()=>const SignUpScreen());},
+                          onTap:(){ Get.offAll(()=>const SignUpScreen());},
                           child:const Text(
-                            'Creer un ',
+                            'Creer un. ',
                             style: TextStyle(
                               color: Color.fromARGB(255, 109, 68, 180),
                               fontSize: 13,
