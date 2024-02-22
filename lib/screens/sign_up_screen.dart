@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
-import 'package:get/get.dart';
 import '../Widgets/app_bar.dart';
-import 'login_screen.dart';
 
 final _signUpFormKey = GlobalKey<FormState>();
 
