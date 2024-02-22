@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
+import 'package:get/get.dart';
 import '../Widgets/Button.dart';
 import '../Widgets/app_bar.dart';
 
@@ -41,9 +42,9 @@ class ResetPassword extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Center(
+                  Center(
                     child: Text(
-                      "Veuillez saisir votre email ",
+                      "Veuillez saisir votre email".tr,
                       style: TextStyle(
                         color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
@@ -64,7 +65,7 @@ class ResetPassword extends StatelessWidget {
                         _resetFormKey.currentState!.validate();
                       }
                     },
-                    text: "Envoyer", 
+                    text: "Envoyer".tr, 
                     color: const Color.fromARGB(158, 130, 111, 255), 
                     height: 50, 
                   ),

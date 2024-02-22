@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/Locale/Locale.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:gestion_patients_flutter/screens/login_screen.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
-import 'Locale/Locale.dart';
 
-
-void main() {
-
-//2
+void main() async {
+await GetStorage.init(); // hady kan stock biha ay laungage tselectat bch fch dir refrech myrj3ch l device laungage 
   runApp(
     GestionPatient()
     );
@@ -17,18 +16,17 @@ void main() {
 
 class GestionPatient extends StatelessWidget{
 const  GestionPatient({super.key});
-
   @override
   Widget build(BuildContext context) {
     Get.put(TextFieldController());
     Get.put(LanguageController());
     return  GetMaterialApp(
       translations: myLocale(),
+      locale: Get.deviceLocale,
+      
       theme: ThemeData(useMaterial3: true),
       debugShowCheckedModeBanner: false,
       home:const LoginScreen(),
     );
   }
-
-  
 }

@@ -119,7 +119,7 @@ class CustomTextField extends StatelessWidget  {
         return TextFormField(
           validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return InputValidation.isValidFirstName(value);
                 },
@@ -132,7 +132,7 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Prenom",
+            labelText:  "Prenom".tr,
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
@@ -159,7 +159,7 @@ class CustomTextField extends StatelessWidget  {
         return TextFormField(
           validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return InputValidation.isValidLastName(value);
                 },
@@ -172,7 +172,7 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Nom",
+            labelText:  "Nom".tr,
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
@@ -198,7 +198,7 @@ class CustomTextField extends StatelessWidget  {
         return TextFormField(
           validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return InputValidation.isValidCin(value);
                 },
@@ -211,7 +211,7 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Enter your cin",
+            labelText:  "entrez votre cin".tr,
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
@@ -239,7 +239,7 @@ class CustomTextField extends StatelessWidget  {
         return TextFormField(
           validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return null;
                 },
@@ -252,7 +252,7 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Enter the number",
+            labelText:  "entrez votre numéro".tr,
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
@@ -281,7 +281,7 @@ class CustomTextField extends StatelessWidget  {
          return TextFormField(
           validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return InputValidation.isValidEmail(value);
                 },
@@ -294,7 +294,7 @@ class CustomTextField extends StatelessWidget  {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
-            labelText:  "Email",
+            labelText:  "Email".tr,
             labelStyle: const TextStyle(
               fontSize: 14.0,
               color: Colors.grey,
@@ -326,7 +326,7 @@ class CustomTextField extends StatelessWidget  {
           return TextFormField(
               validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return InputValidation.isValidPassword(value);
                 },
@@ -340,7 +340,7 @@ class CustomTextField extends StatelessWidget  {
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
               filled: false,
-              labelText: "Password",
+              labelText: "Mote de passe".tr,
               labelStyle: const TextStyle(
                 fontSize: 14.0,
                 color: Colors.grey,
@@ -410,7 +410,7 @@ class CustomTextField extends StatelessWidget  {
         return  TextFormField(
             validator: (value) {
                   if (value==null||value.isEmpty) {
-                    return "Ce champ est vide";
+                    return "Ce champ est vide".tr;
                   } 
                   return InputValidation.isValidPhoneNumber(value);
                   },
@@ -423,7 +423,7 @@ class CustomTextField extends StatelessWidget  {
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
               filled: false,
-              labelText:  "Numero",
+              labelText:  "Numero".tr,
               labelStyle: const TextStyle(
                 fontSize: 14.0,
                 color: Colors.grey,
@@ -452,7 +452,7 @@ class CustomTextField extends StatelessWidget  {
           return TextFormField(
               validator: (value) {
                 if (value==null||value.isEmpty) {
-                  return "Ce champ est vide";
+                  return "Ce champ est vide".tr;
                 } 
                 return InputValidation.isValidPassword(value);
                 },
@@ -465,7 +465,7 @@ class CustomTextField extends StatelessWidget  {
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
               filled: false,
-              labelText: "Password",
+              labelText: "Mote de passe".tr,
               labelStyle: const TextStyle(
                 fontSize: 14.0,
                 color: Colors.grey,

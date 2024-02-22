@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
+import 'package:get/get.dart';
 import '../Widgets/app_bar.dart';
 
 final _signUpFormKey = GlobalKey<FormState>();
@@ -48,9 +49,9 @@ class SignUpScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: 
                 [
-                  const Center(
+                  Center(
                     child: Text(
-                      "Veuillez Saisir vos information",
+                      "Veuillez Saisir vous information".tr,
                       style: TextStyle(
                         color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
@@ -111,7 +112,7 @@ class SignUpScreen extends StatelessWidget {
                     onTap: (){
                       _signUpFormKey.currentState!.validate();
                     }, 
-                    text: "S'idnetifier", 
+                    text: "S'identifier".tr,
                     color: const Color.fromARGB(158, 130, 111, 255), 
                     height: 50, 
                   ),

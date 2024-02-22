@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:get/get.dart';
 
-class LangugeSheet  {
-  
-
+class LangugeSheet{
   static void up(BuildContext context){
     showModalBottomSheet(
         context: context, 
@@ -32,9 +30,14 @@ class LangugeSheet  {
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
-                          title: Text(contoller.languges[index],), 
+                          title: Text(contoller.languges[index]['name'],), 
                           onTap: (){
-                            contoller.changeLanguage(contoller.languges[index]);
+                            //badal langue dial l'app hna a yassin :)
+                             contoller.language = contoller.languges[index]['locale'];
+                            
+                            print(contoller.languges[index]['name']);
+                             print(contoller.languges[index]['locale']);
+
                             Navigator.pop(context);
                           }
                         );

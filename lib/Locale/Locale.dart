@@ -2,26 +2,82 @@ import 'package:get/get_navigation/src/root/internacionalization.dart';
 
 class myLocale implements Translations {
   @override
-  // TODO: implement keys
   Map<String, Map<String, String>> get keys => {
-    'ar' : {
-      '1' : "مرحبا",
-      '2' : "العربية",
-      '3' :  "الإنجليزية" ,
-      '4' : "فرنسي"
-   
+    "ar": {
+      "Veuillez Saisir vos information": "الرجاء إدخال معلوماتك",
+      "Veuillez Saisir vous information": "الرجاء إدخال معلوماتك",
+      "Se connecter": "تسجيل الدخول",
+      "Vous n'avez pas de compte ?": "ليس لديك حساب؟",
+      "Mot de passe oublie?": "هل نسيت كلمة المرور؟",
+      "Prenom": "الاسم الأول",
+      "Ce champ est vide": "هذا الحقل فارغ",
+      "Nom": "الاسم الأخير",
+      "entrez votre cin": "أدخل رقم البطاقة الوطنية الخاص بك",
+      "entrez votre numéro": "أدخل رقمك",
+      "Email": "البريد الإلكتروني",
+      "Mote de passe": "كلمة المرور",
+      "Numero": "رقم",
+      "Creer Compte" :  "إنشاءحساب",
+      "Vous avez dèja un compte ?"  : "هل لديك حساب بالفعل؟",
+      "S'identifier" : "تسجيل الدخول",
+      "2": "عربي",
+      "3": "الإنجليزية",
+      "4": "الفرنسية",
+       "Veuillez saisir votre email": "الرجاء إدخال بريدك الإلكتروني",
+       "Envoyer":  "إرسال",
+       "Adresse e-mail invalide":"عنوان البريد الإلكتروني غير صالح",
+       "Mot de passe invalide":"كلمة المرور غير صالحة"
     },
-    'en' : {
-      '1' : "HELLO",  
-      '2' : "Arabic",
-      '3' : "English",
-      '4' : "French"
+
+    "en": {
+      "Veuillez Saisir vos information": "Please enter your information",
+      "Veuillez Saisir vous information":"Please enter your information",
+      "Se connecter": "Log in",
+      "Vous n'avez pas de compte ?": "Don't have an account?",
+      "Mot de passe oublie?": "Forgot password?",
+      "Prenom": "First Name",
+      "Ce champ est vide": "This field is empty",
+      "Nom": "Last Name",
+      "entrez votre cin": "Enter your national ID number",
+      "entrez votre numéro": "Enter your number",
+      "Email": "Email",
+      "Mote de passe": "Password",
+      "Numero": "Number",
+      "Creer Compte" : "Creer account",
+      "Vous avez dèja un compte ?"  : "Do you already have an account?",
+      "S'identifier" : "Log in",
+      "2": "Arabic",
+      "3": "English",
+      "4": "French",
+       "Veuillez saisir votre email":"Please enter your email.",
+       "Envoyer":  "Send",
+       "Adresse e-mail invalide":"Invalid email address",
+       "Mot de passe invalide":"Invalid password"
     },
-    'fr' : {
-      '1' : "BONJOUR",
-      '2' : "Arabic",
-      '3' : "Anglais",
-      '4' :  "Français"
-      }
-    };
+    'fr': {
+      "Veuillez Saisir vos information": "Veuillez Saisir vos information",
+      "Veuillez Saisir vous information":"Veuillez Saisir vous information",
+      "Se connecter": "Se connecter",
+      "Vous n'avez pas de compte ?": "Vous n'avez pas de compte ?",
+      "Mot de passe oublie?": "Mot de passe oublie?",
+      "Prenom": "Prenom",
+      "Ce champ est vide": "Ce champ est vide",
+      "Nom": "Nom",
+      "entrez votre cin": "entrez votre cin",
+      "entrez votre numéro": "entrez votre numéro",
+      "Email": "Email",
+      "Mote de passe": "Mote de passe",
+      "Numero": "Numero",
+      "Creer Compte" : "Creer Compte",
+      "Vous avez dèja un compte ?" :  "Vous avez dèja un compte ?",
+      "S'identifier":"S'identifier",
+      '2': "Arabic",
+      '3': "Anglais",
+      '4': "Français",
+      "Veuillez saisir votre email":"Veuillez saisir votre email",
+      "Envoyer":"Envoyer",
+      "Adresse e-mail invalide":"Adresse e-mail invalide",
+      "Mot de passe invalide":"Mot de passe invalide"
+    }
+  };
 }

@@ -51,7 +51,7 @@ class LoginScreen extends StatelessWidget {
                 [
                    Center(
                     child: Text(
-                      "1".tr,
+                      "Veuillez Saisir vos information".tr,
                       style:const TextStyle(
                         color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
@@ -80,7 +80,7 @@ class LoginScreen extends StatelessWidget {
                     onTap: (){
                       _loginFormKey.currentState!.validate();
                     }, 
-                    text: "Se connecter", 
+                    text: "Se connecter".tr, 
                     color: const Color.fromARGB(158, 130, 111, 255), 
                     height: 50, 
                   ),
@@ -90,8 +90,8 @@ class LoginScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: 
                     [
-                      const Text(
-                        'Vous n\'avez pas de compte ? ',
+                      Text(
+                       "Vous n'avez pas de compte ?".tr,
                         style: TextStyle(
                           color: Color.fromARGB(232, 255, 255, 255),
                           fontSize: 12,
@@ -100,8 +100,8 @@ class LoginScreen extends StatelessWidget {
                       ),
                         GestureDetector(
                           onTap:(){ Get.to(()=>const SignUpScreen());},
-                          child:const Text(
-                            'Creer un. ',
+                          child:Text(
+                             "Creer Compte".tr,
                             style: TextStyle(
                               color: Color.fromARGB(255, 109, 68, 180),
                               fontSize: 13,
@@ -118,8 +118,8 @@ class LoginScreen extends StatelessWidget {
                   Center(
                     child: GestureDetector(
                             onTap:(){ Get.to(()=>const ResetPassword());},
-                            child:const Text(
-                              'Mot de passe oublie? ',
+                            child: Text(
+                              "Mot de passe oublie?".tr,
                               style: TextStyle(
                                 color: Color.fromARGB(255, 109, 68, 180),
                                 fontSize: 13,

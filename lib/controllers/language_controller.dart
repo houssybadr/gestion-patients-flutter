@@ -1,29 +1,28 @@
-// ignore_for_file: unnecessary_getters_setters
-
-import 'dart:ui';
-
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
+class LanguageController extends GetxController {
 
-class LanguageController extends GetxController{
+  final List languges = [
+    {'name': 'Francais', 'locale': 'fr'},
+    {'name': 'Anglais', 'locale': 'en'},
+    {'name': 'العربية', 'locale': 'ar'},
+  ];
 
-  final List<String> languges=['Francais','Anglais','العربية'];
+  final _storage = GetStorage(); // Instance of GetStorage
 
-  void changeLanguage(String Lang){
-    String codeLanguage='';
-    switch (Lang) {
-      case 'العربية':
-        codeLanguage='ar';
-        break;
-      case 'Anglais':
-        codeLanguage='en';
-        break;
-      case 'Francais':
-        codeLanguage='fr';
-        break;
-    }
-    Locale  appLocale = Locale(codeLanguage);
+  String get chosenLanguage => _storage.read('language') ?? ''; // Retrieve language from GetStorage
+
+  set language(String language) {
+    // Store the selected language using GetStorage
+    _storage.write('language', language);
+    // Update locale
+    changeLocale(language);
+  }
+
+  void changeLocale(String language) {
+    Locale appLocale = Locale(language);
     Get.updateLocale(appLocale);
   }
-  
 }
