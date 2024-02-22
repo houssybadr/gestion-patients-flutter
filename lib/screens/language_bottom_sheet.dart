@@ -34,7 +34,7 @@ class LangugeSheet  {
                           ),
                           title: Text(contoller.languges[index],), 
                           onTap: (){
-                            contoller.choosedLanguage=contoller.languges[index];
+                            contoller.changeLanguage(contoller.languges[index]);
                             Navigator.pop(context);
                           }
                         );

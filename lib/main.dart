@@ -4,6 +4,8 @@ import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:gestion_patients_flutter/screens/login_screen.dart';
 import 'package:get/get.dart';
 
+import 'Locale/Locale.dart';
+
 
 void main() {
 
@@ -21,7 +23,7 @@ const  GestionPatient({super.key});
     Get.put(TextFieldController());
     Get.put(LanguageController());
     return  GetMaterialApp(
-      textDirection: TextDirection.ltr,
+      translations: myLocale(),
       theme: ThemeData(useMaterial3: true),
       debugShowCheckedModeBanner: false,
       home:const LoginScreen(),

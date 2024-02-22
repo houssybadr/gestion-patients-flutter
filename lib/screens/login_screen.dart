@@ -49,10 +49,10 @@ class LoginScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: 
                 [
-                  const Center(
+                   Center(
                     child: Text(
-                      "Veuillez Saisir vos information",
-                      style: TextStyle(
+                      "1".tr,
+                      style:const TextStyle(
                         color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
                         fontFamily: AutofillHints.sublocality,
