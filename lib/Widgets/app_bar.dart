@@ -1,34 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class AppBar2 extends StatelessWidget implements PreferredSizeWidget{
+import '../screens/language_bottom_sheet.dart';
 
-   final String title;
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
+
+   final String? title;
    final Color color;
-   final String image;
-   final Icon icon;
+   final String? image;
    
-  AppBar2(
-    {
+  const CustomAppBar(
+    { 
     Key? key,
-    required this.title, 
+    this.title, 
     required this.color, 
-    required this.image, 
-    required this.icon,
+    this.image, 
     }
   );
 
   @override
   Widget build(BuildContext context,) {
     return AppBar(
-      title: Text(title,style:const TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),),
-      leading: Padding(
+      title: Text(title??'',style:const TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.white),),
+      foregroundColor: Colors.grey,
+      leading:image==null?null: Padding(
+        
         padding:const EdgeInsets.all(9.0),
         child: Builder(builder: (context){
           return InkWell(
             onTap: (){Scaffold.of(context).openDrawer();},
             child: CircleAvatar(
               backgroundColor: Color.fromARGB(255, 255, 255, 255),
-              backgroundImage:  AssetImage(image),
+              backgroundImage:  AssetImage(image??''),
               radius: 50,
             ),
           );}
@@ -39,10 +42,18 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget{
       elevation: 0,
       actions: [
         IconButton(
+          onPressed: (){LangugeSheet.up(context);},
+          icon: const Icon(Icons.language_sharp),
+                  iconSize: 30,
+          color: Colors.grey,
+        ),
+        if(Get.currentRoute!='/ResetPassword' && Get.currentRoute!='/' && Get.currentRoute!='/LoginScreen'  &&  Get.currentRoute!='/SignUpScreen')
+           IconButton(
           onPressed: (){},
-          icon: icon,
+          icon:const Icon(Icons.notifications),
           color: Colors.white,
         )
+        
       ],
     );
   }

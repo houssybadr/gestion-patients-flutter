@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
+import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
-import 'package:gestion_patients_flutter/screens/language_bottom_sheet.dart';
 import 'package:get/get.dart';
 
 import 'reset_passwor.dart';
 import 'sign_up_screen.dart';
 
-final _formKey = GlobalKey<FormState>();
+final _loginFormKey = GlobalKey<FormState>();
 class LoginScreen extends StatelessWidget {
 
   const LoginScreen({super.key});
@@ -15,6 +15,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar:const CustomAppBar(color:  Color.fromARGB(255, 29, 29, 29)),
       backgroundColor:const  Color.fromARGB(255, 29, 29, 29),
       body:Padding(
         padding:  EdgeInsets.symmetric(
@@ -24,23 +25,7 @@ class LoginScreen extends StatelessWidget {
         child: ListView(
           children: 
            [
-            Row(
-              children:
-              [
-                Expanded(
-                  child: Container(
-                  )
-                ) ,
-                IconButton(
-                  onPressed: (){LangugeSheet.up(context);},
-                  icon: const Icon(Icons.language_sharp),
-                  iconSize: 30,
-                  color: Colors.grey,
-                )
-              ],
-            ),
-            
-            const SizedBox(height:20),
+           
             Column(
               children: [
                  Row(
@@ -58,7 +43,7 @@ class LoginScreen extends StatelessWidget {
             ),
              SizedBox(height:MediaQuery.of(context).size.height * 0.06),
             Form(
-               key: _formKey,
+               key: _loginFormKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,9 +77,11 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 25,),
                   Button(
-                    onTap: (){_formKey.currentState!.validate();}, 
+                    onTap: (){
+                      _loginFormKey.currentState!.validate();
+                    }, 
                     text: "Se connecter", 
-                    color: Color.fromARGB(158, 130, 111, 255), 
+                    color: const Color.fromARGB(158, 130, 111, 255), 
                     height: 50, 
                   ),
 
@@ -112,7 +99,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
                         GestureDetector(
-                          onTap:(){ Get.offAll(()=>const SignUpScreen());},
+                          onTap:(){ Get.to(()=>const SignUpScreen());},
                           child:const Text(
                             'Creer un. ',
                             style: TextStyle(
