@@ -12,9 +12,7 @@ class SignUpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:const CustomAppBar(
-        color:  Color.fromARGB(255, 29, 29, 29)
-        ),
+      appBar:const CustomAppBar(),
       backgroundColor:const  Color.fromARGB(255, 29, 29, 29),
       body:Padding(
         padding: EdgeInsets.symmetric(
@@ -52,8 +50,7 @@ class SignUpScreen extends StatelessWidget {
                   Center(
                     child: Text(
                       "Veuillez Saisir vous information".tr,
-                      style: TextStyle(
-                        color: Color.fromARGB(201, 255, 255, 255),
+                      style:const TextStyle(
                         fontSize: 13,
                         fontFamily: AutofillHints.sublocality,
                         fontWeight: FontWeight.bold
@@ -70,41 +67,40 @@ class SignUpScreen extends StatelessWidget {
                         //prnom-----------------------/
                         child: CustomTextField.prenom(
                           controller: null,
-                          textColor: Colors.white,
                         )
                       ),
                       const SizedBox(width: 10,),   
                       Expanded(
                         //nom----------------------
                         child: CustomTextField.nom(
-                          controller: null,
-                          textColor: Colors.white,
+                          controller: null, 
                         )
                       ),
                     ],
                   ),
                   //email--------------------/
                   const SizedBox(height: 15,),
-                  CustomTextField.email(
-                    textColor: Colors.white,
+                  CustomTextField.cin(
+                    controller: null,
+                  ),
+                  //email--------------------/
+                  const SizedBox(height: 15,),
+                  CustomTextField.email( 
                     controller: null,
                   ),
                   //numero-------------------/
                   const SizedBox(height: 15,),
                   CustomTextField.phone(
-                    textColor: Colors.white,
                     controller: null,
                   ),
                   //mot de passe ------------/
                   const SizedBox(height: 15,),
                   CustomTextField.password(
-                    textColor: Colors.white,
                     controller: null,
                   ),
                   //mot de passe ------------/
                   const SizedBox(height: 15,),
                   CustomTextField.comfirmPassword(
-                    textColor: Colors.white,
                     controller: null,
                   ),
                   const SizedBox(height: 25,),
@@ -113,7 +109,6 @@ class SignUpScreen extends StatelessWidget {
                       _signUpFormKey.currentState!.validate();
                     }, 
                     text: "S'identifier".tr,
-                    color: const Color.fromARGB(158, 130, 111, 255), 
                     height: 50, 
                   ),
 

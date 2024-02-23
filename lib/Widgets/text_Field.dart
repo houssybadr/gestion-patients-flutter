@@ -8,23 +8,13 @@ class CustomTextField extends StatelessWidget  {
 
   final InputValidation inputValidation=InputValidation();
   final TextEditingController? controller;
-  final Color textColor;
   TextInputType? keyboardType;
-  late bool? obscureText;
-  String? hintText;
-  Icon? prefixIcon;
-  Icon? suffixIcon;
   final CustomFieldType? type;
   
   CustomTextField.nom({
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText ,
-    this.hintText ,
-    this.prefixIcon ,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.lastName,
   }) : super(key: key);
 
@@ -32,11 +22,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText ,
-    this.hintText ,
-    this.prefixIcon ,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.firstName,
   }) : super(key: key);
 
@@ -44,11 +29,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText ,
-    this.hintText ,
-    this.prefixIcon ,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.cin,
   }) : super(key: key);
 
@@ -56,11 +36,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText ,
-    this.hintText ,
-    this.prefixIcon ,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.email,
   }) : super(key: key);
 
@@ -68,11 +43,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType ,
-    this.obscureText,
-    this.hintText ,
-    this.prefixIcon ,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.number,
   }) : super(key: key);
 
@@ -80,11 +50,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText ,
-    this.hintText ,
-    this.prefixIcon,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.password,
   }) : super(key: key);
 
@@ -92,11 +57,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType,
-    this.obscureText ,
-    this.hintText ,
-    this.prefixIcon,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.cofirmPassword,
   }) : super(key: key);
 
@@ -104,11 +64,6 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.keyboardType ,
-    this.obscureText,
-    this.hintText ,
-    this.prefixIcon ,
-    this.suffixIcon,
-    required this.textColor,
     this.type = CustomFieldType.phone,
   }) : super(key: key);
 
@@ -126,33 +81,12 @@ class CustomTextField extends StatelessWidget  {
           controller: controller,
           keyboardType: TextInputType.text,
           obscureText: false,
-          style: const TextStyle(
-            color: Colors.white70,
-          ),
+            style:  TextStyle(
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-            filled: false,
             labelText:  "Prenom".tr,
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
-            ),
             prefixIcon:const Icon(Icons.account_box_sharp),
-            
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.grey,
-                width: 1.0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
-              ),
-            ),
           ),
         );  
       case CustomFieldType.lastName:
@@ -166,32 +100,12 @@ class CustomTextField extends StatelessWidget  {
           controller: controller,
           keyboardType: TextInputType.text,
           obscureText: false,
-          style: const TextStyle(
-            color: Colors.white70,
-          ),
+            style:  TextStyle(
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-            filled: false,
             labelText:  "Nom".tr,
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
-            ),
             prefixIcon:const Icon(Icons.account_box_sharp),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.grey,
-                width: 1.0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
-              ),
-            ),
           ),
         );  
       case CustomFieldType.cin:
@@ -203,35 +117,14 @@ class CustomTextField extends StatelessWidget  {
                 return InputValidation.isValidCin(value);
                 },
           controller: controller,
-          keyboardType: TextInputType.number,
+          keyboardType: TextInputType.multiline,
           obscureText: false,
-          style: const TextStyle(
-            color: Colors.white70,
-          ),
+            style:  TextStyle(
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-            filled: false,
             labelText:  "entrez votre cin".tr,
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
-            ),
-            prefixIcon: prefixIcon,
-            
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.grey,
-                width: 1.0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
-              ),
-            ),
+            prefixIcon:const Icon(Icons.perm_identity_outlined),
           ),
         );  
       //------------------------------ 
@@ -246,33 +139,13 @@ class CustomTextField extends StatelessWidget  {
           controller: controller,
           keyboardType: TextInputType.number,
           obscureText: false,
-          style: const TextStyle(
-            color: Colors.white70,
+          style:  TextStyle(
+            color: Theme.of(context).colorScheme.onPrimary,
           ),
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
             filled: false,
             labelText:  "entrez votre numéro".tr,
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
-            ),
-            prefixIcon: prefixIcon,
-            
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.grey,
-                width: 1.0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
-              ),
-            ),
+            prefixIcon:const Icon(Icons.numbers),
           ),
         );
       //------------------------------ 
@@ -285,36 +158,16 @@ class CustomTextField extends StatelessWidget  {
                 } 
                 return InputValidation.isValidEmail(value);
                 },
+          style:  TextStyle(
+            color: Theme.of(context).colorScheme.onPrimary,
+          ),      
           controller: controller,
           keyboardType:  TextInputType.emailAddress,
           obscureText: false,
-          style: const TextStyle(
-            color: Colors.white70,
-          ),
+       
           decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-            filled: false,
             labelText:  "Email".tr,
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
-            ),
             prefixIcon: const Icon(Icons.email_sharp),
-            
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.grey,
-                width: 1.0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
-              ),
-            ),
           ),
         );
 
@@ -330,39 +183,18 @@ class CustomTextField extends StatelessWidget  {
                 } 
                 return InputValidation.isValidPassword(value);
                 },
-
             controller: controller,
             keyboardType: TextInputType.multiline,
             obscureText: textFieldController.obscureText,
-            style: const TextStyle(
-              color: Colors.white70,
+            style:  TextStyle(
+              color: Theme.of(context).colorScheme.onPrimary,
             ),
             decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
-              filled: false,
               labelText: "Mote de passe".tr,
-              labelStyle: const TextStyle(
-                fontSize: 14.0,
-                color: Colors.grey,
-              ),
               prefixIcon: const Icon(Icons.lock_sharp),
               suffixIcon: IconButton(
                 onPressed: textFieldController.toggle,
                 icon: textFieldController.switchVisibilityIcon(),
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: Colors.grey,
-                  width: 1.0,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: Colors.deepPurple,
-                  width: 2.0,
-                ),
               ),
             ),
           );
@@ -375,33 +207,11 @@ class CustomTextField extends StatelessWidget  {
           controller: controller,
           keyboardType: TextInputType.number,
           obscureText: false,
-          style: const TextStyle(
-            color: Colors.white70,
+          style:  TextStyle(
+            color: Theme.of(context).colorScheme.onPrimary,
           ),
-          decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
+          decoration:const InputDecoration(
             filled: false,
-            labelText:  hintText,
-            labelStyle: const TextStyle(
-              fontSize: 14.0,
-              color: Colors.grey,
-            ),
-            prefixIcon: prefixIcon,
-            
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.grey,
-                width: 1.0,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Colors.deepPurple,
-                width: 2.0,
-              ),
-            ),
           ),
         );
 
@@ -421,29 +231,9 @@ class CustomTextField extends StatelessWidget  {
               color: Colors.white70,
             ),
             decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
               filled: false,
               labelText:  "Numero".tr,
-              labelStyle: const TextStyle(
-                fontSize: 14.0,
-                color: Colors.grey,
-              ),
               prefixIcon:const Icon(Icons.phone),
-              
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: Colors.grey,
-                  width: 1.0,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: Colors.deepPurple,
-                  width: 2.0,
-                ),
-              ),
             ),
           );
       default :
@@ -463,29 +253,9 @@ class CustomTextField extends StatelessWidget  {
               color: Colors.white70,
             ),
             decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 10,),
               filled: false,
               labelText: "Mote de passe".tr,
-              labelStyle: const TextStyle(
-                fontSize: 14.0,
-                color: Colors.grey,
-              ),
               prefixIcon: const Icon(Icons.lock_sharp),
-             
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: Colors.grey,
-                  width: 1.0,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(
-                  color: Colors.deepPurple,
-                  width: 2.0,
-                ),
-              ),
             ),
           );
         },

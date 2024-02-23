@@ -3,14 +3,12 @@ import 'package:flutter/material.dart';
 class Button extends StatelessWidget{
 
   final String text;
-  final Color color;
   final double height;
   final VoidCallback onTap;
 
   const Button({
     required this.onTap,
     required this.text, 
-    required this.color, 
     required this.height, 
     Key? key,
   }
@@ -21,7 +19,7 @@ class Button extends StatelessWidget{
     return ElevatedButton(
     onPressed: onTap,
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all<Color>(color),
+      backgroundColor: MaterialStateProperty.all<Color>(Theme.of(context).colorScheme.secondary),
       shape: MaterialStateProperty.all<OutlinedBorder>(
         RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
@@ -34,9 +32,9 @@ class Button extends StatelessWidget{
     child: Text(
       text,
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 17,
         fontWeight: FontWeight.bold,
-        color: Colors.white,
+        color: Colors.white
       ),
     ),
   );

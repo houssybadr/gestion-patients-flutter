@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Locale/Locale.dart';
+import 'package:gestion_patients_flutter/Locale/Themes.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:gestion_patients_flutter/screens/login_screen.dart';
@@ -23,8 +24,9 @@ const  GestionPatient({super.key});
     return  GetMaterialApp(
       translations: myLocale(),
       locale: Get.deviceLocale,
+      theme: Themes.lightMode,
+      darkTheme: Themes.darkMode,
       
-      theme: ThemeData(useMaterial3: true),
       debugShowCheckedModeBanner: false,
       home:const LoginScreen(),
     );

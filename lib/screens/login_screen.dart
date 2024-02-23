@@ -15,8 +15,8 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:const CustomAppBar(color:  Color.fromARGB(255, 29, 29, 29)),
-      backgroundColor:const  Color.fromARGB(255, 29, 29, 29),
+      appBar:const CustomAppBar(),
+      backgroundColor:Theme.of(context).colorScheme.primary,
       body:Padding(
         padding:  EdgeInsets.symmetric(
           horizontal: MediaQuery.of(context).size.height * 0.03,
@@ -53,7 +53,6 @@ class LoginScreen extends StatelessWidget {
                     child: Text(
                       "Veuillez Saisir vos information".tr,
                       style:const TextStyle(
-                        color: Color.fromARGB(201, 255, 255, 255),
                         fontSize: 13,
                         fontFamily: AutofillHints.sublocality,
                         fontWeight: FontWeight.bold
@@ -64,14 +63,12 @@ class LoginScreen extends StatelessWidget {
                   const SizedBox(height: 15,),
 
                   CustomTextField.email(
-                    textColor: Colors.white,
                     controller: null,
                   ),
 
                   const SizedBox(height: 15,),
 
                   CustomTextField.password(
-                    textColor: Colors.white,
                     controller: null,
                   ),
 
@@ -81,7 +78,7 @@ class LoginScreen extends StatelessWidget {
                       _loginFormKey.currentState!.validate();
                     }, 
                     text: "Se connecter".tr, 
-                    color: const Color.fromARGB(158, 130, 111, 255), 
+                    
                     height: 50, 
                   ),
 
@@ -92,8 +89,7 @@ class LoginScreen extends StatelessWidget {
                     [
                       Text(
                        "Vous n'avez pas de compte ?".tr,
-                        style: TextStyle(
-                          color: Color.fromARGB(232, 255, 255, 255),
+                        style:const TextStyle(
                           fontSize: 12,
                           fontFamily: AutofillHints.sublocality,
                         ),
@@ -103,7 +99,7 @@ class LoginScreen extends StatelessWidget {
                           child:Text(
                              "Creer Compte".tr,
                             style: TextStyle(
-                              color: Color.fromARGB(255, 109, 68, 180),
+                              color: Theme.of(context).colorScheme.secondary,
                               fontSize: 13,
                               fontFamily: AutofillHints.sublocality,
                               fontWeight: FontWeight.bold
@@ -121,7 +117,7 @@ class LoginScreen extends StatelessWidget {
                             child: Text(
                               "Mot de passe oublie?".tr,
                               style: TextStyle(
-                                color: Color.fromARGB(255, 109, 68, 180),
+                                color: Theme.of(context).colorScheme.secondary,
                                 fontSize: 13,
                                 fontFamily: AutofillHints.sublocality,
                                 fontWeight: FontWeight.bold

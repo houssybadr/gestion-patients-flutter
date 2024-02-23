@@ -49,7 +49,7 @@ class  InputValidation {
     
     final RegExp regex = RegExp(r'^^0[67][0-9]{8}$$',);
   
-    if(!regex.hasMatch(cin)) return"Numero invalide".tr;
+    if(!regex.hasMatch(cin)) return"Cin invalide".tr;
     return null;
     
   }
