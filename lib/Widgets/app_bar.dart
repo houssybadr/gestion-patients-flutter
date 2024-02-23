@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:get/get.dart';
 
 import '../screens/language_bottom_sheet.dart';
@@ -37,17 +38,29 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
       toolbarHeight: 60,
       actions: [
         IconButton(
-          onPressed: (){LangugeSheet.up(context);},
+          onPressed: (){
+            LangugeSheet.up(context);
+          },
           icon: const Icon(Icons.language_sharp),
-                  iconSize: 30,
-         
+          iconSize: 30, 
         ),
+        GetBuilder<DarkLightModeController>(
+          builder: (controller) {
+            return IconButton(
+              onPressed: () {
+                controller.modeToggle(); 
+              },
+              icon: controller.iconToggle,
+              iconSize: 30, 
+            );
+          },
+        ),
+        
         if(Get.currentRoute!='/ResetPassword' && Get.currentRoute!='/' && Get.currentRoute!='/LoginScreen'  &&  Get.currentRoute!='/SignUpScreen')
           IconButton(
             onPressed: (){},
             icon:const Icon(Icons.notifications),
           )
-        
       ],
     );
   }

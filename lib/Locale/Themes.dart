@@ -7,14 +7,14 @@ class Themes{
       brightness: Brightness.light,
       primary: Colors.white , 
       onPrimary: Colors.grey[800] as Color,
-      secondary: Colors.white70 , 
+      secondary: Colors.deepPurple, 
       onSecondary: Colors.grey[600] as Color, 
     ),
-    appBarTheme: const AppBarTheme(
+    appBarTheme:  AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      iconTheme: IconThemeData(color: Colors.grey,),
-      titleTextStyle: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.grey),
+      iconTheme: IconThemeData(color: Colors.grey[600] as Color,),
+      titleTextStyle:const TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color: Colors.grey),
     ),
 
     listTileTheme:const ListTileThemeData(
@@ -27,9 +27,9 @@ class Themes{
       
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(
-          color: Colors.grey,
-          width: 1.0,
+        borderSide: BorderSide(
+          color: Colors.grey[600] as Color,
+          width: 2.0,
         ),
       ),
       
@@ -42,24 +42,24 @@ class Themes{
       ),
 
       enabledBorder: OutlineInputBorder(
-        borderSide:const BorderSide(color:Colors.grey ),
+        borderSide: BorderSide(color:Colors.grey[600] as Color,width: 1.5 ),
         borderRadius: BorderRadius.circular(10),
       ),
 
-      labelStyle: const TextStyle(
+      labelStyle:  TextStyle(
         fontSize: 16.0,
-        color: Colors.grey,
+        color: Colors.grey[600] as Color,
       ),
 
-      floatingLabelStyle: const TextStyle(
+      floatingLabelStyle:  TextStyle(
         fontSize: 16.0,
-        color: Colors.grey,
+        color: Colors.grey[600] as Color,
       ),
       errorBorder:  OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(
           color: Colors.red,
-          width: 1.0,
+          width: 2.0,
         ),
       ),
 
@@ -74,8 +74,8 @@ class Themes{
           width: 1.0,
         ),
       ),
-      prefixIconColor: Colors.grey,
-      suffixIconColor: Colors.grey,
+      prefixIconColor: Colors.grey[600] as Color,
+      suffixIconColor: Colors.grey[600] as Color,
       filled: false,
       contentPadding:const EdgeInsets.all(10),
       

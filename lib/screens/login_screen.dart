@@ -15,7 +15,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:const CustomAppBar(),
+      appBar: CustomAppBar(),
       backgroundColor:Theme.of(context).colorScheme.primary,
       body:Padding(
         padding:  EdgeInsets.symmetric(
@@ -52,7 +52,8 @@ class LoginScreen extends StatelessWidget {
                    Center(
                     child: Text(
                       "Veuillez Saisir vos information".tr,
-                      style:const TextStyle(
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 13,
                         fontFamily: AutofillHints.sublocality,
                         fontWeight: FontWeight.bold
@@ -89,9 +90,11 @@ class LoginScreen extends StatelessWidget {
                     [
                       Text(
                        "Vous n'avez pas de compte ?".tr,
-                        style:const TextStyle(
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onPrimary,
                           fontSize: 12,
                           fontFamily: AutofillHints.sublocality,
+                           fontWeight: FontWeight.bold
                         ),
                       ),
                         GestureDetector(

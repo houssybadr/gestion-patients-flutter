@@ -13,7 +13,7 @@ class ResetPassword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:const Color.fromARGB(255, 29, 29, 29),
+      backgroundColor:Theme.of(context).colorScheme.primary,
       appBar:const CustomAppBar(),
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -45,8 +45,8 @@ class ResetPassword extends StatelessWidget {
                   Center(
                     child: Text(
                       "Veuillez saisir votre email".tr,
-                      style:const TextStyle(
-                        color: Color.fromARGB(201, 255, 255, 255),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 13,
                         fontFamily: AutofillHints.sublocality,
                         fontWeight: FontWeight.bold

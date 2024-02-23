@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Locale/Locale.dart';
 import 'package:gestion_patients_flutter/Locale/Themes.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
+import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:gestion_patients_flutter/screens/login_screen.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,7 @@ const  GestionPatient({super.key});
   Widget build(BuildContext context) {
     Get.put(TextFieldController());
     Get.put(LanguageController());
+    Get.put(DarkLightModeController());
     return  GetMaterialApp(
       translations: myLocale(),
       locale: Get.deviceLocale,

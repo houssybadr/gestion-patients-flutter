@@ -13,7 +13,7 @@ class SignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:const CustomAppBar(),
-      backgroundColor:const  Color.fromARGB(255, 29, 29, 29),
+      backgroundColor:Theme.of(context).colorScheme.primary,
       body:Padding(
         padding: EdgeInsets.symmetric(
           horizontal: MediaQuery.of(context).size.height * 0.03,
@@ -50,7 +50,8 @@ class SignUpScreen extends StatelessWidget {
                   Center(
                     child: Text(
                       "Veuillez Saisir vous information".tr,
-                      style:const TextStyle(
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 13,
                         fontFamily: AutofillHints.sublocality,
                         fontWeight: FontWeight.bold
