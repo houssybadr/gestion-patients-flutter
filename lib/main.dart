@@ -28,7 +28,7 @@ const  GestionPatient({super.key});
       locale: Get.deviceLocale,
       theme: Themes.lightMode,
       darkTheme: Themes.darkMode,
-      
+      themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
       home:const LoginScreen(),
     );
