@@ -38,7 +38,9 @@ class Themes{
         borderSide: const BorderSide(
           color: Colors.deepPurple,
           width: 2.0,
-        ),        
+          
+        ),  
+              
       ),
 
       enabledBorder: OutlineInputBorder(
@@ -78,9 +80,13 @@ class Themes{
       suffixIconColor: Colors.grey[600] as Color,
       filled: false,
       contentPadding:const EdgeInsets.all(10),
-      
     ),
-  
+
+    textSelectionTheme:const TextSelectionThemeData(
+      cursorColor: Colors.deepPurple,
+      selectionColor:  Color.fromARGB(109, 104, 58, 183),
+      selectionHandleColor: Colors.deepPurple,
+    )
   );
 
   //----Dark Mode
@@ -90,7 +96,7 @@ class Themes{
       brightness: Brightness.dark,
       primary: Colors.grey[900] as Color, 
       onPrimary: Colors.white70,
-      secondary: Colors.deepPurple, 
+      secondary:  Colors.deepPurple, 
       onSecondary: Colors.grey[400] as Color, 
     ),
     appBarTheme: const AppBarTheme(
@@ -163,6 +169,12 @@ class Themes{
       contentPadding:const EdgeInsets.all(10),
       
     ),
+
+    textSelectionTheme:const TextSelectionThemeData(
+      cursorColor: Colors.deepPurple,
+      selectionColor:  Color.fromARGB(109, 104, 58, 183),
+      selectionHandleColor: Colors.deepPurple,
+    )
   );
 
   

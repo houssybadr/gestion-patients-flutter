@@ -150,7 +150,6 @@ class CustomTextField extends StatelessWidget  {
         );
       //------------------------------ 
       case CustomFieldType.email:
-       
          return TextFormField(
           validator: (value) {
                 if (value==null||value.isEmpty) {
@@ -164,7 +163,7 @@ class CustomTextField extends StatelessWidget  {
           controller: controller,
           keyboardType:  TextInputType.emailAddress,
           obscureText: false,
-       
+        
           decoration: InputDecoration(
             labelText:  "Email".tr,
             prefixIcon: const Icon(Icons.email_sharp),
@@ -184,7 +183,7 @@ class CustomTextField extends StatelessWidget  {
                 return InputValidation.isValidPassword(value);
                 },
             controller: controller,
-            keyboardType: TextInputType.multiline,
+              keyboardType: TextInputType.multiline,
             obscureText: textFieldController.obscureText,
             style:  TextStyle(
               color: Theme.of(context).colorScheme.onPrimary,
@@ -225,11 +224,12 @@ class CustomTextField extends StatelessWidget  {
                   return InputValidation.isValidPhoneNumber(value);
                   },
             controller: controller,
-            keyboardType: TextInputType.number,
+            
+              keyboardType: TextInputType.number,
             obscureText: false,
-            style: const TextStyle(
-              color: Colors.white70,
-            ),
+            style:  TextStyle(
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),    
             decoration: InputDecoration(
               filled: false,
               labelText:  "Numero".tr,
@@ -247,16 +247,17 @@ class CustomTextField extends StatelessWidget  {
                 return InputValidation.isValidPassword(value);
                 },
             controller: controller,
-            keyboardType: TextInputType.multiline,
+              keyboardType: TextInputType.multiline,
             obscureText: true,
-            style: const TextStyle(
-              color: Colors.white70,
-            ),
+            style:  TextStyle(
+            color: Theme.of(context).colorScheme.onPrimary,
+            ), 
             decoration: InputDecoration(
               filled: false,
               labelText: "Mote de passe".tr,
               prefixIcon: const Icon(Icons.lock_sharp),
             ),
+            
           );
         },
       );
