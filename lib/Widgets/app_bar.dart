@@ -22,7 +22,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
     return AppBar(
       title: Text(title??'',),
       leading:image==null?null: Padding(
-        
         padding:const EdgeInsets.all(9.0),
         child: Builder(builder: (context){
           return InkWell(
@@ -56,7 +55,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
           },
         ),
         
-        if(Get.currentRoute!='/ResetPassword' && Get.currentRoute!='/' && Get.currentRoute!='/LoginScreen'  &&  Get.currentRoute!='/SignUpScreen')
+        if(Get.currentRoute!='/ResetPassword' 
+        && Get.currentRoute!='/' 
+        &&  Get.currentRoute!='/SignUpScreen')
           IconButton(
             onPressed: (){},
             icon:const Icon(Icons.notifications),

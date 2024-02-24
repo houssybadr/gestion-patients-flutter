@@ -25,6 +25,7 @@ class AppointmentCont extends StatelessWidget {
           horizontal: 12
       ),
       child : Container(
+        
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primary,
             borderRadius: BorderRadius.circular(20),

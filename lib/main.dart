@@ -17,7 +17,7 @@ await GetStorage.init(); // hady kan stock biha ay laungage tselectat bch fch di
 }
 
 class GestionPatient extends StatelessWidget{
-const  GestionPatient({super.key});
+  const  GestionPatient({super.key});
   @override
   Widget build(BuildContext context) {
     Get.put(TextFieldController());
