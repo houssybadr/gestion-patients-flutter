@@ -3,15 +3,15 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 class LanguageController extends GetxController {
-
-  final List languges = [
+  final List languages = [
     {'name': 'Francais', 'locale': 'fr'},
     {'name': 'Anglais', 'locale': 'en'},
     {'name': 'العربية', 'locale': 'ar'},
   ];
 
   final _storage = GetStorage(); // Instance of GetStorage
-  String get choosenLanguage => _storage.read('language') ?? ''; // Retrieve language from GetStorage
+
+  String get chosenLanguage => _storage.read('language') ?? ''; // Retrieve language from GetStorage
 
   set language(String language) {
     // Store the selected language using GetStorage

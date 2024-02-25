@@ -21,7 +21,7 @@ class LangugeSheet{
               child: GetBuilder<LanguageController>(
                 builder: (contoller) {
                   return ListView.builder(
-                    itemCount: contoller.languges.length,
+                    itemCount: contoller.languages.length,
                     itemBuilder: (context, index) {
                       return ListTile(
                           tileColor: Colors.transparent, 
@@ -30,9 +30,9 @@ class LangugeSheet{
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
-                          title: Text(contoller.languges[index]['name'],), 
+                          title: Text(contoller.languages[index]['name'],), 
                           onTap: (){
-                            contoller.language = contoller.languges[index]['locale'];
+                            contoller.language = contoller.languages[index]['locale'];
                             Navigator.pop(context);
                           }
                         );
