@@ -16,21 +16,23 @@ await GetStorage.init(); // hady kan stock biha ay laungage tselectat bch fch di
     );
 }
 
-class GestionPatient extends StatelessWidget{
-  const  GestionPatient({super.key});
+class GestionPatient extends StatelessWidget {
+  const GestionPatient({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     Get.put(TextFieldController());
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
-    return  GetMaterialApp(
+    String currentLanguage = Get.find<LanguageController>().chosenLanguage;
+    return GetMaterialApp(
       translations: myLocale(),
-      locale: Get.deviceLocale,
+      locale: Locale(currentLanguage),
       theme: Themes.lightMode,
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      home:const LoginScreen(),
+      home: const LoginScreen(),
     );
   }
 }
