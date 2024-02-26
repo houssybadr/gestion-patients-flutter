@@ -21,6 +21,7 @@ class AppointmentCont extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.primary,
           borderRadius: BorderRadius.circular(20),
@@ -53,21 +54,7 @@ class AppointmentCont extends StatelessWidget {
                     "dr. $docName",
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSecondary,
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.calendar_month_outlined,
-                        color: Theme.of(context).inputDecorationTheme.prefixIconColor,
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        formatdate(),
-                        style: TextStyle(
-                          color: Theme.of(context).inputDecorationTheme.prefixIconColor,
-                        ),
-                      )
-                    ],
+                    ),
                   ),
                 ],
               ),
@@ -107,9 +94,4 @@ class AppointmentCont extends StatelessWidget {
         ),
       );
   }
-
-  String formatdate(){
-    return "${date.day}-${date.month}-${date.year}";
-  }
-
 }
