@@ -24,7 +24,7 @@ class Home extends StatelessWidget{
           ),
         child: ListView(
           children: [
-            AppointmentCont(title: "sd", date: DateTime.now(), docName: "qwe", image: "images/badr.jpg", docImage: "images/badr.jpg"),
+            AppointmentCont(title: "Surgery", date: DateTime.now(), docName: "Salim zraidi", image: "images/surgery.png", docImage: "images/badr.jpg"),
           ],
         ),
       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/list_tile.dart';
+import 'package:gestion_patients_flutter/screens/login_screen.dart';
+import 'package:get/get.dart';
 
 class SideMenu extends StatelessWidget{
 
@@ -105,7 +107,9 @@ class SideMenu extends StatelessWidget{
             ),
 
             ListTile2.logout(
-              onTap: () {},
+              onTap: () {
+                Get.offAll(const LoginScreen());
+              },
             )
 
             ],

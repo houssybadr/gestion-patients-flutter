@@ -95,8 +95,9 @@ class LoginScreen extends StatelessWidget {
                   const SizedBox(height: 25,),
                   Button(
                     onTap: (){
-                      _loginFormKey.currentState!.validate();
-                      Get.offAll(Home());
+                      if( _loginFormKey.currentState!.validate()){
+                        Get.offAll(Home());
+                      }   
                     }, 
                     text: "Se connecter".tr, 
                     

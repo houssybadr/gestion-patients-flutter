@@ -12,7 +12,7 @@ class ButtomNavBar extends StatelessWidget {
     return BottomAppBar(
       color: Colors.white,
       child: Container(
-         decoration: BoxDecoration(
+         decoration:const BoxDecoration(
         color: Colors.white, // Set background color of the container
         borderRadius: BorderRadius.only( // Apply border radius to the container
           topLeft: Radius.circular(20.0),
