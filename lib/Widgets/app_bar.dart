@@ -34,7 +34,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
           );}
         ),
       ),
-      toolbarHeight: 40,
+      toolbarHeight: 55,
       actions: [
         IconButton(
           onPressed: (){
@@ -55,17 +55,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
           },
         ),
         
-        if(Get.currentRoute!='/ResetPassword' 
-        && Get.currentRoute!='/' 
-        &&  Get.currentRoute!='/SignUpScreen')
-          IconButton(
-            onPressed: (){},
-            icon:const Icon(Icons.notifications),
-          )
+       
       ],
     );
   }
   
   @override
-  Size get preferredSize => Size.fromHeight(40);
+  Size get preferredSize =>const Size.fromHeight(50);
 }

@@ -4,35 +4,30 @@ import 'package:gestion_patients_flutter/Widgets/list_tile.dart';
 class SideMenu extends StatelessWidget{
 
   final String image;
-  final Color headerColor;
-  final Color bodyColor;
-  final Color bodyTextColor;
+
   final String name;
 
   const SideMenu(
     {
     super.key, 
-    required this.headerColor, 
-    required this.bodyColor, 
-    required this.bodyTextColor, 
     required this.image, 
     required this.name
     }
   );
   
   @override
-  Widget build(BuildContext build){
+  Widget build(BuildContext context){
     return  Drawer(
       elevation: 0,
         width: 270,
-        backgroundColor:bodyColor ,
+        backgroundColor:Theme.of(context).colorScheme.primary ,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: 
             [
             Container(
               decoration: BoxDecoration(
-                color: headerColor,
+                color: Theme.of(context).colorScheme.primary,
               ),
               height: 225,
               child: InkWell(
@@ -50,10 +45,10 @@ class SideMenu extends StatelessWidget{
                       const SizedBox(height: 15,),
                       Text(
                         name,
-                        style: TextStyle(
+                        style:const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: bodyTextColor
+                         
                         ),
                       )
                     ],
@@ -66,9 +61,9 @@ class SideMenu extends StatelessWidget{
               title:"SCAN DOCUMENTS",
               icon:const Icon(Icons.adf_scanner_sharp),
               onTap: (){}, 
-              tileColor: bodyColor, 
               textColor: Colors.grey,
               iconColor: const Color.fromARGB(255, 168, 168, 168),
+              tileColor: Colors.transparent,
             ),
             const Divider(
               height: 0,
@@ -80,7 +75,7 @@ class SideMenu extends StatelessWidget{
               title:"LANGAUGE",
               icon:const Icon(Icons.language_sharp),
               onTap: (){}, 
-              tileColor: bodyColor, 
+              tileColor: Colors.transparent, 
               textColor: Colors.grey,
               iconColor: const Color.fromARGB(255, 168, 168, 168),
             ),
@@ -95,7 +90,7 @@ class SideMenu extends StatelessWidget{
               title:"SETTINGS",
               icon:const Icon(Icons.settings),
               onTap: (){}, 
-              tileColor: bodyColor, 
+              tileColor: Colors.transparent, 
               textColor: Colors.grey,
               iconColor: const Color.fromARGB(255, 168, 168, 168),
             ),

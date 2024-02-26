@@ -16,7 +16,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(),
+      appBar:const CustomAppBar(),
       backgroundColor:Theme.of(context).colorScheme.primary,
       body:Padding(
         padding:  EdgeInsets.symmetric(
@@ -73,6 +73,24 @@ class LoginScreen extends StatelessWidget {
                   CustomTextField.password(
                     controller: null,
                   ),
+                  const SizedBox(height: 15,),
+                  Row(
+                    children: [
+                      Expanded(child: Container()),
+                      GestureDetector(
+                          onTap:(){ Get.to(()=>const ResetPassword());},
+                          child: Text(
+                            "Mot de passe oublie?".tr,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.secondary,
+                              fontSize: 13,
+                              fontFamily: AutofillHints.sublocality,
+                              fontWeight: FontWeight.bold
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
 
                   const SizedBox(height: 25,),
                   Button(
@@ -84,7 +102,7 @@ class LoginScreen extends StatelessWidget {
                     
                     height: 50, 
                   ),
-
+                 
                   const SizedBox(height: 15,),
                    Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -116,20 +134,7 @@ class LoginScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 15,),
-                  Center(
-                    child: GestureDetector(
-                            onTap:(){ Get.to(()=>const ResetPassword());},
-                            child: Text(
-                              "Mot de passe oublie?".tr,
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.secondary,
-                                fontSize: 13,
-                                fontFamily: AutofillHints.sublocality,
-                                fontWeight: FontWeight.bold
-                              ),
-                            ),
-                          ),
-                  ),
+                  
                 ],
                 )
               )

@@ -7,14 +7,30 @@ class Home extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: "f",
-        image: "",
+      appBar:const CustomAppBar(
+        title: "Bonjour Badr",
+        image: "images/badr.jpg",
       ),
-      body: AppointmentCont(title: "sd", date: DateTime.now(), docName: "qwe", image: "images/badr.jpg", docImage: "images/badr.jpg"),
-      drawer: SideMenu(headerColor: Colors.black12, bodyColor: Colors.black12, bodyTextColor: Colors.black26, image: "images/badr.jpg", name: "images/badr.jpg"),
+      drawer:const SideMenu( 
+
+        image: "images/badr.jpg", 
+        name: "Badr houssy"
+      ),
+
+      body: Padding(
+        padding:  EdgeInsets.symmetric(
+          horizontal: MediaQuery.of(context).size.height * 0.02,
+          vertical: MediaQuery.of(context).size.height * 0.02
+          ),
+        child: ListView(
+          children: [
+            AppointmentCont(title: "sd", date: DateTime.now(), docName: "qwe", image: "images/badr.jpg", docImage: "images/badr.jpg"),
+          ],
+        ),
+      ),
       
     );
-  }
+  } 
+
 
 }
