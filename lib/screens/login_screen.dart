@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
+import 'package:gestion_patients_flutter/screens/home.dart';
 import 'package:get/get.dart';
 
 import 'reset_passwor.dart';
@@ -77,6 +78,7 @@ class LoginScreen extends StatelessWidget {
                   Button(
                     onTap: (){
                       _loginFormKey.currentState!.validate();
+                      Get.offAll(Home());
                     }, 
                     text: "Se connecter".tr, 
                     
