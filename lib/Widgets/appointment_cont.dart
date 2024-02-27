@@ -1,4 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:gestion_patients_flutter/Widgets/Button.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class AppointmentCont extends StatelessWidget {
@@ -23,7 +27,67 @@ class AppointmentCont extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(20),
       onLongPress: () {
-        print("cc les amis");
+          showDialog(
+            context: context, 
+            builder: (context){
+              
+              return Center(
+                
+                child: Padding(
+                   padding:  EdgeInsets.symmetric(
+                    horizontal: MediaQuery.of(context).size.height * 0.06,
+                  ),
+                  child: Container(
+                    height: 120,
+                    padding:const EdgeInsets.only(
+                      top: 10,
+                      bottom: 0,
+                      left: 10,
+                      right: 7
+                    ),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary,
+                      borderRadius: BorderRadius.circular(20)
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center ,
+                        children: 
+                        [
+                          Text(
+                            "Voulez vous changer les informations de cette rendez vous".tr,
+                            style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 5,),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: 
+                            [
+                              MaterialButton(
+                              child: Text('oui'.tr),
+                              onPressed: (){
+                                print('oui');
+                                Navigator.pop(context);
+                              }
+                            ),
+                            Divider(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                            MaterialButton(
+                              child: Text('Annuler'.tr),
+                              onPressed: (){
+                                Navigator.pop(context);
+                              }
+                            )
+                          ],
+                          )
+                        ],
+                      ),
+                  ),
+                ),
+              );
+            }
+          );
       },
       child: Ink(
         
