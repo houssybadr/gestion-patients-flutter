@@ -1,7 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -56,7 +53,10 @@ class AppointmentCont extends StatelessWidget {
                         [
                           Text(
                             "Voulez vous changer les informations de cette rendez vous".tr,
-                            style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
+                            style:const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold
+                            ),
                           ),
                           const SizedBox(height: 5,),
                           Row(
@@ -164,5 +164,8 @@ class AppointmentCont extends StatelessWidget {
           ),
         ),
     );
+  }
+    String formatdate(){
+    return "${date.year}-${date.month}-${date.day}";
   }
 }
