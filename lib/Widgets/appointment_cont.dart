@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class AppointmentCont extends StatelessWidget {
 
@@ -26,7 +25,6 @@ class AppointmentCont extends StatelessWidget {
         print("cc les amis");
       },
       child: Ink(
-        
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primary,
             borderRadius: BorderRadius.circular(20),
@@ -86,7 +84,7 @@ class AppointmentCont extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        DateFormat('yyyy-MM-dd').format(date),
+                        formatdate(),
                         style: TextStyle(
                           color: Theme.of(context).inputDecorationTheme.prefixIconColor,
                         ),
@@ -100,5 +98,9 @@ class AppointmentCont extends StatelessWidget {
           ),
         ),
     );
+  }
+
+  String formatdate(){
+    return "${date.year}-${date.month}-${date.day}";
   }
 }
