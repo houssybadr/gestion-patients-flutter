@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/Widgets/Buttom_Nav.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
 import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
 
 class Home extends StatelessWidget{
+
+  const Home({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,7 +44,7 @@ class Home extends StatelessWidget{
           ],
         ),
       ),
-      
+      bottomNavigationBar: const ButtomNavBar(),
     );
   } 
 
