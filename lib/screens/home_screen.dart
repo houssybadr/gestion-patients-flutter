@@ -4,6 +4,8 @@ import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
 import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
+import '../Widgets/Buttom_Nav.dart';
+
 class HomeScreen extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
@@ -110,7 +112,8 @@ class HomeScreen extends StatelessWidget{
           ],
         ),
       ),
-      
+      bottomNavigationBar: const ButtomNavBar(),
+
     );
   } 
 
