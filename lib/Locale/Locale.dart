@@ -23,10 +23,16 @@ class myLocale implements Translations {
       "2": "عربي",
       "3": "الإنجليزية",
       "4": "الفرنسية",
-       "Veuillez saisir votre email": "الرجاء إدخال بريدك الإلكتروني",
-       "Envoyer":  "إرسال",
-       "Adresse e-mail invalide":"عنوان البريد الإلكتروني غير صالح",
-       "Mot de passe invalide":"كلمة المرور غير صالحة"
+      "Veuillez saisir votre email": "الرجاء إدخال بريدك الإلكتروني",
+      "Envoyer":  "إرسال",
+      "Adresse e-mail invalide":"عنوان البريد الإلكتروني غير صالح",
+      "Mot de passe invalide":"كلمة المرور غير صالحة",
+      "20":"هل ترغب في تغيير معلومات هذا الموعد؟",
+      "21":'نعم',
+      "22":"إلغاء",
+      "23":"إحصائيات المواعيد",
+      "24":"الموعد القادم",
+      "25":"مرحباً",
     },
 
     "en": {
@@ -49,11 +55,18 @@ class myLocale implements Translations {
       "2": "Arabic",
       "3": "English",
       "4": "French",
-       "Veuillez saisir votre email":"Please enter your email.",
-       "Envoyer":  "Send",
-       "Adresse e-mail invalide":"Invalid email address",
-       "Mot de passe invalide":"Invalid password"
+      "Veuillez saisir votre email":"Please enter your email.",
+      "Envoyer":  "Send",
+      "Adresse e-mail invalide":"Invalid email address",
+      "Mot de passe invalide":"Invalid password",
+      "20":"Do you want to change the information of this appointment?",
+      "21":'yes',
+      "22":"Cancel",
+      "23": "Appointment Statistics",
+      "24":"Next appointment",
+      "25":"Hello",
     },
+
     'fr': {
       "Veuillez Saisir vos information": "Veuillez Saisir vos information",
       "Veuillez Saisir vous information":"Veuillez Saisir vous information",
@@ -77,7 +90,13 @@ class myLocale implements Translations {
       "Veuillez saisir votre email":"Veuillez saisir votre email",
       "Envoyer":"Envoyer",
       "Adresse e-mail invalide":"Adresse e-mail invalide",
-      "Mot de passe invalide":"Mot de passe invalide"
+      "Mot de passe invalide":"Mot de passe invalide",
+      "20": "Voulez vous changer les informations de cette rendez vous",
+      "21":"yes",
+      "22":"Annuler",
+      "23":"Statistiques des rendez-vous",
+      "24":"Prochain rendez-vous",
+      "25":"Bonjour",
     }
   };
 }

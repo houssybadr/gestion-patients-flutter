@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -35,7 +37,7 @@ class AppointmentCont extends StatelessWidget {
                     horizontal: MediaQuery.of(context).size.height * 0.06,
                   ),
                   child: Container(
-                    height: 120,
+                    height: 200,
                     padding:const EdgeInsets.only(
                       top: 10,
                       bottom: 0,
@@ -52,30 +54,40 @@ class AppointmentCont extends StatelessWidget {
                         children: 
                         [
                           Text(
-                            "Voulez vous changer les informations de cette rendez vous".tr,
+                            "20".tr,
                             style:const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold
                             ),
                           ),
-                          const SizedBox(height: 5,),
-                          Row(
+                          const SizedBox(height: 20,),
+                          Column(
                             mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: 
                             [
-                              MaterialButton(
+                              /*MaterialButton(
                               child: Text('oui'.tr),
                               onPressed: (){
                                 print('oui');
                                 Navigator.pop(context);
                               }
-                            ),
+                            ),*/
+                            Button(onTap: (){}, text: "21".tr, height: 40),
+                            
                          
                             MaterialButton(
-                              child: Text('Annuler'.tr),
+                              child: Text(
+                               "22".tr,
+                                style: TextStyle(fontWeight: FontWeight.w500,)),
+                              height: 40,
+                              color: const Color.fromARGB(60, 245, 245, 245),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10), // Adjust the radius as needed
+                              ),
                               onPressed: (){
                                 Navigator.pop(context);
-                              }
+                              }  
                             )
                           ],
                           )

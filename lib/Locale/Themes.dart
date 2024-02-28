@@ -86,6 +86,8 @@ class Themes{
       selectionColor:  Color.fromARGB(109, 104, 58, 183),
       selectionHandleColor: Colors.deepPurple,
     )
+
+    
   );
 
   //----Dark Mode

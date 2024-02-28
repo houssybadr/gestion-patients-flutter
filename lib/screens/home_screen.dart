@@ -2,23 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
 import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
-import 'package:percent_indicator/percent_indicator.dart';
+import 'package:get/get.dart';
 
 import '../Widgets/Buttom_Nav.dart';
 import '../Widgets/circular_statistiques.dart';
 
 class HomeScreen extends StatelessWidget{
-
+  const HomeScreen({super.key});
   
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:const CustomAppBar(
-        title: "Bonjour Badr",
+        title: "Badr",
         image: "images/badr.jpg",
       ),
       drawer:const SideMenu( 
-
         image: "images/badr.jpg", 
         name: "Badr houssy"
       ),
@@ -31,13 +30,37 @@ class HomeScreen extends StatelessWidget{
         child: ListView(
           children: [
             const SizedBox(height: 15,),
-            Title(color: Theme.of(context).colorScheme.onBackground, child: Text('Next appointement')),
+            Title(
+              color: Theme.of(context).colorScheme.onBackground, 
+              child: Text(
+                '24'.tr,
+                style:const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800
+                ),
+              )
+            ),
             const SizedBox(height: 10,),
-            AppointmentCont(title: "Surgery", date: DateTime.now(), docName: "Salim zraidi", image: "images/surgery.png", docImage: "images/badr.jpg"),
+            AppointmentCont(
+              title: "Surgery", 
+              date: DateTime.now(), 
+              docName: "Salim zraidi", 
+              image: "images/surgery.png", 
+              docImage: "images/badr.jpg"
+            ),
             const SizedBox(height: 20,),
-            Title(color: Theme.of(context).colorScheme.onBackground, child: Text('Statistiques des rendez-vous')),
+            Title(
+              color: Theme.of(context).colorScheme.onBackground, 
+              child: Text(
+                '23'.tr,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+                
+                )
+            ),
             const SizedBox(height: 10,),
-
            Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
@@ -85,7 +108,6 @@ class HomeScreen extends StatelessWidget{
                           fontSize: 15,
                       ),
                     ),
-
                   ],
                 )
               ],
