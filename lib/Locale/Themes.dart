@@ -38,7 +38,6 @@ class Themes{
         borderSide: const BorderSide(
           color: Colors.deepPurple,
           width: 2.0,
-          
         ),  
               
       ),

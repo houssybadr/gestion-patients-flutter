@@ -70,9 +70,7 @@ class AppointmentCont extends StatelessWidget {
                                 Navigator.pop(context);
                               }
                             ),
-                            Divider(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
+                         
                             MaterialButton(
                               child: Text('Annuler'.tr),
                               onPressed: (){
