@@ -7,6 +7,8 @@ import 'package:percent_indicator/percent_indicator.dart';
 import '../Widgets/Buttom_Nav.dart';
 
 class HomeScreen extends StatelessWidget{
+
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,10 +36,20 @@ class HomeScreen extends StatelessWidget{
             AppointmentCont(title: "Surgery", date: DateTime.now(), docName: "Salim zraidi", image: "images/surgery.png", docImage: "images/badr.jpg"),
             const SizedBox(height: 15,),
            Container(
+            
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               color: Theme.of(context).colorScheme.primary,
-            ),
+              boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 4,
+                spreadRadius: 2,
+              ),
+            ],
+          ),
+            
+            
             padding:const EdgeInsets.symmetric(vertical: 15),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -45,58 +57,27 @@ class HomeScreen extends StatelessWidget{
               [
                 Column(
                   children: [
-                    CircularPercentIndicator(
-                      animation: true,
-                      animationDuration: 1100,
-                      radius: MediaQuery.of(context).size.width* .2,
+                    CircularStatistique.normal(
                       percent: 0.7,
-                      progressColor: Theme.of(context).colorScheme.secondary,
-                      backgroundColor: Colors.deepPurple.shade100,
-                      lineWidth: 17,
-                      circularStrokeCap: CircularStrokeCap.round,
-                      center: Text(
-                        "60%",
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 20),
-                        ),
                     ),
                     const SizedBox(height: 10,),
                     Text(
-                      "Rendez-vous attendu",
+                      "R/V attendu",
                       style: TextStyle(
                           color: Colors.deepPurple.shade200,
                           fontWeight: FontWeight.bold,
                           fontSize: 15
                       ),
                     ),
-
                   ],
                 ),
                 const SizedBox(width: 10,),
                 Column(
                   children: [
-                    CircularPercentIndicator(
-                       animation: true,
-                      animationDuration: 1100,
-                      radius: MediaQuery.of(context).size.width* .2,
-                      percent: 0.3,
-                      progressColor: Colors.red,
-                      backgroundColor: Colors.red.shade100,
-                      lineWidth: 17,
-                      circularStrokeCap: CircularStrokeCap.round,
-                      center: Text(
-                        "30%",
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 20),
-                        ),
-                    ),
+                    CircularStatistique.red(percent: 0.3),
                     const SizedBox(height: 10,),
                     Text(
-                      "Rendez-vous anullè",
+                      "R/V anullè",
                       style: TextStyle(
                           color: Colors.red.shade200,
                           fontWeight: FontWeight.bold,
@@ -118,4 +99,50 @@ class HomeScreen extends StatelessWidget{
   } 
 
 
+}
+
+// ignore: must_be_immutable
+class CircularStatistique extends StatelessWidget {
+
+  double percent=0;
+  Color? _color;
+  late Color _backgroundColor;
+  late Color _centerColor;
+  CircularStatistique.normal({
+    super.key,
+    required this.percent,
+  });
+  CircularStatistique.red({
+    super.key,
+    required this.percent,
+   
+  }){
+    _centerColor=Colors.red.shade300;
+    _backgroundColor=Colors.red.shade100;
+    _color =Colors.red;
+  }
+
+
+  
+
+  @override
+  Widget build(BuildContext context) {
+    return CircularPercentIndicator(
+      animation: true,
+      animationDuration: 1100,
+      radius: MediaQuery.of(context).size.width* .19,
+      percent: percent,
+      progressColor:_color??Theme.of(context).colorScheme.secondary,
+      backgroundColor: _color==null?Colors.deepPurple.shade100:_backgroundColor,
+      lineWidth: 16,
+      circularStrokeCap: CircularStrokeCap.round,
+      center: Text(
+        "${percent*100}%",
+        style: TextStyle(
+          color: _color==null?Colors.deepPurple.shade300:_centerColor,
+          fontWeight: FontWeight.w800,
+          fontSize: 20),
+        ),
+    );
+  }
 }

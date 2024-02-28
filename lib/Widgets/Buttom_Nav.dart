@@ -12,7 +12,7 @@ class ButtomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     BottomNavBarController controller = Get.find<BottomNavBarController>();
     return Container(
-      decoration: BoxDecoration(
+      /*decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primary, // Set background color of the container
         borderRadius: const BorderRadius.only( // Apply border radius to the container
           topLeft: Radius.circular(20.0),
@@ -25,8 +25,8 @@ class ButtomNavBar extends StatelessWidget {
             spreadRadius: 2,
           ),
         ],
-      ),
-      height: 50, // Adjust the height as per your requirement
+      ),*/
+      height: MediaQuery.of(context).size.height * .06, // Adjust the height as per your requirement
       child: Obx(() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(controller.icons.length, (index) {
@@ -50,7 +50,7 @@ class ButtomNavBar extends StatelessWidget {
                     color: controller.selectedIndex.value == index
                         ? Theme.of(context).colorScheme.secondary
                         : Theme.of(context).colorScheme.onSecondary,
-                    fontSize: 15.0, // Adjust the font size as per your requirement
+                    fontSize: 12.0, // Adjust the font size as per your requirement
                   ),
                 ),
               ],

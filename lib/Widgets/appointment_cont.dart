@@ -88,7 +88,9 @@ class AppointmentCont extends StatelessWidget {
           );
       },
       child: Ink(
-        
+        padding:const EdgeInsets.symmetric(
+          vertical: 5
+        ),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primary,
             borderRadius: BorderRadius.circular(20),
@@ -132,7 +134,7 @@ class AppointmentCont extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
+                padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Divider(
                     color: Theme.of(context).inputDecorationTheme.prefixIconColor,
                   ),

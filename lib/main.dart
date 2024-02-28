@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Locale/Locale.dart';
 import 'package:gestion_patients_flutter/Locale/Themes.dart';
-import 'package:gestion_patients_flutter/controllers/buttomNav_Controller.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
-import 'package:gestion_patients_flutter/screens/login_screen.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'controllers/buttomNav_Controller.dart';
+
 
 void main() async {
-await GetStorage.init(); // hady kan stock biha ay laungage tselectat bch fch dir refrech myrj3ch l device laungage 
+await GetStorage.init(); 
   runApp(
     GestionPatient()
     );
@@ -24,6 +24,7 @@ class GestionPatient extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(BottomNavBarController());
+
     Get.put(TextFieldController());
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
