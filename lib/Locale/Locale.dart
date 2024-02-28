@@ -92,7 +92,7 @@ class myLocale implements Translations {
       "Adresse e-mail invalide":"Adresse e-mail invalide",
       "Mot de passe invalide":"Mot de passe invalide",
       "20": "Voulez vous changer les informations de cette rendez vous",
-      "21":"yes",
+      "21":"oui",
       "22":"Annuler",
       "23":"Statistiques des rendez-vous",
       "24":"Prochain rendez-vous",
