@@ -19,26 +19,28 @@ class ButtomNavBar extends StatelessWidget {
                   controller.updateIndex(index);
                   controller.navigateToPage(index);
                 },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      controller.icons[index],
-                      color: controller.selectedIndex.value == index
-                          ? Theme.of(context).colorScheme.secondary
-                          : Theme.of(context).colorScheme.onSecondary,
-                    ),
-                    Text(
-                      controller.labels[index].tr,
-                      style: TextStyle(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        controller.icons[index],
                         color: controller.selectedIndex.value == index
                             ? Theme.of(context).colorScheme.secondary
                             : Theme.of(context).colorScheme.onSecondary,
-                        fontSize: 12.0,
                       ),
-                    ),
-                  ],
+                      Text(
+                        controller.labels[index].tr,
+                        style: TextStyle(
+                          color: controller.selectedIndex.value == index
+                              ? Theme.of(context).colorScheme.secondary
+                              : Theme.of(context).colorScheme.onSecondary,
+                          fontSize: 12.0,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             }),
