@@ -33,6 +33,10 @@ class myLocale implements Translations {
       "23":"إحصائيات المواعيد",
       "24":"الموعد القادم",
       "25":"مرحباً",
+      "26": "الصفحة الرئيسية",
+      "27": "مواعيد",
+      "28": "سجل التصفح",
+      "29":"إشعارات"
     },
 
     "en": {
@@ -65,6 +69,10 @@ class myLocale implements Translations {
       "23": "Appointment Statistics",
       "24":"Next appointment",
       "25":"Hello",
+      "26": "Home",
+      "27": "appointments",
+      "28": "History",
+      "29":"Notification"
     },
 
     'fr': {
@@ -97,6 +105,10 @@ class myLocale implements Translations {
       "23":"Statistiques des rendez-vous",
       "24":"Prochain rendez-vous",
       "25":"Bonjour",
+      "26": "Accueil",
+      "27": "Rendez-vous",
+      "28": "Historique",
+      "29":"Notification"
     }
   };
 }
