@@ -29,9 +29,7 @@ class AppointmentCont extends StatelessWidget {
           showDialog(
             context: context, 
             builder: (context){
-              
               return Center(
-                
                 child: Padding(
                    padding:  EdgeInsets.symmetric(
                     horizontal: MediaQuery.of(context).size.height * 0.06,
@@ -66,20 +64,9 @@ class AppointmentCont extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: 
                             [
-                              /*MaterialButton(
-                              child: Text('oui'.tr),
-                              onPressed: (){
-                                print('oui');
-                                Navigator.pop(context);
-                              }
-                            ),*/
                             Button(onTap: (){}, text: "21".tr, height: 40),
-                            
-                         
+                            const SizedBox(height: 5,),
                             MaterialButton(
-                              child: Text(
-                               "22".tr,
-                                style: TextStyle(fontWeight: FontWeight.w500,)),
                               height: 40,
                               color: const Color.fromARGB(60, 245, 245, 245),
                               shape: RoundedRectangleBorder(
@@ -87,7 +74,10 @@ class AppointmentCont extends StatelessWidget {
                               ),
                               onPressed: (){
                                 Navigator.pop(context);
-                              }  
+                              },
+                              child: Text(
+                               "22".tr,
+                                style:const TextStyle(fontWeight: FontWeight.w500,))  
                             )
                           ],
                           )
