@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/screens/Appointments_Screen.dart';
+import 'package:gestion_patients_flutter/screens/History_Screen.dart';
+import 'package:gestion_patients_flutter/screens/Notifications_Screen.dart';
+import 'package:gestion_patients_flutter/screens/home_screen.dart';
 import 'package:get/get.dart';
 
 class BottomNavBarController extends GetxController {
@@ -10,31 +14,45 @@ class BottomNavBarController extends GetxController {
   ];
 
   final List<String> labels = [
-    'Home',
-    'Rendez-vous',
-    'Historique',
-    'notification',
+    '26'.tr,
+    '27'.tr,
+    '28'.tr,
+    '29'.tr,
   ];
 
   var selectedIndex = 0.obs;
 
-  void updateIndex(int index) {
-    selectedIndex.value = index;
+ @override
+  void onInit() {
+    super.onInit();
+    // Set the default page to the home page when the controller is initialized
+    updateIndex(0);
   }
 
-  // void navigateToScreen(int index) {
-  //   switch (index) {
-  //     case 0:
-  //       Get.to(() => HomeScreen());
-  //       break;
-  //     case 1:
-  //       Get.to(() => AppointmentScreen());
-  //       break;
-  //     case 2:
-  //       Get.to(() => HistoryScreen());
-  //       break;
-  //     default:
-  //       break;
-  //   }
-  // }
+  void updateIndex(int index) {
+    if (selectedIndex.value != index) {
+      selectedIndex.value = index;
+        update();
+    }
+  }
+
+  void navigateToPage(int index) {
+  switch (index) {
+    case 0:
+      Get.offAll(() => HomeScreen());
+      break;
+    case 1:
+       Get.offAll(() =>AppointmentsScreen());
+      break;
+    case 2:
+       Get.offAll(() =>HistoryScreen());
+      break;
+    case 3:
+      Get.offAll(() =>NotificationsScreen());
+      break;
+    default:
+      break;
+  }
+}
+
 }
