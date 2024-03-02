@@ -10,7 +10,8 @@ class ButtomNavBar extends StatelessWidget {
     return GetBuilder<BottomNavBarController>(
       builder: (controller) {
         return Container(
-          height: MediaQuery.of(context).size.height * .06,
+          padding: EdgeInsets.zero,
+          height: (MediaQuery.of(context).size.height * .07)>60?(MediaQuery.of(context).size.height * .08):60,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(controller.icons.length, (index) {
