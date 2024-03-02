@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
-import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
+//import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
 import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/Buttom_Nav.dart';
+import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
 
 class HomeScreen extends StatelessWidget{
@@ -41,10 +42,10 @@ class HomeScreen extends StatelessWidget{
               )
             ),
             const SizedBox(height: 10,),
-            AppointmentCont(
+            PatientAppointement(
               title: "Surgery", 
               date: DateTime.now(), 
-              docName: "Salim zraidi", 
+              docName: "Imad Skalo", 
               image: "images/surgery.png", 
               docImage: "images/badr.jpg"
             ),

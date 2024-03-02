@@ -14,7 +14,7 @@ import 'controllers/buttomNav_Controller.dart';
 void main() async {
 await GetStorage.init(); 
   runApp(
-    GestionPatient()
+    const GestionPatient()
     );
 }
 
@@ -36,7 +36,7 @@ class GestionPatient extends StatelessWidget {
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      home:  HomeScreen(),
+      home:   const HomeScreen(),
     );
   }
 }
