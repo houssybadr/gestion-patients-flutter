@@ -106,8 +106,7 @@ class PatientAppointement extends StatelessWidget {
                     value: 'Modifier',
                     child: Row(
                       children: [
-                        const Text('Modifier'),
-                        const SizedBox(width: 10,),
+                        const Text('Modifier '),
                         Expanded(child: Container()),
                         const Icon(Icons.edit),
                       ],
@@ -117,7 +116,10 @@ class PatientAppointement extends StatelessWidget {
                     value: 'Annuler',
                     child: Row(
                       children: [
-                        const Text('Annuler',style: TextStyle(color: Colors.red),),
+                        const Text(
+                          'Annuler ',
+                          style: TextStyle(color: Colors.red),
+                        ),
                         Expanded(child: Container()),
                         const Icon(Icons.delete_rounded,color: Colors.red,),
                       ],

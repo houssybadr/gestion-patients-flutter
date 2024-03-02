@@ -22,27 +22,27 @@ class CircularStatistique extends StatelessWidget {
     _color =Colors.red;
   }
 
-
-  
-
   @override
   Widget build(BuildContext context) {
     return CircularPercentIndicator(
       animation: true,
       animationDuration: 1100,
-      radius: MediaQuery.of(context).size.width* .19,
+      radius: (MediaQuery.of(context).size.width/MediaQuery.of(context).size.height)<1.63
+        ?MediaQuery.of(context).size.width* .19
+        :MediaQuery.of(context).size.width* .09,
       percent: percent,
       progressColor:_color??Theme.of(context).colorScheme.secondary,
       backgroundColor: _color==null?Colors.deepPurple.shade100:_backgroundColor,
-      lineWidth: 16,
+      lineWidth: (MediaQuery.of(context).size.width/MediaQuery.of(context).size.height)<1.63?16:25,
       circularStrokeCap: CircularStrokeCap.round,
       center: Text(
         "${percent*100}%",
         style: TextStyle(
           color: _color==null?Colors.deepPurple.shade300:_centerColor,
           fontWeight: FontWeight.w800,
-          fontSize: 20),
+          fontSize: 20
         ),
+      ),
     );
   }
 }
