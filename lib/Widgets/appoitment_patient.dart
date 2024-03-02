@@ -83,7 +83,7 @@ class PatientAppointement extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('dr .$docName'),
+                        Text(docName),
                         const SizedBox(height: 7),
                         Text(formatDate()),
                       ],
