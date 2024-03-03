@@ -39,16 +39,16 @@ class BottomNavBarController extends GetxController {
   void navigateToPage(int index) {
   switch (index) {
     case 0:
-      Get.offAll(() => HomeScreen());
+      //Get.offAll(() => HomeScreen());
       break;
     case 1:
-       Get.offAll(() =>AppointmentsScreen());
+      //Get.offAll(() =>AppointmentsScreen());
       break;
     case 2:
-       Get.offAll(() =>HistoryScreen());
+      //Get.offAll(() =>HistoryScreen());
       break;
     case 3:
-      Get.offAll(() =>NotificationsScreen());
+      //Get.offAll(() =>NotificationsScreen());
       break;
     default:
       break;
