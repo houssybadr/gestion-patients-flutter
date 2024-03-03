@@ -24,17 +24,20 @@ class HomeScreen extends StatelessWidget{
         name: "Badr houssy"
       ),
 
-      body: Padding(
-        padding:  EdgeInsets.symmetric(
-          horizontal: MediaQuery.of(context).size.height * 0.02,
-          vertical: MediaQuery.of(context).size.height * 0.02
+      body: ListView(
+        children: [
+          SizedBox(height: MediaQuery.of(context).size.height * .015),
+          Padding(
+            padding:  EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
+            child: CalendarHome(),
           ),
-        child: ListView(
-          children: [
-            const SizedBox(height: 10,),
-            CalendarHome(),
-            const SizedBox(height: 15,),
-            Title(
+          SizedBox(height: MediaQuery.of(context).size.height * .04),
+          Padding(
+            padding:  EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),              child: Title(
               color: Theme.of(context).colorScheme.onBackground, 
               child: Text(
                 '24'.tr,
@@ -44,16 +47,26 @@ class HomeScreen extends StatelessWidget{
                 ),
               )
             ),
-            const SizedBox(height: 10,),
-            PatientAppointement(
+          ),
+          const SizedBox(height: 10,),
+          Padding(
+            padding:  EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
+            child: PatientAppointement(
               title: "Surgery", 
               date: DateTime.now(), 
               docName: "Imad Skalo", 
               image: "images/surgery.png", 
               docImage: "images/badr.jpg"
             ),
-            const SizedBox(height: 20,),
-            Title(
+          ),
+          SizedBox(height: MediaQuery.of(context).size.height * .04),
+          Padding(
+            padding:  EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
+            child: Title(
               color: Theme.of(context).colorScheme.onBackground, 
               child: Text(
                 '23'.tr,
@@ -61,64 +74,68 @@ class HomeScreen extends StatelessWidget{
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
                 ),
-                
                 )
             ),
-            const SizedBox(height: 10,),
-           Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: Theme.of(context).colorScheme.primary,
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 4,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            
-            padding:const EdgeInsets.symmetric(vertical: 15),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: 
-              [
-                Column(
-                  children: [
-                    CircularStatistique.normal(
-                      percent: 0.7,
-                    ),
-                    const SizedBox(height: 10,),
-                    Text(
-                      "R/V attendu",
-                      style: TextStyle(
-                          color: Colors.deepPurple.shade200,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15
+          ),
+          const SizedBox(height: 10,),
+          Padding(
+            padding:  EdgeInsets.symmetric(
+                horizontal: MediaQuery.of(context).size.height * 0.02,
+              ),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: Theme.of(context).colorScheme.primary,
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 4,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+              
+              padding:const EdgeInsets.symmetric(vertical: 15),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: 
+                [
+                  Column(
+                    children: [
+                      CircularStatistique.normal(
+                        percent: 0.7,
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 10,),
-                Column(
-                  children: [
-                    CircularStatistique.red(percent: 0.3),
-                    const SizedBox(height: 10,),
-                    Text(
-                      "R/V anullè",
-                      style: TextStyle(
-                          color: Colors.red.shade200,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
+                      const SizedBox(height: 10,),
+                      Text(
+                        "R/V attendu",
+                        style: TextStyle(
+                            color: Colors.deepPurple.shade200,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15
+                        ),
                       ),
-                    ),
-                  ],
-                )
-              ],
+                    ],
+                  ),
+                  const SizedBox(width: 10,),
+                  Column(
+                    children: [
+                      CircularStatistique.red(percent: 0.3),
+                      const SizedBox(height: 10,),
+                      Text(
+                        "R/V anullè",
+                        style: TextStyle(
+                            color: Colors.red.shade200,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
             ),
-           )
-          ],
-        ),
+          )
+        ],
       ),
       bottomNavigationBar: const ButtomNavBar(),
 

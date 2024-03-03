@@ -45,10 +45,14 @@ class CalendarHome extends StatelessWidget{
                 const SizedBox(width: 5),
                 Text(
                   "${DateTime.now().day} ${months[DateTime.now().month-1]} ${DateTime.now().year}",
+                  style:const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800
+                  ),
                 )
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
@@ -68,8 +72,13 @@ class CalendarHome extends StatelessWidget{
                   final date = _date.add(Duration(days: index - _date.weekday + 1));
                   final iscurrentdate = date.day == _date.day ;
                   return Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 2
+                      ),
                       decoration: BoxDecoration(
-                        color: iscurrentdate ? Colors.deepPurple[300] : null, //testing if the current date is the indexed date
+                      
+                        color: iscurrentdate ? Colors.deepPurple.shade100 : null, 
                         borderRadius: BorderRadius.circular(10),
                       ),
                       width: 40,
@@ -77,10 +86,16 @@ class CalendarHome extends StatelessWidget{
                         children: [
                           Text(
                             days[DateTime.now().add(Duration(days: index)).weekday-1],
+                            style:iscurrentdate?const TextStyle(color: Colors.black54):null,
+
                           ),
-                          const SizedBox(height: 20),
+                          Divider(
+                            color:iscurrentdate?Colors.black54:Theme.of(context).colorScheme.onPrimary, 
+                          ),
+                          const SizedBox(height: 17),
                           Text(
                             "${date.day}",
+                            style:iscurrentdate?const TextStyle(color: Colors.black54):null,
                           )
                         ],
                       ),
