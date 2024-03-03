@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
+import 'package:gestion_patients_flutter/Widgets/calendarhome.dart';
 //import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
 import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
 import 'package:get/get.dart';
@@ -30,6 +31,8 @@ class HomeScreen extends StatelessWidget{
           ),
         child: ListView(
           children: [
+            const SizedBox(height: 10,),
+            CalendarHome(),
             const SizedBox(height: 15,),
             Title(
               color: Theme.of(context).colorScheme.onBackground, 
