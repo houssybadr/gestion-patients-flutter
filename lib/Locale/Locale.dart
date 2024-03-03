@@ -36,7 +36,26 @@ class myLocale implements Translations {
       "26": "الصفحة الرئيسية",
       "27": "مواعيد",
       "28": "سجل التصفح",
-      "29":"إشعارات"
+      "29":"إشعارات",
+      "Jan": "يناير",
+      "Feb": "فبراير",
+      "Mar": "مارس",
+      "Apr": "ابريل",
+      "May": "ماي",
+      "Jun": "يونيو",
+      "Jul": "يوليوز",
+      "Aug": "غشت",
+      "Sep": "شتنبر",
+      "Oct": "اكتوبر",
+      "Nov": "نونبر",
+      "Dec": "دجنبر",
+      "Tue": "ثلاثاء" ,
+      "Wed": "اربعاء" ,
+      "Thu": "خميس" ,
+      "Fri": "جمعة" ,
+      "Sat": "سبت" ,
+      "Sun": "احد" ,
+      "Mon": "اثنين" 
     },
 
     "en": {
@@ -72,7 +91,26 @@ class myLocale implements Translations {
       "26": "Home",
       "27": "appointments",
       "28": "History",
-      "29":"Notification"
+      "29":"Notification",
+      "Jan": "Jav",
+      "Dec": "Dec",
+      "Feb": "Fev",
+      "Mar": "Mar",
+      "Apr": "Avr",
+      "May": "May",
+      "Jun": "Jun",
+      "Jul": "Jui",
+      "Aug": "Aou",
+      "Sep": "Sep",
+      "Oct": "Oct",
+      "Nov": "Nov",
+      "Tue": "Mar" ,
+      "Wed": "Mer" ,
+      "Thu": "Jeu" ,
+      "Fri": "Ven" ,
+      "Sat": "Sam" ,
+      "Sun": "Dim" ,
+      "Mon": "Lun" 
     },
 
     'fr': {
@@ -108,7 +146,26 @@ class myLocale implements Translations {
       "26": "Accueil",
       "27": "Rendez-vous",
       "28": "Historique",
-      "29":"Notification"
+      "29":"Notification",
+      "Jan": "Jan",
+      "Dec": "Dec",
+      "Feb": "Feb",
+      "Mar": "Mar",
+      "Apr": "Apr",
+      "May": "May",
+      "Jun": "Jun",
+      "Jul": "Jul", 
+      "Aug": "Aug",
+      "Sep": "Sep",
+      "Oct": "Oct",
+      "Nov": "Nov",
+      "Tue": "Tue" ,
+      "Wed": "Wen" ,
+      "Thu": "Thu" ,
+      "Fri": "Fri" ,
+      "Sat": "Sat" ,
+      "Sun": "Sun" ,
+      "Mon": "Mon" 
     }
   };
 }
