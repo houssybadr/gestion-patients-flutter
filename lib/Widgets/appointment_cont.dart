@@ -151,7 +151,7 @@ class AppointmentCont extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        DateFormat('yyyy-MM-dd').format(date),
+                        "${date.year}-${date.month}-${date.day}",
                         style: TextStyle(
                           color: Theme.of(context).inputDecorationTheme.prefixIconColor,
                         ),
@@ -165,8 +165,5 @@ class AppointmentCont extends StatelessWidget {
           ),
         ),
     );
-  }
-    String formatdate(){
-    return "${date.year}-${date.month}-${date.day}";
   }
 }
