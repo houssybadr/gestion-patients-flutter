@@ -44,7 +44,7 @@ class CalendarHome extends StatelessWidget{
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  "${months[DateTime.now().month-1]} ${DateTime.now().day},${DateTime.now().year}",
+                  "${DateTime.now().day} ${months[DateTime.now().month-1]} ${DateTime.now().year}",
                 )
               ],
             ),
@@ -52,7 +52,7 @@ class CalendarHome extends StatelessWidget{
             Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(10),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
