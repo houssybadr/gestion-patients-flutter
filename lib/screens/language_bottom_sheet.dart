@@ -8,7 +8,7 @@ class LangugeSheet{
         context: context, 
         builder: (BuildContext context){
           return Container(
-            height: MediaQuery.of(context).size.height * 0.25,
+            height: 180,
             decoration: BoxDecoration(
               color:Theme.of(context).colorScheme.primary,
               borderRadius:const BorderRadius.only(
