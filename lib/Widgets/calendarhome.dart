@@ -44,7 +44,7 @@ class CalendarHome extends StatelessWidget{
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  "${months[DateTime.now().month-1]} ${DateTime.now().day},${DateTime.now().year}",
+                  "${months[_date.month-1]} ${_date.day},${_date.year}",
                   style:const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800
@@ -81,17 +81,13 @@ class CalendarHome extends StatelessWidget{
                         borderRadius: BorderRadius.circular(15),
                       ),
                       width: 45,
-                      
                       child: Column(
                         children: [
                           Text(
-                            days[DateTime.now().add(Duration(days: index)).weekday-1],
+                            days[index],
                             style:iscurrentdate?const TextStyle(color: Colors.black54):null,
                           ),
-                          Divider(
-                            color:iscurrentdate?Colors.black54:Theme.of(context).colorScheme.onPrimary,
-                          ),
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 20),
                           Text(
                             "${date.day}",
                             style:iscurrentdate?const TextStyle(color: Colors.black54):null,
