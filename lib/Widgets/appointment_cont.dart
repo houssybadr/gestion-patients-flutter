@@ -20,148 +20,81 @@ class AppointmentCont extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(20),
-      onLongPress: () {
-          showDialog(
-            context: context, 
-            builder: (context){
-              return Center(
-                child: Padding(
-                   padding:  EdgeInsets.symmetric(
-                    horizontal: MediaQuery.of(context).size.height * 0.06,
-                  ),
-                  child: Container(
-                    height: 200,
-                    padding:const EdgeInsets.only(
-                      top: 10,
-                      bottom: 0,
-                      left: 10,
-                      right: 7
-                    ),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary,
-                      borderRadius: BorderRadius.circular(20)
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center ,
-                        children: 
-                        [
-                          Text(
-                            "20".tr,
-                            style:const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold
-                            ),
-                          ),
-                          const SizedBox(height: 20,),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: 
-                            [
-                            Button(onTap: (){}, text: "21".tr, height: 40),
-                            const SizedBox(height: 5,),
-                            MaterialButton(
-                              height: 40,
-                              color: const Color.fromARGB(60, 245, 245, 245),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10), // Adjust the radius as needed
-                              ),
-                              onPressed: (){
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                               "22".tr,
-                                style:const TextStyle(fontWeight: FontWeight.w500,))  
-                            )
-                          ],
-                          )
-                        ],
-                      ),
-                  ),
-                ),
-              );
-            }
-          );
-      },
-      child: Ink(
-        padding:const EdgeInsets.symmetric(
-          vertical: 5
+    return Ink(
+      padding:const EdgeInsets.symmetric(
+        vertical: 5
+      ),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primary,
+          borderRadius: BorderRadius.circular(20),
+        
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 4,
+              spreadRadius: 2,
+            ),
+          ],
         ),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(20),
-          
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 4,
-                spreadRadius: 2,
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              ListTile(
-                title: Text(
-                  title,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                  ),
-                ),
-                subtitle: Row(
-                  children: [
-                    const SizedBox(height: 30),
-                    CircleAvatar(
-                      backgroundImage: AssetImage(docImage),
-                      radius: 10,
-                    ),
-                    const SizedBox(width : 10),
-                    Text(
-                      "dr. $docName",
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-                trailing: CircleAvatar(
-                  backgroundImage: AssetImage(image),
-                  radius: 25,
+        child: Column(
+          children: [
+            ListTile(
+              title: Text(
+                title,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onPrimary,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                child: Divider(
-                    color: Theme.of(context).inputDecorationTheme.prefixIconColor,
-                  ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+              subtitle: Row(
                 children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.calendar_month_outlined,
-                        color: Theme.of(context).inputDecorationTheme.prefixIconColor,
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        "${date.year}-${date.month}-${date.day}",
-                        style: TextStyle(
-                          color: Theme.of(context).inputDecorationTheme.prefixIconColor,
-                        ),
-                      )
-                    ],
+                  const SizedBox(height: 30),
+                  CircleAvatar(
+                    backgroundImage: AssetImage(docImage),
+                    radius: 10,
+                  ),
+                  const SizedBox(width : 10),
+                  Text(
+                    "dr. $docName",
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSecondary,
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 5),
-            ],
-          ),
+              trailing: CircleAvatar(
+                backgroundImage: AssetImage(image),
+                radius: 25,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Divider(
+                  color: Theme.of(context).inputDecorationTheme.prefixIconColor,
+                ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.calendar_month_outlined,
+                      color: Theme.of(context).inputDecorationTheme.prefixIconColor,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      "${date.year}-${date.month}-${date.day}",
+                      style: TextStyle(
+                        color: Theme.of(context).inputDecorationTheme.prefixIconColor,
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 5),
+          ],
         ),
-    );
+      );
   }
 }

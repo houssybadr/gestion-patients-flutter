@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../Widgets/Buttom_Nav.dart';
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
+import 'atended_appointements_screen.dart';
 
 class HomeScreen extends StatelessWidget{
   const HomeScreen({super.key});
@@ -74,7 +75,7 @@ class HomeScreen extends StatelessWidget{
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
                 ),
-                )
+              )
             ),
           ),
           const SizedBox(height: 10,),
@@ -102,8 +103,17 @@ class HomeScreen extends StatelessWidget{
                 [
                   Column(
                     children: [
-                      CircularStatistique.normal(
-                        percent: 0.7,
+                      Hero(
+                        
+                        tag: 'atended-appoitements',
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.to(()=>const AtendedAppointementsScreen());
+                          },
+                          child: CircularStatistique.normal(
+                            percent: 0.7,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 10,),
                       Text(
