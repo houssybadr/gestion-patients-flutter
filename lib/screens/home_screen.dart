@@ -108,7 +108,13 @@ class HomeScreen extends StatelessWidget{
                         tag: 'atended-appoitements',
                         child: GestureDetector(
                           onTap: () {
-                            Get.to(()=>const AtendedAppointementsScreen());
+                            Get.to(
+                              ()=>const AtendedAppointementsScreen(),
+                              transition: Transition.downToUp, // Set the transition type
+                              duration: Duration(milliseconds: 600), // Set the transition duration
+                              arguments: {'heroTag': 'atended-appoitements'
+                            }, // Pass hero tag as arguments
+                            );
                           },
                           child: CircularStatistique.normal(
                             percent: 0.7,
