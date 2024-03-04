@@ -19,14 +19,14 @@ class CalendarHome extends StatelessWidget{
     "Dec".tr
   ];
 
-  final List<String> days = [
+  final List<String> days = [ 
+    "Mon".tr,
     "Tue".tr,
     "Wed".tr,
     "Thu".tr,
     "Fri".tr,
     "Sat".tr,
     "Sun".tr,
-    "Mon".tr
   ]; 
 
   CalendarHome({super.key});
@@ -44,7 +44,7 @@ class CalendarHome extends StatelessWidget{
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  "${DateTime.now().day} ${months[DateTime.now().month-1]} ${DateTime.now().year}",
+                  "${_date.day} ${months[_date.month-1]} ${_date.year}",
                 )
               ],
             ),
@@ -76,7 +76,7 @@ class CalendarHome extends StatelessWidget{
                       child: Column(
                         children: [
                           Text(
-                            days[DateTime.now().add(Duration(days: index)).weekday-1],
+                            days[index],
                           ),
                           const SizedBox(height: 20),
                           Text(
