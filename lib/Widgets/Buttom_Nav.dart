@@ -18,40 +18,33 @@ class ButtomNavBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             
             children: List.generate(controller.icons.length, (index) {
-              return Expanded(
-                                      
-                child: InkWell(
-                  onTap: () {
-                    controller.updateIndex(index);
-                    controller.navigateToPage(index);
-                  },
-                  splashColor: Colors.deepPurple.shade100, // Remove splash effect
-                  highlightColor: Colors.transparent, 
-                  borderRadius: const BorderRadius.all(Radius.elliptical(15, 50)),
-                  splashFactory:InkRipple.splashFactory,
+              return InkWell(
+                onTap: () {
+                  controller.updateIndex(index);
+                  controller.navigateToPage(index);
+                },
+               
+                
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.max
-                    ,
-                    children: [
-                      Icon(
-                        controller.icons[index],
+                  children: [
+                    Icon(
+                      controller.icons[index],
+                      color: controller.selectedIndex.value == index
+                          ? Theme.of(context).colorScheme.secondary
+                          : Theme.of(context).colorScheme.onSecondary,
+                    ),
+                    Text(
+                      controller.labels[index].tr,
+                      style: TextStyle(
                         color: controller.selectedIndex.value == index
                             ? Theme.of(context).colorScheme.secondary
                             : Theme.of(context).colorScheme.onSecondary,
+                        fontSize: 12.0,
                       ),
-                      Text(
-                        controller.labels[index].tr,
-                        style: TextStyle(
-                          color: controller.selectedIndex.value == index
-                              ? Theme.of(context).colorScheme.secondary
-                              : Theme.of(context).colorScheme.onSecondary,
-                          fontSize: 12.0,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               );
             }),

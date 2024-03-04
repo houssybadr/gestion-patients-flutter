@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/Widgets/Button.dart';
-import 'package:get/get.dart';
 class AppointmentCont extends StatelessWidget {
 
   final String title;
