@@ -19,14 +19,14 @@ class CalendarHome extends StatelessWidget{
     "Dec".tr
   ];
 
-  final List<String> days = [
+  final List<String> days = [ 
+    "Mon".tr,
     "Tue".tr,
     "Wed".tr,
     "Thu".tr,
     "Fri".tr,
     "Sat".tr,
     "Sun".tr,
-    "Mon".tr
   ]; 
 
   CalendarHome({super.key});
@@ -44,11 +44,7 @@ class CalendarHome extends StatelessWidget{
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  "${months[DateTime.now().month-1]} ${DateTime.now().day},${DateTime.now().year}",
-                  style:const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800
-                  ),
+                  "${DateTime.now().day} ${months[DateTime.now().month-1]} ${DateTime.now().year}",
                 )
               ],
             ),
@@ -86,11 +82,6 @@ class CalendarHome extends StatelessWidget{
                         children: [
                           Text(
                             days[DateTime.now().add(Duration(days: index)).weekday-1],
-                            style:iscurrentdate?const TextStyle(color: Colors.black54):null,
-
-                          ),
-                          Divider(
-                            color:iscurrentdate?Colors.black54:Theme.of(context).colorScheme.onPrimary, 
                           ),
                           const SizedBox(height: 17),
                           Text(
