@@ -29,17 +29,20 @@ class LoginScreen extends StatelessWidget {
            
             Column(
               children: [
-                 Row(
-                  children :
-                  [ 
-                    Expanded(
-                      child: Image(
-                        height: MediaQuery.of(context).size.height * 0.38,
-                        image:const AssetImage('images/image1.png'),
-                      )
-                    ),
-                  ] 
-                ),
+                 Hero(
+                  tag: 'logo',
+                   child: Row(
+                    children :
+                    [ 
+                      Expanded(
+                        child: Image(
+                          height: MediaQuery.of(context).size.height * 0.38,
+                          image:const AssetImage('images/image1.png'),
+                        )
+                      ),
+                    ] 
+                                   ),
+                 ),
               ],
             ),
              SizedBox(height:MediaQuery.of(context).size.height * 0.06),
@@ -78,7 +81,12 @@ class LoginScreen extends StatelessWidget {
                     children: [
                       Expanded(child: Container()),
                       GestureDetector(
-                          onTap:(){ Get.to(()=>const ResetPassword());},
+                          onTap:(){ 
+                            Get.to(
+                              ()=>const ResetPassword(),
+                              transition: Transition.downToUp
+                              );
+                            },
                           child: Text(
                             "Mot de passe oublie?".tr,
                             style: TextStyle(
@@ -96,7 +104,11 @@ class LoginScreen extends StatelessWidget {
                   Button(
                     onTap: (){
                       if( _loginFormKey.currentState!.validate()){
-                        Get.offAll(HomeScreen());
+                        Get.offAll(
+                          const HomeScreen(),
+                          transition: Transition.rightToLeft,
+                          duration: const Duration(milliseconds: 500)
+                        );
                       }   
                     }, 
                     text: "Se connecter".tr, 
@@ -119,7 +131,14 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
                         GestureDetector(
-                          onTap:(){ Get.to(()=>const SignUpScreen());},
+                          onTap:(){ 
+                            Get.to(
+                              ()=>const SignUpScreen(),
+                              transition: Transition.downToUp,
+                              duration:const Duration(milliseconds: 400)
+                              );
+                            
+                          },
                           child:Text(
                              "Creer Compte".tr,
                             style: TextStyle(

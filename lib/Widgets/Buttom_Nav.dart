@@ -9,45 +9,47 @@ class ButtomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<BottomNavBarController>(
       builder: (controller) {
-        return Container(
-          padding: EdgeInsets.zero,
-          height: (MediaQuery.of(context).size.height * .07)>60?(MediaQuery.of(context).size.height * .08):60,
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            
-            children: List.generate(controller.icons.length, (index) {
-              return InkWell(
-                onTap: () {
-                  controller.updateIndex(index);
-                  controller.navigateToPage(index);
-                },
-               
-                
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+        return Expanded(
+          child: Container(
+            padding: EdgeInsets.zero,
+            height: (MediaQuery.of(context).size.height * .07)>60?(MediaQuery.of(context).size.height * .08):60,
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              
+              children: List.generate(controller.icons.length, (index) {
+                return InkWell(
+                  onTap: () {
+                    controller.updateIndex(index);
+                    controller.navigateToPage(index);
+                  },
+                 
                   
-                  children: [
-                    Icon(
-                      controller.icons[index],
-                      color: controller.selectedIndex.value == index
-                          ? Theme.of(context).colorScheme.secondary
-                          : Theme.of(context).colorScheme.onSecondary,
-                    ),
-                    Text(
-                      controller.labels[index].tr,
-                      style: TextStyle(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    
+                    children: [
+                      Icon(
+                        controller.icons[index],
                         color: controller.selectedIndex.value == index
                             ? Theme.of(context).colorScheme.secondary
                             : Theme.of(context).colorScheme.onSecondary,
-                        fontSize: 12.0,
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }),
+                      Text(
+                        controller.labels[index].tr,
+                        style: TextStyle(
+                          color: controller.selectedIndex.value == index
+                              ? Theme.of(context).colorScheme.secondary
+                              : Theme.of(context).colorScheme.onSecondary,
+                          fontSize: 12.0,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ),
           ),
         );
       },

@@ -25,18 +25,20 @@ class SignUpScreen extends StatelessWidget {
             const SizedBox(height:20),
              Column(
               children: [
-                 Row(
-                  children :
-                  [ 
-                    Expanded( 
-                      child: Image(
-                        image:const AssetImage('images/image1.png'),
-                       height: MediaQuery.of(context).size.height * 0.2,
-
-                      )
-                    ),
-                  ] 
-                ),
+                Hero(
+                  tag: 'logo',
+                   child: Row(
+                    children :
+                    [ 
+                      Expanded(
+                        child: Image(
+                          height: MediaQuery.of(context).size.height * 0.2,
+                          image:const AssetImage('images/image1.png'),
+                        )
+                      ),
+                    ] 
+                                   ),
+                 ),
               ],
             ),
             SizedBox(height:MediaQuery.of(context).size.height * 0.02),

@@ -28,7 +28,7 @@ class CircularStatistique extends StatelessWidget {
       animation: true,
       animationDuration: 1100,
       radius: (MediaQuery.of(context).size.width/MediaQuery.of(context).size.height)<1.63
-        ?MediaQuery.of(context).size.width* .19
+        ?MediaQuery.of(context).size.width* .18
         :MediaQuery.of(context).size.width* .09,
       percent: percent,
       progressColor:_color??Theme.of(context).colorScheme.secondary,

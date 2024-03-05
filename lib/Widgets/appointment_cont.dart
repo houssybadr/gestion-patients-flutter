@@ -18,7 +18,7 @@ class AppointmentCont extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Ink(
+    return Container(
       padding:const EdgeInsets.symmetric(
         vertical: 5
       ),
