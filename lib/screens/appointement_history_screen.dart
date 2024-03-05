@@ -18,8 +18,8 @@ class AppointementsHistoryScreen extends StatelessWidget {
             pinned: true,
             floating: false,
             expandedHeight: (MediaQuery.of(context).size.width / MediaQuery.of(context).size.height) < 1.63
-                ? (MediaQuery.of(context).size.width * 0.19 * 2) + 70
-                : (MediaQuery.of(context).size.width * 0.09 * 2) + 70,
+                ? (MediaQuery.of(context).size.width * 0.19 * 2.1) + 80
+                : (MediaQuery.of(context).size.width * 0.09 * 2.1) + 80,
             flexibleSpace: FlexibleSpaceBar(
               title:(Get.find<AppoitmentHistoryScreenController>().type==Type.attended)
                ?Text(
@@ -55,11 +55,8 @@ class AppointementsHistoryScreen extends StatelessWidget {
                       duration:const Duration(milliseconds: 600), 
                     );
                   },
-                  child: Padding(
-                    padding:const EdgeInsets.only(bottom: 8),
-                    child: CircularStatistique.red(
-                      percent: 0.3
-                    ),
+                  child: CircularStatistique.red(
+                    percent: 0.3
                   ),
                 ),
               ),

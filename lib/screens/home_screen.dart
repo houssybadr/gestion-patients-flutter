@@ -1,9 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/calendarhome.dart';
-//import 'package:gestion_patients_flutter/Widgets/appointment_cont.dart';
 import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
 import 'package:get/get.dart';
 
@@ -101,7 +98,7 @@ class HomeScreen extends StatelessWidget{
                 ],
               ),
               
-              padding:const EdgeInsets.symmetric(vertical: 20),
+              padding:const EdgeInsets.symmetric(vertical: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: 
@@ -117,8 +114,8 @@ class HomeScreen extends StatelessWidget{
 
                             Get.to(
                               ()=>const AppointementsHistoryScreen(),
-                              transition: Transition.downToUp, // Set the transition type
-                              duration:const Duration(milliseconds: 600), // Set the transition duration
+                              transition: Transition.downToUp, 
+                              duration:const Duration(milliseconds: 600),
                             );
                           },
                           child: Padding(
@@ -176,7 +173,8 @@ class HomeScreen extends StatelessWidget{
                 ],
               ),
             ),
-          )
+          ),
+          const SizedBox(height: 10,)
         ],
       ),
       bottomNavigationBar: const ButtomNavBar(),

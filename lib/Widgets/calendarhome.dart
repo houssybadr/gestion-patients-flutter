@@ -56,7 +56,7 @@ class CalendarHome extends StatelessWidget{
             Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(10),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
@@ -78,7 +78,7 @@ class CalendarHome extends StatelessWidget{
                       ),
                       decoration: BoxDecoration(
                         color: iscurrentdate ? Colors.deepPurple.shade100 : null, 
-                        borderRadius: BorderRadius.circular(15),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       width: 45,
                       child: Column(
