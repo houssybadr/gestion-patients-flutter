@@ -44,7 +44,7 @@ class CalendarHome extends StatelessWidget{
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  "${months[_date.month-1]} ${_date.day},${_date.year}",
+                  "${_date.day} ${months[_date.month-1]} ${_date.year}",
                   style:const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800
