@@ -23,13 +23,13 @@ class AppointementsHistoryScreen extends StatelessWidget {
             flexibleSpace: FlexibleSpaceBar(
               title:(Get.find<AppoitmentHistoryScreenController>().type==Type.attended)
                ?Text(
-                'Attended appointements',
+                "38".tr,
                 style: TextStyle(fontSize: 15,
                 fontWeight: FontWeight.w900,
                 color: Colors.deepPurple.shade200),
               )
               :Text(
-                'Cancelled appointements',
+                "39".tr,
                 style: TextStyle(fontSize: 15,
                 fontWeight: FontWeight.w900,
                 color: Colors.red.shade200),

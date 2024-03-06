@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class PatientAppointement extends StatelessWidget {
   final String title;
@@ -59,20 +60,20 @@ class PatientAppointement extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 5),
                 child: Row(
                   children: [
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Docteur :",
-                          style: TextStyle(
+                          "${"30".tr} :",
+                          style:const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        SizedBox(height: 7),
+                        const SizedBox(height: 7),
                         Text(
-                          "Date :",
-                          style: TextStyle(
+                          " ${"37".tr} :",
+                          style:const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
@@ -106,19 +107,19 @@ class PatientAppointement extends StatelessWidget {
                     value: 'Modifier',
                     child: Row(
                       children: [
-                        const Text('Modifier '),
+                        Text("33".tr),
                         Expanded(child: Container()),
                         const Icon(Icons.edit),
                       ],
                     ),
                   ),
                   PopupMenuItem(
-                    value: 'Annuler',
+                    value: "Annuler",
                     child: Row(
                       children: [
-                        const Text(
-                          'Annuler ',
-                          style: TextStyle(color: Colors.red),
+                        Text(
+                          "32".tr,
+                          style:const TextStyle(color: Colors.red),
                         ),
                         Expanded(child: Container()),
                         const Icon(Icons.delete_rounded,color: Colors.red,),
@@ -137,8 +138,12 @@ class PatientAppointement extends StatelessWidget {
               ),
               Expanded(child: Container()),
               GestureDetector(
-                child: const Row(
-                  children: [Text('File'), Icon(Icons.navigate_next_rounded)],
+                child:  Row(
+                  children: 
+                  [
+                    Text('36'.tr), 
+                    const Icon(Icons.navigate_next_rounded)
+                  ],
                 ),
               )
             ],

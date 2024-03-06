@@ -128,7 +128,7 @@ class HomeScreen extends StatelessWidget{
                       ),
                       const SizedBox(height: 10,),
                       Text(
-                        "Attended",
+                        "34".tr,
                         style: TextStyle(
                             color: Colors.deepPurple.shade200,
                             fontWeight: FontWeight.bold,
@@ -161,7 +161,7 @@ class HomeScreen extends StatelessWidget{
                       ),
                       const SizedBox(height: 10,),
                       Text(
-                        "Canceled",
+                        "35".tr,
                         style: TextStyle(
                             color: Colors.red.shade200,
                             fontWeight: FontWeight.bold,
