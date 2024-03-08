@@ -19,47 +19,44 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
 
   @override
   Widget build(BuildContext context,) {
-    return Hero(
-      tag: 'navbar',
-      child: AppBar(
-        title: Text("${"25".tr} ${title??''}"),
-        leading:image==null?null: Padding(
-          padding:const EdgeInsets.all(9.0),
-          child: Builder(builder: (context){
-            return InkWell(
-              onTap: (){Scaffold.of(context).openDrawer();},
-              child: CircleAvatar(
-                backgroundColor:const Color.fromARGB(255, 255, 255, 255),
-                backgroundImage:  AssetImage(image??''),
-                radius: 50,
-              ),
-            );}
-          ),
+    return AppBar(
+      title: Text("${"25".tr} ${title??''}"),
+      leading:image==null?null: Padding(
+        padding:const EdgeInsets.all(9.0),
+        child: Builder(builder: (context){
+          return InkWell(
+            onTap: (){Scaffold.of(context).openDrawer();},
+            child: CircleAvatar(
+              backgroundColor:const Color.fromARGB(255, 255, 255, 255),
+              backgroundImage:  AssetImage(image??''),
+              radius: 50,
+            ),
+          );}
         ),
-        toolbarHeight: 55,
-        actions: [
-          IconButton(
-            onPressed: (){
-              LangugeSheet.up(context);
-            },
-            icon: const Icon(Icons.language_sharp),
-            iconSize: 30, 
-          ),
-          GetBuilder<DarkLightModeController>(
-            builder: (controller) {
-              return IconButton(
-                onPressed: () {
-                  controller.modeToggle(); 
-                },
-                icon: controller.themeModeIcon,
-                iconSize: 30, 
-              );
-            },
-          ),
-          
-         
-        ],
       ),
+      toolbarHeight: 55,
+      actions: [
+        IconButton(
+          onPressed: (){
+            LangugeSheet.up(context);
+          },
+          icon: const Icon(Icons.language_sharp),
+          iconSize: 30, 
+        ),
+        GetBuilder<DarkLightModeController>(
+          builder: (controller) {
+            return IconButton(
+              onPressed: () {
+                controller.modeToggle(); 
+              },
+              icon: controller.themeModeIcon,
+              iconSize: 30, 
+            );
+          },
+        ),
+        
+       
+      ],
     );
   }
   

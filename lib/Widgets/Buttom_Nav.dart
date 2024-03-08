@@ -9,26 +9,31 @@ class ButtomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<BottomNavBarController>(
       builder: (controller) {
-        return Expanded(
-          child: Container(
-            padding: EdgeInsets.zero,
-            height: (MediaQuery.of(context).size.height * .07)>60?(MediaQuery.of(context).size.height * .08):60,
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              
-              children: List.generate(controller.icons.length, (index) {
-                return InkWell(
+        return Container(
+          padding: EdgeInsets.zero,
+          height: (MediaQuery.of(context).size.height * .07)>60?(MediaQuery.of(context).size.height * .08):60,
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            
+            children: List.generate(controller.icons.length, (index) {
+              return Expanded(
+                                      
+                child: InkWell(
                   onTap: () {
                     controller.updateIndex(index);
                     controller.navigateToPage(index);
                   },
-                 
+                  splashColor: Colors.deepPurple.shade100, // Remove splash effect
+                  highlightColor: Colors.transparent, 
+                  borderRadius: const BorderRadius.all(Radius.elliptical(15, 50)),
+                  splashFactory:InkRipple.splashFactory,
                   
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    
+                    mainAxisSize: MainAxisSize.max
+                    ,
                     children: [
                       Icon(
                         controller.icons[index],
@@ -47,9 +52,9 @@ class ButtomNavBar extends StatelessWidget {
                       ),
                     ],
                   ),
-                );
-              }),
-            ),
+                ),
+              );
+            }),
           ),
         );
       },

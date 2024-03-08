@@ -136,8 +136,7 @@ class LoginScreen extends StatelessWidget {
                               ()=>const SignUpScreen(),
                               transition: Transition.downToUp,
                               duration:const Duration(milliseconds: 400)
-                              );
-                            
+                              );  
                           },
                           child:Text(
                              "Creer Compte".tr,
@@ -146,15 +145,12 @@ class LoginScreen extends StatelessWidget {
                               fontSize: 13,
                               fontFamily: AutofillHints.sublocality,
                               fontWeight: FontWeight.bold
-                              
                             ),
                           ),
                         ),
-                        
                     ],
                   ),
                   const SizedBox(height: 15,),
-                  
                 ],
                 )
               )
