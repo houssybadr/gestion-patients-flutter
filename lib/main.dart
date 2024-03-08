@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import 'controllers/buttomNav_Controller.dart';
+import 'controllers/pendding_appointment_controller.dart';
 
 
 void main() async {
@@ -24,6 +25,8 @@ class GestionPatient extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(PenddingAppointmentContr());
+
     Get.put(BottomNavBarController());
     Get.put(AppoitmentHistoryScreenController());
     Get.put(TextFieldController());
