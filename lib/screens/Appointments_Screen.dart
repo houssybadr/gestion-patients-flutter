@@ -4,7 +4,6 @@ import 'package:gestion_patients_flutter/screens/add_appointement_screen.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/app_bar.dart';
-import '../Widgets/appointment_cont.dart';
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/side_menu.dart';
 import '../controllers/pendding_appointment_controller.dart';
