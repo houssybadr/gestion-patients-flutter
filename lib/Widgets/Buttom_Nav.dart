@@ -37,14 +37,14 @@ class ButtomNavBar extends StatelessWidget {
                     children: [
                       Icon(
                         controller.icons[index],
-                        color: controller.selectedIndex.value == index
+                        color: controller.selectedIndex == index
                             ? Theme.of(context).colorScheme.secondary
                             : Theme.of(context).colorScheme.onSecondary,
                       ),
                       Text(
                         controller.labels[index].tr,
                         style: TextStyle(
-                          color: controller.selectedIndex.value == index
+                          color: controller.selectedIndex == index
                               ? Theme.of(context).colorScheme.secondary
                               : Theme.of(context).colorScheme.onSecondary,
                           fontSize: 12.0,

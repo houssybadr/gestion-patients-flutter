@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 class BottomNavBarController extends GetxController {
   final List<IconData> icons = [
     Icons.home,
-    Icons.add_box_rounded,
+    Icons.add,
     Icons.history,
     Icons.notifications,
   ];
@@ -20,7 +20,7 @@ class BottomNavBarController extends GetxController {
     '29'.tr,
   ];
 
-  var selectedIndex = 0.obs;
+  var selectedIndex = 0;
 
  @override
   void onInit() {
@@ -30,8 +30,8 @@ class BottomNavBarController extends GetxController {
   }
 
   void updateIndex(int index) {
-    if (selectedIndex.value != index) {
-      selectedIndex.value = index;
+    if (selectedIndex != index) {
+      selectedIndex = index;
         update();
     }
   }
@@ -45,7 +45,7 @@ class BottomNavBarController extends GetxController {
       Get.offAll(() =>AppointmentsScreen(),transition: Transition.fade);
       break;
     case 2:
-      Get.offAll(() =>const AppointmentScreen(),transition: Transition.noTransition);
+      Get.offAll(() =>HistoryScreen(),transition: Transition.fade);
       break;
     case 3:
       Get.offAll(() =>NotificationsScreen(),transition: Transition.fade);
