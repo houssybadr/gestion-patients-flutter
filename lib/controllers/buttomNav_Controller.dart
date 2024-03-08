@@ -7,9 +7,9 @@ import 'package:get/get.dart';
 
 class BottomNavBarController extends GetxController {
   final List<IconData> icons = [
-    Icons.home,
-    Icons.add,
-    Icons.history,
+    Icons.home_filled,
+    Icons.add_box_rounded,
+    Icons.history_rounded,
     Icons.notifications,
   ];
 

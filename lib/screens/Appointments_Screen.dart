@@ -103,28 +103,25 @@ class AppointmentsScreen extends StatelessWidget {
           GetBuilder<PenddingAppointmentContr>(
             builder: (controller) {
               return Expanded(
-                child:Padding(
-                  padding:const  EdgeInsets.only(
-                ),
-                  child: ListView.builder(
-                    itemCount: controller.appointment.length,
-                    itemBuilder:(context, index) {
-                      return Padding(
-                        padding: EdgeInsets.only(
-                          top: 10,
-                          left: MediaQuery.of(context).size.height * 0.02,
-                          right: MediaQuery.of(context).size.height * 0.02,
-                        ),
-                        child: PatientAppointement(
-                          title: controller.appointment[index]!.elementAt(0),
-                          date: DateTime.parse(controller.appointment[index]!.elementAt(1)),
-                          docName: controller.appointment[index]!.elementAt(2),
-                          image: controller.appointment[index]!.elementAt(3),
-                          docImage: controller.appointment[index]!.elementAt(4),
-                        ),
-                      );
-                    },
-                  ),
+                child:ListView.builder(
+                  itemCount: controller.appointment.length,
+                  itemBuilder:(context, index) {
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        top: 10,
+                        left: MediaQuery.of(context).size.height * 0.02,
+                        right: MediaQuery.of(context).size.height * 0.02,
+                        bottom: (controller.appointment[index+1]==null)?10:0
+                      ),
+                      child: PatientAppointement(
+                        title: controller.appointment[index]!.elementAt(0),
+                        date: DateTime.parse(controller.appointment[index]!.elementAt(1)),
+                        docName: controller.appointment[index]!.elementAt(2),
+                        image: controller.appointment[index]!.elementAt(3),
+                        docImage: controller.appointment[index]!.elementAt(4),
+                      ),
+                    );
+                  },
                 )
               );
             }

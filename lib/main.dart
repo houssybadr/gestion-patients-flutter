@@ -26,7 +26,6 @@ class GestionPatient extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(PenddingAppointmentContr());
-
     Get.put(BottomNavBarController());
     Get.put(AppoitmentHistoryScreenController());
     Get.put(TextFieldController());
