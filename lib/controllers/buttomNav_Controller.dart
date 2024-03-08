@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/screens/Appointments_Screen.dart';
+import 'package:gestion_patients_flutter/screens/appointments_screen.dart';
 import 'package:gestion_patients_flutter/screens/History_Screen.dart';
 import 'package:gestion_patients_flutter/screens/Notifications_Screen.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 class BottomNavBarController extends GetxController {
   final List<IconData> icons = [
     Icons.home,
-    Icons.add,
+    Icons.add_box_rounded,
     Icons.history,
     Icons.notifications,
   ];
@@ -45,7 +45,7 @@ class BottomNavBarController extends GetxController {
       Get.offAll(() =>AppointmentsScreen(),transition: Transition.fade);
       break;
     case 2:
-      Get.offAll(() =>HistoryScreen(),transition: Transition.fade);
+      Get.offAll(() =>const AppointmentScreen(),transition: Transition.noTransition);
       break;
     case 3:
       Get.offAll(() =>NotificationsScreen(),transition: Transition.fade);
