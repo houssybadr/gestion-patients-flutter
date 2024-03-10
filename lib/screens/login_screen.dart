@@ -41,7 +41,7 @@ class LoginScreen extends StatelessWidget {
                         )
                       ),
                     ] 
-                                   ),
+                  ),
                  ),
               ],
             ),
@@ -84,7 +84,7 @@ class LoginScreen extends StatelessWidget {
                           onTap:(){ 
                             Get.to(
                               ()=>const ResetPassword(),
-                              transition: Transition.downToUp
+                              transition: Transition.fadeIn
                               );
                             },
                           child: Text(
@@ -134,7 +134,7 @@ class LoginScreen extends StatelessWidget {
                           onTap:(){ 
                             Get.to(
                               ()=>const SignUpScreen(),
-                              transition: Transition.downToUp,
+                              transition: Transition.fadeIn,
                               duration:const Duration(milliseconds: 400)
                               );  
                           },

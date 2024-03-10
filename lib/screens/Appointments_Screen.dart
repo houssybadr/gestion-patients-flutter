@@ -34,7 +34,8 @@ class AppointmentsScreen extends StatelessWidget {
               top: 20
             ),
           
-            child: GestureDetector(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(15),
               onTap: () {
                 Get.to(
                   const AddAppointement(),
@@ -42,7 +43,7 @@ class AppointmentsScreen extends StatelessWidget {
                   transition: Transition.downToUp,
                 );
               },
-              child: Container(
+              child: Ink(
                 height: 130,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
@@ -103,25 +104,39 @@ class AppointmentsScreen extends StatelessWidget {
           GetBuilder<PenddingAppointmentContr>(
             builder: (controller) {
               return Expanded(
-                child:ListView.builder(
-                  itemCount: controller.appointment.length,
-                  itemBuilder:(context, index) {
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        top: 10,
-                        left: MediaQuery.of(context).size.height * 0.02,
-                        right: MediaQuery.of(context).size.height * 0.02,
-                        bottom: (controller.appointment[index+1]==null)?10:0
+                child:Padding(
+                  padding: EdgeInsets.only(
+                    left: MediaQuery.of(context).size.height * 0.02-5,
+                    right: MediaQuery.of(context).size.height * 0.02-5,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      decoration:const BoxDecoration(
+                        color: Colors.transparent,
                       ),
-                      child: PatientAppointement(
-                        title: controller.appointment[index]!.elementAt(0),
-                        date: DateTime.parse(controller.appointment[index]!.elementAt(1)),
-                        docName: controller.appointment[index]!.elementAt(2),
-                        image: controller.appointment[index]!.elementAt(3),
-                        docImage: controller.appointment[index]!.elementAt(4),
+                      child: ListView.builder(
+                        itemCount: controller.appointment.length,
+                        itemBuilder:(context, index) {
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              top: 10,
+                              left: 5,
+                              right: 5,
+                              bottom: (controller.appointment[index+1]==null)?10:0
+                            ),
+                            child: PatientAppointement(
+                              title: controller.appointment[index]!.elementAt(0),
+                              date: DateTime.parse(controller.appointment[index]!.elementAt(1)),
+                              docName: controller.appointment[index]!.elementAt(2),
+                              image: controller.appointment[index]!.elementAt(3),
+                              docImage: controller.appointment[index]!.elementAt(4),
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
+                    ),
+                  ),
                 )
               );
             }

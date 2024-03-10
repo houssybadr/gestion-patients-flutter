@@ -60,7 +60,7 @@ class SideMenu extends StatelessWidget{
             ),
            
             ListTile2(
-              title:"SCAN DOCUMENTS",
+              title:"44".tr,
               icon:const Icon(Icons.adf_scanner_sharp),
               onTap: (){}, 
               textColor: Colors.grey,
@@ -73,15 +73,6 @@ class SideMenu extends StatelessWidget{
 
             ),
 
-            ListTile2(
-              title:"LANGAUGE",
-              icon:const Icon(Icons.language_sharp),
-              onTap: (){}, 
-              tileColor: Colors.transparent, 
-              textColor: Colors.grey,
-              iconColor: const Color.fromARGB(255, 168, 168, 168),
-            ),
-
             const Divider(
               height: 0,
               color: Color.fromARGB(255, 214, 214, 214),
@@ -89,7 +80,7 @@ class SideMenu extends StatelessWidget{
             ),
 
             ListTile2(
-              title:"SETTINGS",
+              title:"43".tr,
               icon:const Icon(Icons.settings),
               onTap: (){}, 
               tileColor: Colors.transparent, 
@@ -97,15 +88,16 @@ class SideMenu extends StatelessWidget{
               iconColor: const Color.fromARGB(255, 168, 168, 168),
             ),
 
-            const Divider(
-              height: 0,
-              color: Color.fromARGB(255, 214, 214, 214),
-            ),
+            
 
-            Expanded(
+
+             Expanded(
               child: Container()
             ),
 
+
+           
+           
             ListTile2.logout(
               onTap: () {
                 Get.offAll(const LoginScreen());

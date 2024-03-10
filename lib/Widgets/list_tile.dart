@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
+// ignore: must_be_immutable
 class ListTile2 extends StatelessWidget{
 
   final Color tileColor;
   final Color textColor;
   final Color? iconColor; 
   final Icon? icon;
-  final String title;
+  late String title;
   final VoidCallback onTap;
 
-  const ListTile2(
+  ListTile2(
     {
     required this.tileColor,
     required this.textColor,
@@ -27,11 +29,10 @@ class ListTile2 extends StatelessWidget{
       this.textColor=Colors.white,
       this.iconColor=Colors.white,
       this.icon=const Icon(Icons.logout_sharp),
-      this.title="LOGOUT",      
       required this.onTap,
       super.key
       }
-  );
+  ){title="42".tr;}
 
   @override
   Widget build(BuildContext context) {

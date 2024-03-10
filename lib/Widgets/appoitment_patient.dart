@@ -72,7 +72,7 @@ class PatientAppointement extends StatelessWidget {
                         ),
                         const SizedBox(height: 7),
                         Text(
-                          " ${"37".tr} :",
+                          "${"37".tr} :",
                           style:const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
