@@ -15,6 +15,7 @@ dependencies:
   get:
   get_storage: ^2.1.1
   percent_indicator: ^4.2.3
+  flutter_slidable: ^3.1.0
 
 dev_dependencies:
   flutter_test:

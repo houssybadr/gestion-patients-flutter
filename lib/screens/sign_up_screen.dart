@@ -1,13 +1,32 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
 import 'package:get/get.dart';
 import '../Widgets/app_bar.dart';
+import '../controllers/authentification_controller.dart';
 
 final _signUpFormKey = GlobalKey<FormState>();
 
 class SignUpScreen extends StatelessWidget {
-  const SignUpScreen({super.key});
+  late TextEditingController _firstName;
+  late TextEditingController _lastName;
+  late TextEditingController _id;
+  late TextEditingController _email;
+  late TextEditingController _phoneNumber;
+  late TextEditingController _password;
+  late TextEditingController _confirmationPassword;
+
+  SignUpScreen({super.key}){
+    _firstName=TextEditingController();
+    _lastName=TextEditingController();
+    _id=TextEditingController();
+    _email=TextEditingController();
+    _phoneNumber=TextEditingController();
+    _password=TextEditingController();
+    _confirmationPassword=TextEditingController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +46,7 @@ class SignUpScreen extends StatelessWidget {
               children: [
                 Hero(
                   tag: 'logo',
-                   child: Row(
+                  child: Row(
                     children :
                     [ 
                       Expanded(
@@ -37,7 +56,7 @@ class SignUpScreen extends StatelessWidget {
                         )
                       ),
                     ] 
-                                   ),
+                  ),
                  ),
               ],
             ),
@@ -69,14 +88,14 @@ class SignUpScreen extends StatelessWidget {
                       Expanded(
                         //prnom-----------------------/
                         child: CustomTextField.prenom(
-                          controller: null,
+                          controller: _firstName,
                         )
                       ),
                       const SizedBox(width: 10,),   
                       Expanded(
                         //nom----------------------
                         child: CustomTextField.nom(
-                          controller: null, 
+                          controller: _lastName, 
                         )
                       ),
                     ],
@@ -84,32 +103,53 @@ class SignUpScreen extends StatelessWidget {
                   //email--------------------/
                   const SizedBox(height: 15,),
                   CustomTextField.cin(
-                    controller: null,
+                    controller: _id,
                   ),
                   //email--------------------/
                   const SizedBox(height: 15,),
                   CustomTextField.email( 
-                    controller: null,
+                    controller: _email,
                   ),
                   //numero-------------------/
                   const SizedBox(height: 15,),
                   CustomTextField.phone(
-                    controller: null,
+                    controller: _phoneNumber,
                   ),
                   //mot de passe ------------/
                   const SizedBox(height: 15,),
                   CustomTextField.password(
-                    controller: null,
+                    controller: _password,
                   ),
                   //mot de passe ------------/
                   const SizedBox(height: 15,),
                   CustomTextField.comfirmPassword(
-                    controller: null,
+                    controller: _confirmationPassword,
                   ),
                   const SizedBox(height: 25,),
                   Button(
                     onTap: (){
-                      _signUpFormKey.currentState!.validate();
+                      if(_signUpFormKey.currentState!.validate()){
+                        String firstNameValue = _firstName.text;
+                        String lastNameValue = _lastName.text;
+                        String idValue = _id.text;
+                        String emailValue = _email.text;
+                        String phoneNumberValue = _phoneNumber.text;
+                        String passwordValue = _password.text;
+                        String confirmationPasswordValue = _confirmationPassword.text;
+
+                        Get.find<AuthentificationController>().signUp(
+                          context: context,
+                          firstName: firstNameValue,
+                          lastName: lastNameValue,
+                          id: idValue,
+                          email: emailValue,
+                          password: passwordValue,
+                          phoneNumber: phoneNumberValue,
+                          confirmationPassword: confirmationPasswordValue,
+                        );
+
+                      }
+                      
                     }, 
                     text: "S'identifier".tr,
                     height: 50, 

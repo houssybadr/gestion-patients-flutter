@@ -1,13 +1,21 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
 import 'package:get/get.dart';
 import '../Widgets/Button.dart';
 import '../Widgets/app_bar.dart';
+import '../controllers/authentification_controller.dart';
 
 final _resetFormKey = GlobalKey<FormState>(); 
 
 class ResetPassword extends StatelessWidget {
-  const ResetPassword({Key? key}) : super(key: key);
+  
+  late TextEditingController _email;
+
+  ResetPassword({Key? key}) : super(key: key){
+    _email=TextEditingController();
+  }
 
 
   @override
@@ -55,13 +63,15 @@ class ResetPassword extends StatelessWidget {
                   ),
                   const SizedBox(height: 15,),
                   CustomTextField.email(
-                    controller: null, 
+                    controller: _email, 
                   ),
                   const SizedBox(height: 15,),
                   Button(
                     onTap: () {
-                      if (_resetFormKey.currentState != null) {
-                        _resetFormKey.currentState!.validate();
+                      if (_resetFormKey.currentState!.validate()) {
+                        String emailValue=_email.text;
+                        Get.find<AuthentificationController>().resetPassword(emailValue);
+
                       }
                     },
                     text: "Envoyer".tr, 

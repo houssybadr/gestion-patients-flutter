@@ -9,6 +9,7 @@ import 'package:gestion_patients_flutter/screens/home_screen.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'controllers/authentification_controller.dart';
 import 'controllers/buttomNav_Controller.dart';
 import 'controllers/pendding_appointment_controller.dart';
 
@@ -31,6 +32,7 @@ class GestionPatient extends StatelessWidget {
     Get.put(TextFieldController());
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
+    Get.put(AuthentificationController());
     String currentLanguage = Get.find<LanguageController>().chosenLanguage;
     return GetMaterialApp(
       translations: myLocale(),

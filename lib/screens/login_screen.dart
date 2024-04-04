@@ -2,16 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/Button.dart';
 import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
-import 'package:gestion_patients_flutter/screens/home_screen.dart';
+import 'package:gestion_patients_flutter/controllers/authentification_controller.dart';
 import 'package:get/get.dart';
 
 import 'reset_password.dart';
 import 'sign_up_screen.dart';
 
 final _loginFormKey = GlobalKey<FormState>();
+// ignore: must_be_immutable
 class LoginScreen extends StatelessWidget {
 
-  const LoginScreen({super.key});
+  late TextEditingController _emailController;
+  late TextEditingController _passwordController;
+
+  LoginScreen({super.key}){
+    _emailController=TextEditingController();
+    _passwordController=TextEditingController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +33,6 @@ class LoginScreen extends StatelessWidget {
         child: ListView(
           children: 
            [
-           
             Column(
               children: [
                  Hero(
@@ -68,13 +74,13 @@ class LoginScreen extends StatelessWidget {
                   const SizedBox(height: 15,),
 
                   CustomTextField.email(
-                    controller: null,
+                    controller: _emailController,
                   ),
 
                   const SizedBox(height: 15,),
 
                   CustomTextField.password(
-                    controller: null,
+                    controller: _passwordController,
                   ),
                   const SizedBox(height: 15,),
                   Row(
@@ -83,7 +89,7 @@ class LoginScreen extends StatelessWidget {
                       GestureDetector(
                           onTap:(){ 
                             Get.to(
-                              ()=>const ResetPassword(),
+                              ()=> ResetPassword(),
                               transition: Transition.fadeIn
                               );
                             },
@@ -102,12 +108,13 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 25,),
                   Button(
+                    
                     onTap: (){
-                      if( _loginFormKey.currentState!.validate()){
-                        Get.offAll(
-                          const HomeScreen(),
-                          transition: Transition.rightToLeft,
-                          duration: const Duration(milliseconds: 500)
+                      if(_loginFormKey.currentState!.validate()){
+                        Get.find<AuthentificationController>().login(
+                          context: context,
+                          email:_emailController.text,
+                          password:_passwordController.text
                         );
                       }   
                     }, 
@@ -133,7 +140,7 @@ class LoginScreen extends StatelessWidget {
                         GestureDetector(
                           onTap:(){ 
                             Get.to(
-                              ()=>const SignUpScreen(),
+                              ()=>SignUpScreen(),
                               transition: Transition.fadeIn,
                               duration:const Duration(milliseconds: 400)
                               );  

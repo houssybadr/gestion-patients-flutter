@@ -100,7 +100,7 @@ class SideMenu extends StatelessWidget{
            
             ListTile2.logout(
               onTap: () {
-                Get.offAll(const LoginScreen());
+                Get.offAll( LoginScreen());
               },
             )
 

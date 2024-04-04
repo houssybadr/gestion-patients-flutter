@@ -71,6 +71,9 @@ class myLocale implements Translations {
       "42":"تسجيل خروج",
       "43":"إعدادات",
       "44":"مسح المستندات ضوئيًا",
+      "45":"ستمر",
+      "46":"رمز التأكيد غير صحيح",
+     
     },
 
     "en": {
@@ -141,6 +144,9 @@ class myLocale implements Translations {
       "42":"Logout",
       "43":"Settings",
       "44":"Scan documents",
+      "45":"Continu",
+      "46":"Confirmation password incorecct",
+
     },
 
     'fr': {
@@ -211,6 +217,9 @@ class myLocale implements Translations {
       "42":"Se déconnecter",
       "43":"Paramètres",
       "44":"Numériser des documents",
+      "45":"Continuer",
+      "46":"Code de comfirmation incorrecte",
+
     }
 
   };
