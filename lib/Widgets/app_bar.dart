@@ -5,9 +5,9 @@ import 'package:get/get.dart';
 import '../screens/language_bottom_sheet.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget{
-
+final String? image;
    final String? title;
-   final String? image;
+   
    
   const CustomAppBar(
     { 
