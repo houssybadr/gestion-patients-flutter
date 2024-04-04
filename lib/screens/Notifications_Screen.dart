@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gestion_patients_flutter/Widgets/Buttom_Nav.dart';
+import 'package:gestion_patients_flutter/Widgets/notification_list_tile.dart';
 //import 'package:flutter_slidable/flutter_slidable.dart';
 
 //import '../Widgets/notification_list_tile.dart';
@@ -16,9 +18,7 @@ class NotificationsScreen extends StatelessWidget {
           'Notifications',
           ),
       ),
-      body:Center(child: Text(
-          'Notifications',
-          ),), /*ListView.builder(
+      body:ListView.builder(
         itemCount: 10,
         itemBuilder: (BuildContext context, int index) {
           return  Slidable(
@@ -39,7 +39,7 @@ class NotificationsScreen extends StatelessWidget {
                  
                 )
               ),
-              child:const NitificationListTile(
+              child:const NotificationListTile(
                 image: 'images/image1.png', 
                 title: "Notification Title", 
                 text: "Don't miss your surgery tommorow",
@@ -47,7 +47,7 @@ class NotificationsScreen extends StatelessWidget {
             )
           );
         },
-      ),*/
+      ),
       bottomNavigationBar: const ButtomNavBar(),
     );
   }

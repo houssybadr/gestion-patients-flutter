@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-class NitificationListTile extends StatelessWidget {
+class NotificationListTile extends StatelessWidget {
 
   final String image;
   final String title;
   final String text;
 
-  const NitificationListTile(
+  const NotificationListTile(
     {
     super.key, 
     required this.image, 
