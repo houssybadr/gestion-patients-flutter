@@ -8,62 +8,53 @@ class CustomTextField extends StatelessWidget  {
 
   final InputValidation inputValidation=InputValidation();
   final TextEditingController? controller;
-  TextInputType? keyboardType;
   final CustomFieldType? type;
   
   CustomTextField.nom({
     Key? key,
     required this.controller,
-    this.keyboardType,
     this.type = CustomFieldType.lastName,
   }) : super(key: key);
 
     CustomTextField.prenom({
     Key? key,
     required this.controller,
-    this.keyboardType,
     this.type = CustomFieldType.firstName,
   }) : super(key: key);
 
   CustomTextField.cin({
     Key? key,
     required this.controller,
-    this.keyboardType,
     this.type = CustomFieldType.cin,
   }) : super(key: key);
 
   CustomTextField.email({
     Key? key,
     required this.controller,
-    this.keyboardType,
     this.type = CustomFieldType.email,
   }) : super(key: key);
 
   CustomTextField.number({
     Key? key,
     required this.controller,
-    this.keyboardType ,
     this.type = CustomFieldType.number,
   }) : super(key: key);
 
   CustomTextField.password({
     Key? key,
     required this.controller,
-    this.keyboardType,
     this.type = CustomFieldType.password,
   }) : super(key: key);
 
    CustomTextField.comfirmPassword({
     Key? key,
     required this.controller,
-    this.keyboardType,
     this.type = CustomFieldType.cofirmPassword,
   }) : super(key: key);
 
   CustomTextField.phone({
     Key? key,
     required this.controller,
-    this.keyboardType ,
     this.type = CustomFieldType.phone,
   }) : super(key: key);
 

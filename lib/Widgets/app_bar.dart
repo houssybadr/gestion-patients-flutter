@@ -10,8 +10,7 @@ final String? image;
    
    
   const CustomAppBar(
-    { 
-    Key? key,
+    {super.key,  
     this.title, 
     this.image, 
     }

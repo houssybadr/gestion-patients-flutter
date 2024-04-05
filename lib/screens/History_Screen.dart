@@ -5,6 +5,8 @@ import '../Widgets/app_bar.dart';
 import '../Widgets/side_menu.dart';
 
 class HistoryScreen extends StatelessWidget {
+  const HistoryScreen({super.key});
+
   @override
    Widget build(BuildContext context) {
     return const  Scaffold(
@@ -23,7 +25,7 @@ class HistoryScreen extends StatelessWidget {
           style: TextStyle(fontSize: 20.0),
         ),
       ),
-      bottomNavigationBar: const ButtomNavBar(),
+      bottomNavigationBar: ButtomNavBar(),
     );
   }
 }

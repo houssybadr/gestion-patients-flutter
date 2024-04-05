@@ -73,7 +73,8 @@ class myLocale implements Translations {
       "44":"مسح المستندات ضوئيًا",
       "45":"ستمر",
       "46":"رمز التأكيد غير صحيح",
-     
+      "47":"إضافة تقرير"
+
     },
 
     "en": {
@@ -146,6 +147,7 @@ class myLocale implements Translations {
       "44":"Scan documents",
       "45":"Continu",
       "46":"Confirmation password incorecct",
+      "47":"Add repport"
 
     },
 
@@ -219,7 +221,7 @@ class myLocale implements Translations {
       "44":"Numériser des documents",
       "45":"Continuer",
       "46":"Code de comfirmation incorrecte",
-
+      "47":"Ajouter rapport"
     }
 
   };
