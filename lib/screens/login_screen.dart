@@ -143,7 +143,7 @@ class LoginScreen extends StatelessWidget {
                               ()=>SignUpScreen(),
                               transition: Transition.fadeIn,
                               duration:const Duration(milliseconds: 400)
-                              );  
+                            );  
                           },
                           child:Text(
                              "Creer Compte".tr,

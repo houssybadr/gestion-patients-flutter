@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/Widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/Widgets/calendarhome.dart';
-import 'package:gestion_patients_flutter/Widgets/side_menu.dart';
 import 'package:get/get.dart';
 
-import '../Widgets/Buttom_Nav.dart';
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
 import '../controllers/apoitment_history_screen_controller.dart';

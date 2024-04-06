@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:gestion_patients_flutter/Widgets/Buttom_Nav.dart';
 import 'package:gestion_patients_flutter/Widgets/notification_list_tile.dart';
 //import 'package:flutter_slidable/flutter_slidable.dart';
 

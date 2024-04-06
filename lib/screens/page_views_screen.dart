@@ -28,16 +28,16 @@ class MainScreen extends StatelessWidget {
         height: MediaQuery.of(context).size.height,
         child: PageView(
           controller: Get.find<BottomNavBarController>().pageController,
-          children: [
+          onPageChanged: Get.find<BottomNavBarController>().onPageChanged,
+          children: const [
             HomeScreen(),
             AppointmentsScreen(),
             HistoryScreen(),
             NotificationsScreen(),
           ],
-          onPageChanged: Get.find<BottomNavBarController>().onPageChanged,
         ),
       ),
-      bottomNavigationBar: ButtomNavBar(), // Add your bottom navigation bar here
+      bottomNavigationBar:const ButtomNavBar(), // Add your bottom navigation bar here
     );
   }
 }

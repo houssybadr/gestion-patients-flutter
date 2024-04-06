@@ -147,15 +147,11 @@ class SignUpScreen extends StatelessWidget {
                           phoneNumber: phoneNumberValue,
                           confirmationPassword: confirmationPasswordValue,
                         );
-
                       }
-                      
                     }, 
                     text: "S'identifier".tr,
                     height: 50, 
                   ),
-
-                 
                 ],
                 )
               )

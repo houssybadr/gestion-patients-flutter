@@ -1,8 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/Widgets/Buttom_Nav.dart';
-
-import '../Widgets/app_bar.dart';
-import '../Widgets/side_menu.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});

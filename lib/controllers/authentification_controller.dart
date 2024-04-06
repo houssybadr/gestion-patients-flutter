@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/screens/page_views_screen.dart';
 import 'package:get/get.dart';
 
 import '../screens/alert_dialog.dart';
-import '../screens/home_screen.dart';
 
 class AuthentificationController extends GetxController {
 
@@ -10,7 +10,7 @@ class AuthentificationController extends GetxController {
     try {
       print("email: $email\npassword: $password");
       Get.offAll(
-        const HomeScreen(),
+        ()=>const MainScreen(),
         transition: Transition.rightToLeft,
         duration: const Duration(milliseconds: 500)
       );
