@@ -73,7 +73,17 @@ class myLocale implements Translations {
       "44":"مسح المستندات ضوئيًا",
       "45":"ستمر",
       "46":"رمز التأكيد غير صحيح",
-      "47":"إضافة تقرير"
+      "47":"إضافة تقرير",
+      "48":"تخطيط جلسة أخرى",
+      "49":"سبب الاستشارة",
+      "50":"لماذا استشار المريض هذه الجلسة",
+      "51":"الفحوصات التي تم إجراؤها",
+      "52":"... ,وصف الفحوصات الطبية",
+      "53":"تشخيص",
+      "54":"استنتاج أو نتيجة الفحص الطبي",
+      "55":"العلاج الموصوف",
+      "56":"الأدوية التي تم إعطاؤها للمريض",
+
 
     },
 
@@ -147,8 +157,16 @@ class myLocale implements Translations {
       "44":"Scan documents",
       "45":"Continu",
       "46":"Confirmation password incorecct",
-      "47":"Add repport"
-
+      "47":"Add repport",
+      "48":"Schedule another session",
+      "49":"Reason for consultation",
+      "50":"Why the patient consulted this session",
+      "51":"Exams conducted",
+      "52":"Description of medical exams, etc...",
+      "53":"Diagnosis",
+      "54":"Conclusion or result of the medical examination",
+      "55":"Prescribed treatment",
+      "56":"Medications given to the patient",
     },
 
     'fr': {
@@ -221,7 +239,16 @@ class myLocale implements Translations {
       "44":"Numériser des documents",
       "45":"Continuer",
       "46":"Code de comfirmation incorrecte",
-      "47":"Ajouter rapport"
+      "47":"Ajouter rapport",
+      "48":"Plannifier une autre seance",
+      "49":"Motif de consultation ",
+      "50":"Pourquoi le patient a consulté cette séance ",
+      "51":"Examens réalisés ",
+      "52":"Description des examens médicaux, etc... ",
+      "53":"Diagnostic",
+      "54":"Conclusion ou résultat de l'examen médical",
+      "55":"Traitement prescrit ",
+      "56":"Médicaments donnés au patient",
     }
 
   };

@@ -56,7 +56,7 @@ class AddReportScreen extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    "Plannifier une autre seance".tr,
+                    "48".tr,
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -118,9 +118,9 @@ class AddReportScreen extends StatelessWidget {
                       const SizedBox(width: 5,),
                       Title(              
                         color: Theme.of(context).colorScheme.onBackground, 
-                        child: const Text(
-                          "Motif de consultation ",
-                          style: TextStyle(
+                        child: Text(
+                          "49".tr,
+                          style:const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800
                           ),
@@ -131,7 +131,7 @@ class AddReportScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
-                  hint: 'Pourquoi le patient a consulté cette séance ', 
+                  hint: '50'.tr, 
                   minimumLines: 2, 
                   maximumLines: 4, 
                   controller: _reasonForConsultation,
@@ -151,9 +151,9 @@ class AddReportScreen extends StatelessWidget {
                       const SizedBox(width: 5,),
                       Title(              
                         color: Theme.of(context).colorScheme.onBackground, 
-                        child: const Text(
-                          "Examens réalisés ",
-                          style: TextStyle(
+                        child: Text(
+                          "51".tr,
+                          style:const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800
                           ),
@@ -164,7 +164,7 @@ class AddReportScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
-                  hint: 'Description des examens médicaux, etc... ', 
+                  hint: '52'.tr, 
                   minimumLines: 3, 
                   maximumLines: 4, 
                   controller: _testsConducted,
@@ -184,9 +184,9 @@ class AddReportScreen extends StatelessWidget {
                       const SizedBox(width: 5,),         
                       Title(              
                         color: Theme.of(context).colorScheme.onBackground, 
-                        child: const Text(
-                          "Diagnostic ",
-                          style: TextStyle(
+                        child: Text(
+                          "53".tr,
+                          style:const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800
                           ),
@@ -197,7 +197,7 @@ class AddReportScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
-                  hint: 'Conclusion ou résultat de l\'examen médical ', 
+                  hint: '54'.tr, 
                   minimumLines: 3, 
                   maximumLines: 4, 
                   controller: _diagnosis,
@@ -217,9 +217,9 @@ class AddReportScreen extends StatelessWidget {
                       const SizedBox(width: 5,),
                       Title(              
                         color: Theme.of(context).colorScheme.onBackground, 
-                        child: const Text(
-                          "Traitement prescrit ",
-                          style: TextStyle(
+                        child: Text(
+                          "55".tr,
+                          style:const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800
                           ),
@@ -230,7 +230,7 @@ class AddReportScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
-                  hint: 'Médicaments donnés au patient. ', 
+                  hint: '56'.tr, 
                   minimumLines: 2, 
                   maximumLines: 4, 
                   controller: _prescribedTreatment,
