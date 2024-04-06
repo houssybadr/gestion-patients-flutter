@@ -6,6 +6,7 @@ import "package:get/get.dart";
 
 final _addRepportScreenFormKey = GlobalKey<FormState>();
 
+// ignore: must_be_immutable
 class AddReportScreen extends StatelessWidget {
 
   late TextEditingController _reasonForConsultation;
@@ -106,7 +107,7 @@ class AddReportScreen extends StatelessWidget {
                 //Motif De Consultation 
                 Padding(
                   padding: const EdgeInsets.only(
-                    left: 20,
+                    left: 0,
                   ),
                   child: Row(
                     children: [
@@ -139,7 +140,7 @@ class AddReportScreen extends StatelessWidget {
                //Examen realisé 
                 Padding(
                   padding: const EdgeInsets.only(
-                    left: 20,
+                    left: 0,
                   ),
                   child: Row(
                     children: [
@@ -172,7 +173,7 @@ class AddReportScreen extends StatelessWidget {
                 //Diagnostic
                 Padding(
                   padding: const EdgeInsets.only(
-                    left: 20,
+                    left: 0,
                   ),
                   child: Row(
                     children: [
@@ -205,7 +206,7 @@ class AddReportScreen extends StatelessWidget {
                 //Diagnostic
                 Padding(
                   padding: const EdgeInsets.only(
-                    left: 20,
+                    left: 0,
                   ),
                   child: Row(
                     children: [
