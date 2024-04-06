@@ -14,15 +14,6 @@ class AppointmentsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return   Scaffold(
-      appBar:const CustomAppBar(
-        title: "Badr",
-        image: "images/badr.jpg",
-      ),
-      drawer:const SideMenu( 
-        image: "images/badr.jpg", 
-        name: "Badr houssy"
-      ),
-      bottomNavigationBar:const ButtomNavBar(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -16,14 +16,7 @@ class HomeScreen extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:const CustomAppBar(
-        title: "Badr",
-        image: "images/badr.jpg",
-      ),
-      drawer:const SideMenu( 
-        image: "images/badr.jpg", 
-        name: "Badr houssy"
-      ),
+    
 
       body: ListView(
         children: [
@@ -177,7 +170,7 @@ class HomeScreen extends StatelessWidget{
           const SizedBox(height: 10,)
         ],
       ),
-      bottomNavigationBar: const ButtomNavBar(),
+     
 
     );
   } 

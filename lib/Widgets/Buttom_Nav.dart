@@ -19,21 +19,18 @@ class ButtomNavBar extends StatelessWidget {
             
             children: List.generate(controller.icons.length, (index) {
               return Expanded(
-                                      
                 child: InkWell(
-                  onTap: () {
+                  onTap:(){
                     controller.updateIndex(index);
                     controller.navigateToPage(index);
                   },
-                  splashColor: Colors.deepPurple.shade100, // Remove splash effect
+                  splashColor: Colors.deepPurple.shade100,
                   highlightColor: Colors.transparent, 
                   borderRadius: const BorderRadius.all(Radius.elliptical(15, 50)),
                   splashFactory:InkRipple.splashFactory,
-                  
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.max
-                    ,
+                    mainAxisSize: MainAxisSize.max,
                     children: [
                       Icon(
                         controller.icons[index],

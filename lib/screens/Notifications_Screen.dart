@@ -13,11 +13,7 @@ class NotificationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
 
-      appBar: AppBar(
-        title:const Text(
-          'Notifications',
-          ),
-      ),
+      
       body:ListView.builder(
         itemCount: 10,
         itemBuilder: (BuildContext context, int index) {
@@ -48,7 +44,7 @@ class NotificationsScreen extends StatelessWidget {
           );
         },
       ),
-      bottomNavigationBar: const ButtomNavBar(),
+     
     );
   }
 }
