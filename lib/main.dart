@@ -6,7 +6,6 @@ import 'package:gestion_patients_flutter/controllers/apoitment_history_screen_co
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
-import 'package:gestion_patients_flutter/screens/add_report_screen.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';

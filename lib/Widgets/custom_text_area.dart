@@ -24,7 +24,7 @@ class CustomTextArea extends StatelessWidget {
           maxLines: maximumLines,
           minLines: minimumLines,
           validator: (value){
-              if(value==null||value.isEmpty) return "Ce champ est vid".tr;
+              if(value==null||value.isEmpty)return "Ce champ est vide".tr;
               return null;
           },
           keyboardType: TextInputType.text,
