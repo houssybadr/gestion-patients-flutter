@@ -34,7 +34,7 @@ class NotificationsScreen extends StatelessWidget {
               ],
               ),
             child: Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 border: Border(
                  
                 )

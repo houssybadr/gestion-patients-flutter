@@ -38,7 +38,7 @@ class AppointmentsScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(15),
               onTap: () {
                 Get.to(
-                  const AddAppointement(),
+                  ()=>const AddAppointement(),
                   duration:const Duration(milliseconds: 600),
                   transition: Transition.downToUp,
                 );

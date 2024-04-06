@@ -6,7 +6,6 @@ import '../screens/home_screen.dart';
 
 class AuthentificationController extends GetxController {
 
- 
   void login({required BuildContext context,required String email,required String password}){
     try {
       print("email: $email\npassword: $password");

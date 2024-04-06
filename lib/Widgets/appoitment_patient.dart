@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/screens/add_report_screen.dart';
 import 'package:get/get.dart';
 
 class PatientAppointement extends StatelessWidget {
@@ -126,6 +127,16 @@ class PatientAppointement extends StatelessWidget {
                       ],
                     ),
                   ),
+                  PopupMenuItem(
+                    value: "ajouterRapport",
+                    child: Row(
+                      children: [
+                        Text("47".tr),
+                        Expanded(child: Container()),
+                        const Icon(Icons.add_circle_sharp),
+                      ],
+                    )
+                  )
                 ],
                 onSelected: (String value) {
                   switch (value) {
@@ -133,6 +144,12 @@ class PatientAppointement extends StatelessWidget {
                       break;
                     case 'Modifier':
                       break;
+                    case 'ajouterRapport':
+                      Get.to(
+                        ()=> AddReportScreen(),
+                        duration:const Duration(milliseconds: 600),
+                        transition: Transition.downToUp,
+                      );
                   }
                 },
               ),
@@ -156,4 +173,9 @@ class PatientAppointement extends StatelessWidget {
   String formatDate() {
     return "${date.year}-${date.month<10?"0${date.month}":'${date.month}'}-${date.day<10?"0${date.day}":'${date.day}'}";
   }
+}
+enum PopupMenuItemType{
+  suprimer,
+  modifier,
+  ajouerRapport
 }
