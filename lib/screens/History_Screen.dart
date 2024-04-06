@@ -10,14 +10,7 @@ class HistoryScreen extends StatelessWidget {
   @override
    Widget build(BuildContext context) {
     return const  Scaffold(
-      appBar: CustomAppBar(
-        title: "Badr",
-        image: "images/badr.jpg",
-      ),
-      drawer: SideMenu( 
-        image: "images/badr.jpg", 
-        name: "Badr houssy"
-      ),
+      
       body: Center(
         
         child: Text(
@@ -25,7 +18,7 @@ class HistoryScreen extends StatelessWidget {
           style: TextStyle(fontSize: 20.0),
         ),
       ),
-      bottomNavigationBar: ButtomNavBar(),
+     
     );
   }
 }

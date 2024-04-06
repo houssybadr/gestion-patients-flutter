@@ -7,6 +7,7 @@ import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller
 import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
+import 'package:gestion_patients_flutter/util/pageviews.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -43,7 +44,7 @@ class GestionPatient extends StatelessWidget {
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      home:   const HomeScreen(),
+      home: const MainScreen(),
     );
   }
 }
