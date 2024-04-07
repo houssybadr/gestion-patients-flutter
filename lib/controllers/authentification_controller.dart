@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/screens/page_views_screen.dart';
 import 'package:get/get.dart';
 
 import '../screens/alert_dialog.dart';

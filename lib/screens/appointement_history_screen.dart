@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../Widgets/appointment_cont.dart';
 import '../Widgets/circular_statistiques.dart';
-import '../controllers/apoitment_history_screen_controller.dart';
 
 class AppointementsHistoryScreen extends GetView {
   const AppointementsHistoryScreen({Key? key}) : super(key: key);

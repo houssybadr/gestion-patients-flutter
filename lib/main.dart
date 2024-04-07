@@ -29,7 +29,6 @@ class GestionPatient extends StatelessWidget {
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
 
-    Get.put(AddAppointementController());
     String currentLanguage = Get.find<LanguageController>().chosenLanguage;
     return GetMaterialApp(
       translations: myLocale(),

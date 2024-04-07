@@ -36,7 +36,7 @@ class AppPages {
       page: ()=> AddAppointementScreen(),
       transitionDuration:const Duration(milliseconds: 600),
       transition: Transition.downToUp,
-      //binding:AddAppointementBinding() 
+      binding:AddReportScreenBinding() 
     ),
     GetPage(
       name: '/apointementsHistoryScreen', 
@@ -65,3 +65,4 @@ class AppPages {
     ),
   ];
 }
+
