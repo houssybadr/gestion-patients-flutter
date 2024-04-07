@@ -20,7 +20,9 @@ class AddAppointementScreen extends GetView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed:(){
           if(_addAppointemenFormKey.currentState!.validate()){

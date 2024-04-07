@@ -37,6 +37,8 @@ class AddReportScreen extends GetView {
             children: 
             [
               
+              
+
               Flexible(
                 flex: 2,
                 child: ElevatedButton(
@@ -104,6 +106,17 @@ class AddReportScreen extends GetView {
             child: ListView(
               scrollDirection: Axis.vertical,
               children: [
+                Title(
+                color: Theme.of(context).colorScheme.onBackground, 
+                child: Text(
+                  '47'.tr,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+                ),
+                const SizedBox(height: 20,),
                 //Motif De Consultation 
                 Padding(
                   padding: const EdgeInsets.only(

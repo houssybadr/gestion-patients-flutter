@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
 import '../controllers/pendding_appointment_controller.dart';
-import 'add_appointement_screen.dart';
 
 class AppointmentsScreen extends GetView {
   const AppointmentsScreen({super.key});
@@ -27,11 +26,7 @@ class AppointmentsScreen extends GetView {
               onTap: () {
                 Get.toNamed('/addApointementScreen');
 
-                Get.to(
-                  ()=>AddAppointementScreen(),
-                  duration:const Duration(milliseconds: 600),
-                  transition: Transition.downToUp,
-                );
+               
               },
               child: Ink(
                 height: 130,

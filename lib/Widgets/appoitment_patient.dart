@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/screens/add_report_screen.dart';
 import 'package:get/get.dart';
 
 class PatientAppointement extends StatelessWidget {

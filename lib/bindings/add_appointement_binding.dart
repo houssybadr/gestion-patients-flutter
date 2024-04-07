@@ -4,7 +4,7 @@ import '../controllers/add_appointment_controller.dart';
 
 
 
-class AddReportScreenBinding extends Bindings {
+class AddApoitementScreenBinding extends Bindings {
 
   @override
   void dependencies(){

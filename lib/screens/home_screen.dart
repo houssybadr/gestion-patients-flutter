@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
-import '../controllers/apoitment_history_screen_controller.dart';
 
 class HomeScreen extends GetView{
   const HomeScreen({super.key});

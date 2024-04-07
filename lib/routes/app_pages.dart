@@ -1,3 +1,4 @@
+import 'package:gestion_patients_flutter/bindings/add_appointement_binding.dart';
 import 'package:gestion_patients_flutter/bindings/add_report_screen_bindings.dart';
 import 'package:gestion_patients_flutter/bindings/appoitement_history_screen_binding.dart';
 import 'package:gestion_patients_flutter/bindings/auhtentification_screens_bindings.dart';
@@ -36,14 +37,14 @@ class AppPages {
       page: ()=> AddAppointementScreen(),
       transitionDuration:const Duration(milliseconds: 600),
       transition: Transition.downToUp,
-      binding:AddReportScreenBinding() 
+      binding:AddApoitementScreenBinding() 
     ),
     GetPage(
       name: '/apointementsHistoryScreen', 
       page: ()=>const AppointementsHistoryScreen(),
       binding:AppointementHistoryScreenBinding(),
       transition: Transition.downToUp,
-      transitionDuration:const Duration(milliseconds: 600), 
+      transitionDuration:const Duration(milliseconds: 400), 
     ),
     GetPage(
       name: "/", 
