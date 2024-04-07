@@ -4,12 +4,9 @@ import 'package:gestion_patients_flutter/controllers/add_appointment_controller.
 import 'package:get/get.dart';
 
 final _addAppointemenFormKey= GlobalKey<FormState>();
-class AddAppointementScreen extends StatelessWidget {
 
-<<<<<<< HEAD
-class AddAppointement extends GetView {
-  const AddAppointement({super.key});
-=======
+// ignore: must_be_immutable
+class AddAppointementScreen extends GetView {
   late TextEditingController _datecontroller;
   late TextEditingController _namecontroller;
   late TextEditingController _prenomcontroller;
@@ -19,7 +16,6 @@ class AddAppointement extends GetView {
     _namecontroller = TextEditingController();
     _prenomcontroller = TextEditingController();
   }
->>>>>>> 9eec2eceaf536431a111db454e26be71deb7dc48
 
   @override
   Widget build(BuildContext context) {
@@ -97,3 +93,5 @@ class AddAppointement extends GetView {
     );
   }
 }
+
+
