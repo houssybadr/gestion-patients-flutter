@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/add_appointment_controller.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/util/Input_validation.dart';
 import 'package:get/get.dart';
@@ -7,7 +8,7 @@ import 'package:get/get.dart';
 class CustomTextField extends StatelessWidget  {
 
   final InputValidation inputValidation=InputValidation();
-  final TextEditingController? controller;
+  final TextEditingController controller;
   final CustomFieldType? type;
   
   CustomTextField.nom({
@@ -56,6 +57,12 @@ class CustomTextField extends StatelessWidget  {
     Key? key,
     required this.controller,
     this.type = CustomFieldType.phone,
+  }) : super(key: key);
+
+  CustomTextField.date({
+    Key? key,
+    required this.controller,
+    this.type = CustomFieldType.date
   }) : super(key: key);
 
   @override
@@ -190,6 +197,27 @@ class CustomTextField extends StatelessWidget  {
           );
         },
       );
+      //------------------------------
+      case CustomFieldType.date:
+        return GetBuilder<AddAppointementController>(
+          builder: (textfieldcont) {
+            return TextFormField(
+              readOnly: true,
+              controller: controller, 
+              obscureText: false,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
+              decoration: InputDecoration(
+                labelText: "Appointment date".tr,
+                prefixIcon: const Icon(Icons.calendar_month_sharp)
+              ),
+              onTap: () {
+                textfieldcont.choosedatefromcalendar(context, controller);
+              },
+            );
+          },
+        );
 
       //------------------------------         
       case CustomFieldType.text:
@@ -265,5 +293,6 @@ enum CustomFieldType {
   cin,
   firstName,
   lastName,
-  number
+  number,
+  date
 }
