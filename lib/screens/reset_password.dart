@@ -9,11 +9,11 @@ import '../controllers/authentification_controller.dart';
 
 final _resetFormKey = GlobalKey<FormState>(); 
 
-class ResetPassword extends StatelessWidget {
+class ResetPasswordScreen extends GetView {
   
   late TextEditingController _email;
 
-  ResetPassword({Key? key}) : super(key: key){
+  ResetPasswordScreen({Key? key}) : super(key: key){
     _email=TextEditingController();
   }
 

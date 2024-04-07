@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 final _addAppointemenFormKey= GlobalKey<FormState>();
 
-class AddAppointement extends StatelessWidget {
+class AddAppointement extends GetView {
   const AddAppointement({super.key});
 
   @override

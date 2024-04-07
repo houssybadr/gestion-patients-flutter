@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/screens/add_appointement_screen.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
 import '../controllers/pendding_appointment_controller.dart';
 
-class AppointmentsScreen extends StatelessWidget {
+class AppointmentsScreen extends GetView {
   const AppointmentsScreen({super.key});
 
   @override
@@ -25,11 +24,7 @@ class AppointmentsScreen extends StatelessWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(15),
               onTap: () {
-                Get.to(
-                  ()=>const AddAppointement(),
-                  duration:const Duration(milliseconds: 600),
-                  transition: Transition.downToUp,
-                );
+                Get.toNamed('/addApointementScreen');
               },
               child: Ink(
                 height: 130,
@@ -89,7 +84,7 @@ class AppointmentsScreen extends StatelessWidget {
               )
             ),
           ),
-          GetBuilder<PenddingAppointmentContr>(
+          GetBuilder<PenddingAppointmentController>(
             builder: (controller) {
               return Expanded(
                 child:Padding(

@@ -5,7 +5,7 @@ import '../Widgets/appointment_cont.dart';
 import '../Widgets/circular_statistiques.dart';
 import '../controllers/apoitment_history_screen_controller.dart';
 
-class AppointementsHistoryScreen extends StatelessWidget {
+class AppointementsHistoryScreen extends GetView {
   const AppointementsHistoryScreen({Key? key}) : super(key: key);
 
   @override
@@ -21,7 +21,7 @@ class AppointementsHistoryScreen extends StatelessWidget {
                 ? (MediaQuery.of(context).size.width * 0.19 * 2.1) + 80
                 : (MediaQuery.of(context).size.width * 0.09 * 2.1) + 80,
             flexibleSpace: FlexibleSpaceBar(
-              title:(Get.find<AppoitmentHistoryScreenController>().type==Type.attended)
+              title:((Get.parameters['historyType'])=='attended')
                ?Text(
                 "38".tr,
                 style: TextStyle(fontSize: 15,
@@ -34,7 +34,7 @@ class AppointementsHistoryScreen extends StatelessWidget {
                 fontWeight: FontWeight.w900,
                 color: Colors.red.shade200),
               ),
-              background: (Get.find<AppoitmentHistoryScreenController>().type==Type.attended)
+              background: ((Get.parameters['historyType'])=='attended')
               ?Hero(
                 tag: 'atended-appoitements',
                 child: GestureDetector(
@@ -45,19 +45,8 @@ class AppointementsHistoryScreen extends StatelessWidget {
               )
               :Hero(
                 tag: 'canceled-appoitement',
-                child: GestureDetector(
-                  onTap: () {
-                    Get.find<AppoitmentHistoryScreenController>().attendedAppoitments();
-                        
-                    Get.to(
-                      ()=>const AppointementsHistoryScreen(),
-                      transition: Transition.downToUp,
-                      duration:const Duration(milliseconds: 600), 
-                    );
-                  },
-                  child: CircularStatistique.red(
-                    percent: 0.3
-                  ),
+                child: CircularStatistique.red(
+                  percent: 0.3
                 ),
               ),
             ),

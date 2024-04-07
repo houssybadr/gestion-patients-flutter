@@ -2,9 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 
-class TextFieldController extends GetxController{
+class CustomTextFieldController extends GetxController{
 
-  //**** Password Visibility *************************************************************************************************************
   bool _obscureText=true;
 
   void toggle(){

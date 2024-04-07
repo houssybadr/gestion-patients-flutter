@@ -145,11 +145,7 @@ class PatientAppointement extends StatelessWidget {
                     case 'Modifier':
                       break;
                     case 'ajouterRapport':
-                      Get.to(
-                        ()=> AddReportScreen(),
-                        duration:const Duration(milliseconds: 600),
-                        transition: Transition.downToUp,
-                      );
+                      Get.toNamed('/addReportScreen');
                   }
                 },
               ),

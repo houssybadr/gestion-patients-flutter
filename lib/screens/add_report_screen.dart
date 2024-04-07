@@ -7,7 +7,7 @@ import "package:get/get.dart";
 final _addRepportScreenFormKey = GlobalKey<FormState>();
 
 // ignore: must_be_immutable
-class AddReportScreen extends StatelessWidget {
+class AddReportScreen extends GetView {
 
   late TextEditingController _reasonForConsultation;
   late TextEditingController _testsConducted;

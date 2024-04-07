@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class HistoryScreen extends StatelessWidget {
+class HistoryScreen extends GetView {
   const HistoryScreen({super.key});
 
   @override

@@ -5,12 +5,11 @@ import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
 import 'package:gestion_patients_flutter/controllers/authentification_controller.dart';
 import 'package:get/get.dart';
 
-import 'reset_password.dart';
-import 'sign_up_screen.dart';
+
 
 final _loginFormKey = GlobalKey<FormState>();
 // ignore: must_be_immutable
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends GetView {
 
   late TextEditingController _emailController;
   late TextEditingController _passwordController;
@@ -88,9 +87,8 @@ class LoginScreen extends StatelessWidget {
                       Expanded(child: Container()),
                       GestureDetector(
                           onTap:(){ 
-                            Get.to(
-                              ()=> ResetPassword(),
-                              transition: Transition.fadeIn
+                            Get.toNamed(
+                              '/resetPasswordScreen',
                               );
                             },
                           child: Text(
@@ -139,10 +137,8 @@ class LoginScreen extends StatelessWidget {
                       ),
                         GestureDetector(
                           onTap:(){ 
-                            Get.to(
-                              ()=>SignUpScreen(),
-                              transition: Transition.fadeIn,
-                              duration:const Duration(milliseconds: 400)
+                            Get.toNamed(
+                              '/signUpScreen'
                             );  
                           },
                           child:Text(

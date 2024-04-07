@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-class PenddingAppointmentContr extends GetxController{
+class PenddingAppointmentController extends GetxController{
   Map<int, List<String>> get appointment =>{
     0 : ["surgery", "2024-01-10", "imadskalo", "images/surgery.png", "images/badr.jpg"],  
     1 : ["surgery", "2024-02-10", "imadskalo", "images/surgery.png", "images/badr.jpg"],

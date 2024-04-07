@@ -164,8 +164,8 @@ class CustomTextField extends StatelessWidget  {
       //------------------------------ 
       case CustomFieldType.password:
       
-        return GetBuilder<TextFieldController>(
-        builder: (textFieldController) {
+        return GetBuilder<CustomTextFieldController>(
+        builder: (CustomTextFieldController) {
           return TextFormField(
               validator: (value) {
                 if (value==null||value.isEmpty) {
@@ -175,7 +175,7 @@ class CustomTextField extends StatelessWidget  {
                 },
             controller: controller,
               keyboardType: TextInputType.multiline,
-            obscureText: textFieldController.obscureText,
+            obscureText: CustomTextFieldController.obscureText,
             style:  TextStyle(
               color: Theme.of(context).colorScheme.onPrimary,
             ),
@@ -183,8 +183,8 @@ class CustomTextField extends StatelessWidget  {
               labelText: "Mote de passe".tr,
               prefixIcon: const Icon(Icons.lock_sharp),
               suffixIcon: IconButton(
-                onPressed: textFieldController.toggle,
-                icon: textFieldController.switchVisibilityIcon(),
+                onPressed: CustomTextFieldController.toggle,
+                icon: CustomTextFieldController.switchVisibilityIcon(),
               ),
             ),
           );
@@ -228,8 +228,8 @@ class CustomTextField extends StatelessWidget  {
             ),
           );
       default :
-        return GetBuilder<TextFieldController>(
-        builder: (textFieldController) {
+        return GetBuilder<CustomTextFieldController>(
+        builder: (CustomTextFieldController) {
           return TextFormField(
               validator: (value) {
                 if (value==null||value.isEmpty) {

@@ -13,19 +13,19 @@ class BottomNavBarController extends GetxController {
     Icons.notifications,
   ];
 
-    final List<String> labels = [
+    late List<String> labels = [
     '26'.tr,
     '27'.tr,
     '28'.tr,
     '29'.tr,
   ];
 
-  late final PageController pageController;
+  late PageController pageController;
 
   var selectedIndex = 0;
 
   // List of pages corresponding to the navigation items
-  final List<Widget> pages = [
+  final List<Widget> pages =const [
    HomeScreen(),
    AppointmentsScreen(),
    HistoryScreen(),
@@ -55,7 +55,7 @@ class BottomNavBarController extends GetxController {
   void navigateToPage(int index) {
     pageController.animateToPage(
       index,
-      duration: Duration(milliseconds: 300),
+      duration:const Duration(milliseconds: 200),
       curve: Curves.ease,
     );
   }

@@ -9,10 +9,8 @@ class AuthentificationController extends GetxController {
   void login({required BuildContext context,required String email,required String password}){
     try {
       print("email: $email\npassword: $password");
-      Get.offAll(
-        ()=>const MainScreen(),
-        transition: Transition.rightToLeft,
-        duration: const Duration(milliseconds: 500)
+      Get.offAllNamed(
+        '/mainScreen',
       );
     // ignore: empty_catches
     } catch (e) {

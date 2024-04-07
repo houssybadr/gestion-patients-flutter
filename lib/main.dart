@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Locale/Locale.dart';
 import 'package:gestion_patients_flutter/Locale/Themes.dart';
+import 'package:gestion_patients_flutter/bindings/initial_bindings.dart';
 import 'package:gestion_patients_flutter/controllers/add_report_screen_controller.dart';
 import 'package:gestion_patients_flutter/controllers/apoitment_history_screen_controller.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
 import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
+import 'package:gestion_patients_flutter/routes/app_pages.dart';
 import 'package:gestion_patients_flutter/screens/page_views_screen.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -27,14 +29,9 @@ class GestionPatient extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(PenddingAppointmentContr());
-    Get.put(AddReportScreenControler());
-    Get.put(BottomNavBarController());
-    Get.put(AppoitmentHistoryScreenController());
-    Get.put(TextFieldController());
+    
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
-    Get.put(AuthentificationController());
     String currentLanguage = Get.find<LanguageController>().chosenLanguage;
     return GetMaterialApp(
       translations: myLocale(),
@@ -43,7 +40,11 @@ class GestionPatient extends StatelessWidget {
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      home: const MainScreen(),
+      initialBinding: InitialBindings(),
+      initialRoute: '/mainScreen',
+      getPages: AppPages.routes,
+      
+     
     );
   }
 }

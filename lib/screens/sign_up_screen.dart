@@ -9,7 +9,7 @@ import '../controllers/authentification_controller.dart';
 
 final _signUpFormKey = GlobalKey<FormState>();
 
-class SignUpScreen extends StatelessWidget {
+class SignUpScreen extends GetView {
   late TextEditingController _firstName;
   late TextEditingController _lastName;
   late TextEditingController _id;

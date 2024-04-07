@@ -9,7 +9,7 @@ import 'package:gestion_patients_flutter/screens/History_Screen.dart';
 import 'package:gestion_patients_flutter/screens/Notifications_Screen.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
 
-class MainScreen extends StatelessWidget {
+class MainScreen extends GetView {
   const MainScreen({Key? key}) : super(key: key);
 
   @override
@@ -37,7 +37,7 @@ class MainScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar:const ButtomNavBar(), // Add your bottom navigation bar here
+      bottomNavigationBar: ButtomNavBar(), // Add your bottom navigation bar here
     );
   }
 }

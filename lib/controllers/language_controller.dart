@@ -18,10 +18,12 @@ class LanguageController extends GetxController {
     _storage.write('language', language);
     // Update locale
     changeLocale(language);
+   
   }
 
   void changeLocale(String language) {
     Locale appLocale = Locale(language);
     Get.updateLocale(appLocale);
+    update();
   }
 }

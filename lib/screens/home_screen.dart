@@ -5,9 +5,8 @@ import 'package:get/get.dart';
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
 import '../controllers/apoitment_history_screen_controller.dart';
-import 'appointement_history_screen.dart';
 
-class HomeScreen extends StatelessWidget{
+class HomeScreen extends GetView{
   const HomeScreen({super.key});
   
   @override
@@ -100,13 +99,8 @@ class HomeScreen extends StatelessWidget{
                         tag: 'atended-appoitements',
                         child: GestureDetector(
                           onTap: () {
-                            Get.find<AppoitmentHistoryScreenController>().attendedAppoitments();
-
-                            Get.to(
-                              ()=>const AppointementsHistoryScreen(),
-                              transition: Transition.downToUp, 
-                              duration:const Duration(milliseconds: 600),
-                            );
+                            Get.toNamed('/apointementsHistoryScreen?historyType=attended',);
+                            
                           },
                           child: Padding(
                             padding:const EdgeInsets.only(bottom: 8),
@@ -133,13 +127,8 @@ class HomeScreen extends StatelessWidget{
                         tag: 'canceled-appoitement',
                         child: GestureDetector(
                           onTap: () {
-                            Get.find<AppoitmentHistoryScreenController>().canceledAppointements();
-                        
-                            Get.to(
-                              ()=>const AppointementsHistoryScreen(),
-                              transition: Transition.downToUp,
-                              duration:const Duration(milliseconds: 600), 
-                            );
+                            
+                            Get.toNamed('/apointementsHistoryScreen?historyType=canceled');
                           },
                           child: Padding(
                             padding:const EdgeInsets.only(bottom: 8),
