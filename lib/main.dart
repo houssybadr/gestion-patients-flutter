@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Locale/Locale.dart';
 import 'package:gestion_patients_flutter/Locale/Themes.dart';
+<<<<<<< HEAD
 import 'package:gestion_patients_flutter/bindings/initial_bindings.dart';
+=======
+import 'package:gestion_patients_flutter/controllers/add_appointment_controller.dart';
+>>>>>>> 9eec2eceaf536431a111db454e26be71deb7dc48
 import 'package:gestion_patients_flutter/controllers/add_report_screen_controller.dart';
 import 'package:gestion_patients_flutter/controllers/apoitment_history_screen_controller.dart';
 import 'package:gestion_patients_flutter/controllers/custom_text_field_contoller.dart';
@@ -32,6 +36,11 @@ class GestionPatient extends StatelessWidget {
     
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
+<<<<<<< HEAD
+=======
+    Get.put(AuthentificationController());
+    Get.put(AddAppointementController());
+>>>>>>> 9eec2eceaf536431a111db454e26be71deb7dc48
     String currentLanguage = Get.find<LanguageController>().chosenLanguage;
     return GetMaterialApp(
       translations: myLocale(),

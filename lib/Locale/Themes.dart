@@ -85,8 +85,15 @@ class Themes{
       cursorColor: Colors.deepPurple,
       selectionColor:  Color.fromARGB(109, 104, 58, 183),
       selectionHandleColor: Colors.deepPurple,
-    )
+    ),
 
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.grey[800] as Color, // button text color
+      ),
+    ),
+
+    
     
   );
 
@@ -175,7 +182,13 @@ class Themes{
       cursorColor: Colors.deepPurple,
       selectionColor:  Color.fromARGB(109, 104, 58, 183),
       selectionHandleColor: Colors.deepPurple,
-    )
+    ),
+
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.white, // button text color
+      ),
+    ),
   );
 
   

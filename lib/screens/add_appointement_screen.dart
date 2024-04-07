@@ -1,10 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
+import 'package:gestion_patients_flutter/controllers/add_appointment_controller.dart';
 import 'package:get/get.dart';
 
 final _addAppointemenFormKey= GlobalKey<FormState>();
+class AddAppointementScreen extends StatelessWidget {
 
+<<<<<<< HEAD
 class AddAppointement extends GetView {
   const AddAppointement({super.key});
+=======
+  late TextEditingController _datecontroller;
+  late TextEditingController _namecontroller;
+  late TextEditingController _prenomcontroller;
+
+  AddAppointementScreen({super.key}){
+    _datecontroller = TextEditingController();
+    _namecontroller = TextEditingController();
+    _prenomcontroller = TextEditingController();
+  }
+>>>>>>> 9eec2eceaf536431a111db454e26be71deb7dc48
 
   @override
   Widget build(BuildContext context) {
@@ -13,6 +28,7 @@ class AddAppointement extends GetView {
       floatingActionButton: FloatingActionButton(
         onPressed:(){
           if(_addAppointemenFormKey.currentState!.validate()){
+              Get.find<AddAppointementController>().rr(_datecontroller);
               Get.back();
           }
         } ,
@@ -40,6 +56,40 @@ class AddAppointement extends GetView {
                   ),
                 )
               ),
+              const SizedBox(height: 20,),
+              CustomTextField.nom(controller: _namecontroller),
+              const SizedBox(height: 20,),
+              CustomTextField.prenom(controller: _prenomcontroller),
+              const SizedBox(height: 20,),
+              CustomTextField.date(controller: _datecontroller),
+              /* const SizedBox(height: 20,),
+              DropdownButton(
+                hint: const Text('Please choose a location'),
+                value: Get.find<AddAppointementController>().selecteddepartment,
+                items: Get.find<AddAppointementController>().departmets.map((dep) {
+                    return DropdownMenuItem(
+                      value: dep,
+                      child: Text(dep),
+                    );
+                  }).toList(),
+                onChanged: (newvalue){
+                  Get.find<AddAppointementController>().changetheselected(newvalue);
+                }
+              ), */
+              /* const SizedBox(height: 20,),
+              DropdownButton(
+                hint: const Text('Please choose the appointment kind'),
+                value: Get.find<AddAppointementController>().selectedkind,
+                items: Get.find<AddAppointementController>().appointkinds.map((kind) {
+                    return DropdownMenuItem(
+                      value: kind,
+                      child: Text(kind),
+                    );
+                  }).toList(),
+                onChanged: (newvalue){
+                  Get.find<AddAppointementController>().changetheselectedkind(newvalue);
+                }
+              ), */
             ],
           ),
         )
