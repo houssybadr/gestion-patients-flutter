@@ -1,3 +1,4 @@
+import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:gestion_patients_flutter/Widgets/custom_text_area.dart";
 import "package:gestion_patients_flutter/controllers/add_report_screen_controller.dart";
@@ -26,7 +27,9 @@ class AddReportScreen extends GetView {
     return Form(
       key: _addRepportScreenFormKey,
       child: Scaffold(
+
         appBar: AppBar(),
+
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.only(
             top: 5,
@@ -36,9 +39,6 @@ class AddReportScreen extends GetView {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: 
             [
-              
-              
-
               Flexible(
                 flex: 2,
                 child: ElevatedButton(
@@ -97,12 +97,13 @@ class AddReportScreen extends GetView {
             ],
           ),
         ),
+
         body: Padding(
           padding:  EdgeInsets.symmetric(
             horizontal: MediaQuery.of(context).size.height * 0.02,
           ),
           child: Padding(
-            padding: const EdgeInsets.only(top:8.0),
+            padding: const EdgeInsets.only(top:0),
             child: ListView(
               scrollDirection: Axis.vertical,
               children: [
@@ -111,8 +112,8 @@ class AddReportScreen extends GetView {
                 child: Text(
                   '47'.tr,
                   style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
                   ),
                 )
                 ),
@@ -125,8 +126,9 @@ class AddReportScreen extends GetView {
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.history,
-                        color:Colors.grey
+                        Icons.arrow_forward_ios_rounded,
+                        color:Colors.grey,
+                        size: 17,
                       ),
                       const SizedBox(width: 5,),
                       Title(              
@@ -144,6 +146,7 @@ class AddReportScreen extends GetView {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
+                  icon:const Icon( Icons.history),
                   hint: '50'.tr, 
                   minimumLines: 2, 
                   maximumLines: 4, 
@@ -158,8 +161,9 @@ class AddReportScreen extends GetView {
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.youtube_searched_for_rounded,
-                        color:Colors.grey
+                        Icons.arrow_forward_ios_rounded,
+                        color:Colors.grey,
+                        size: 17,
                       ), 
                       const SizedBox(width: 5,),
                       Title(              
@@ -177,6 +181,7 @@ class AddReportScreen extends GetView {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
+                  icon: const Icon(Icons.youtube_searched_for_rounded,),
                   hint: '52'.tr, 
                   minimumLines: 3, 
                   maximumLines: 4, 
@@ -191,8 +196,10 @@ class AddReportScreen extends GetView {
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.medical_information_rounded,
-                        color:Colors.grey
+                        Icons.arrow_forward_ios_rounded,
+                        color:Colors.grey,
+                        size: 17,
+
                       ),
                       const SizedBox(width: 5,),         
                       Title(              
@@ -210,6 +217,7 @@ class AddReportScreen extends GetView {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
+                  icon: const Icon(Icons.medical_information_rounded,),
                   hint: '54'.tr, 
                   minimumLines: 3, 
                   maximumLines: 4, 
@@ -224,8 +232,9 @@ class AddReportScreen extends GetView {
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.local_pharmacy_rounded,
-                        color:Colors.grey
+                        Icons.arrow_forward_ios_rounded,
+                        color:Colors.grey,
+                        size: 17,
                       ),
                       const SizedBox(width: 5,),
                       Title(              
@@ -243,6 +252,7 @@ class AddReportScreen extends GetView {
                 ),
                 const SizedBox(height: 7,),
                 CustomTextArea(
+                  icon: const Icon(Icons.local_pharmacy_rounded,),
                   hint: '56'.tr, 
                   minimumLines: 2, 
                   maximumLines: 4, 

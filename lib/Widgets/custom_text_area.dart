@@ -8,13 +8,15 @@ class CustomTextArea extends StatelessWidget {
   final int? minimumLines;
   final int? maximumLines;
   final TextEditingController? controller;
+  final Icon? icon;
 
   const CustomTextArea({
     super.key, 
     required this.hint,
     required this.minimumLines,
     required this.maximumLines,
-    required this.controller
+    required this.controller, 
+    this.icon
   });
 
   @override
@@ -23,6 +25,7 @@ class CustomTextArea extends StatelessWidget {
           controller: controller,
           maxLines: maximumLines,
           minLines: minimumLines,
+          
           validator: (value){
               if(value==null||value.isEmpty)return "Ce champ est vide".tr;
               return null;
@@ -34,7 +37,9 @@ class CustomTextArea extends StatelessWidget {
           ),
           decoration: InputDecoration(
             filled: false,
-            hintText: hint
+            hintFadeDuration:const Duration(milliseconds: 350),
+            hintText: hint,
+            suffixIcon: icon,
           ),
         );
   }
