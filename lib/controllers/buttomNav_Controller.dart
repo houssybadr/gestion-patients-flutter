@@ -13,11 +13,11 @@ class BottomNavBarController extends GetxController {
     Icons.notifications,
   ];
 
-    late List<String> labels = [
-    '26'.tr,
-    '27'.tr,
-    '28'.tr,
-    '29'.tr,
+  late List<String> labels = [
+    '26',
+    '27',
+    '28',
+    '29',
   ];
 
   late PageController pageController;
@@ -64,4 +64,7 @@ class BottomNavBarController extends GetxController {
   void onPageChanged(int index) {
     updateIndex(index);
   }
+
+ 
+ 
 }

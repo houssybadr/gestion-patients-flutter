@@ -137,7 +137,8 @@ class AddReportScreen extends GetView {
                           "49".tr,
                           style:const TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w800
+                            fontWeight: FontWeight.w800,
+                            color: Colors.deepPurple
                           ),
                           )
                       ),
@@ -172,7 +173,8 @@ class AddReportScreen extends GetView {
                           "51".tr,
                           style:const TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w800
+                            fontWeight: FontWeight.w800,
+                            color: Colors.deepPurple
                           ),
                         )
                       ),
@@ -208,7 +210,8 @@ class AddReportScreen extends GetView {
                           "53".tr,
                           style:const TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w800
+                            fontWeight: FontWeight.w800,
+                            color: Colors.deepPurple
                           ),
                           )
                       ),
@@ -243,7 +246,8 @@ class AddReportScreen extends GetView {
                           "55".tr,
                           style:const TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w800
+                            fontWeight: FontWeight.w800,
+                            color: Colors.deepPurple
                           ),
                           )
                       ),

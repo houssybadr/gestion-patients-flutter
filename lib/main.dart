@@ -12,6 +12,7 @@ import 'package:get_storage/get_storage.dart';
 
 
 
+
 void main() async {
 await GetStorage.init(); 
   runApp(
@@ -24,7 +25,6 @@ class GestionPatient extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
     String currentLanguage = Get.find<LanguageController>().chosenLanguage;
