@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/list_tile.dart';
+import 'package:gestion_patients_flutter/controllers/authentification_controller.dart';
 import 'package:get/get.dart';
 
 class SideMenu extends StatelessWidget{
@@ -97,7 +98,7 @@ class SideMenu extends StatelessWidget{
 
             ListTile2.logout(
               onTap: () {
-                Get.offAllNamed('/');
+                Get.find<AuthentificationController>().signOut(context);
               },
             )
 

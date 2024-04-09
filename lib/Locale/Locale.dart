@@ -83,8 +83,14 @@ class myLocale implements Translations {
       "54":"استنتاج أو نتيجة الفحص الطبي",
       "55":"العلاج الموصوف",
       "56":"الأدوية التي تم إعطاؤها للمريض",
-
-
+      "57":"المستخدم غير موجود",
+      "58":"تعذّرت حدوث مشكلة. يرجى المحاولة في وقت لاحق",
+      "59":"تم إرسال البريد الإلكتروني",
+      "60":"البريد الإلكتروني غير متاح",
+      "61":"البريد الإلكتروني غير صالح",
+      "62":"البريد الإلكتروني مستخدم بالفعل",
+      "63":"تم إنشاء الحساب بنجاح",
+      "64":"كلمة المرور أو البريد الإلكتروني غير صحيح"
     },
 
     "en": {
@@ -167,6 +173,14 @@ class myLocale implements Translations {
       "54":"Conclusion or result of the medical examination",
       "55":"Prescribed treatment",
       "56":"Medications given to the patient",
+      "57":"User not found",
+      "58":"An issue occurred. Please try again later",
+      "59":"Email sent",
+      "60":"Email not functional",
+      "61":"Invalid email",
+      "62":"Email already in use",
+      "63":"Account created successfully",
+      "64":"Incorrect password or email",
     },
 
     'fr': {
@@ -249,6 +263,14 @@ class myLocale implements Translations {
       "54":"Conclusion ou résultat de l'examen médical",
       "55":"Traitement prescrit ",
       "56":"Médicaments donnés au patient",
+      "57":"Utilisateure non trouvé",
+      "58":"Un problème est survenu. Veuillez réessayer ultérieurement",
+      "59":"Email envoyé",
+      "60":"Email non fonctionnel",
+      "61":"Email invalide",
+      "62":"Email deja utilise",
+      "63":"Compte cree avec succes",
+      "64":"Mot de passe ou email incorrect",
     }
 
   };

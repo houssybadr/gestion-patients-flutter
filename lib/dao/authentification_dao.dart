@@ -25,5 +25,9 @@ class AuthentificationDao {
     await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: password);
   }
 
+  static Future<void> signOut()async {
+    await FirebaseAuth.instance.signOut();
+  }
+
   
 }

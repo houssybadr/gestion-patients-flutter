@@ -14,6 +14,7 @@ class AuthentificationController extends GetxController {
   //***************************
   Future<void> login({required BuildContext context,required String email,required String password}) async {
     try {
+
       showDialog(
         context: context
         , builder: (context){
@@ -23,7 +24,9 @@ class AuthentificationController extends GetxController {
         },
         barrierDismissible: false
       );
+
       await AuthentificationDao.login(email: email.trim(), password: password.trim());
+
       Navigator.pop(context);
       Get.offAllNamed(
         '/mainScreen',
@@ -40,14 +43,14 @@ class AuthentificationController extends GetxController {
           },
           type: AlertType.warning,
           context: context, 
-          message:  "mot de passe ou email incorrecte"
+          message:  "64".tr
         );
       }
       else{
         CustomAlertDialog.show(
           type: AlertType.warning,
           context: context, 
-          message:  "un probleme est survenu", 
+          message:  "58".tr, 
           onTap: () { 
              Navigator.pop(context);
           }
@@ -87,8 +90,6 @@ class AuthentificationController extends GetxController {
         barrierDismissible: false
       );
 
-      
-
       await AuthentificationDao.signUp(
         firstName: firstName.trim(), 
         lastName: lastName.trim(), 
@@ -99,29 +100,31 @@ class AuthentificationController extends GetxController {
       );
 
       Navigator.pop(context);
+
       CustomAlertDialog.show(
-          context: context, 
-          message:  "Done".tr, 
-          type: AlertType.comfirmation, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
+        context: context, 
+        message:  "63".tr, 
+        type: AlertType.comfirmation, 
+        onTap: () { 
+          Navigator.pop(context);
+        }
+      );
+
     } on FirebaseAuthException catch(e){
       Navigator.pop(context);
       if(e.code=="email-already-in-use"){
         CustomAlertDialog.show(
           context: context, 
-          message:  "email-already-in-use", 
+          message:  "62".tr, 
           type: AlertType.warning, 
           onTap: () { 
             Navigator.pop(context);
           }
         );
-        }else if(e.code=="invalid-email"){
+      }else if(e.code=="invalid-email"){
         CustomAlertDialog.show(
           context: context, 
-          message:  "invalid-email", 
+          message:  "61".tr, 
           type: AlertType.warning, 
           onTap: () { 
             Navigator.pop(context);
@@ -130,7 +133,7 @@ class AuthentificationController extends GetxController {
       }else{
         CustomAlertDialog.show(
           context: context, 
-          message:  "Un probleme est survenu veulliez ressayer ulterierement", 
+          message:  "58".tr, 
           type: AlertType.comfirmation, 
           onTap: () { 
             Navigator.pop(context);
@@ -153,7 +156,7 @@ class AuthentificationController extends GetxController {
         Navigator.pop(context);
         CustomAlertDialog.show(
           context: context, 
-          message:  "EmailNotFunctional", 
+          message:  "58".tr, 
           type: AlertType.warning, 
           onTap: () { 
             Navigator.pop(context);
@@ -172,9 +175,10 @@ class AuthentificationController extends GetxController {
       showDialog(
         context: context
         , builder: (context){
-          return  Center(child: CircularProgressIndicator(
-            color: Theme.of(context).colorScheme.secondary,
-          ),);
+          return  Center(
+            child: CircularProgressIndicator(
+              color: Theme.of(context).colorScheme.secondary,),
+            );
         },
         barrierDismissible: false
       );
@@ -184,21 +188,23 @@ class AuthentificationController extends GetxController {
       Navigator.pop(context);
 
       CustomAlertDialog.show(
-          context: context, 
-          message:  "Done".tr, 
-          type: AlertType.comfirmation, 
-          onTap: () { 
-            Navigator.pop(context);
-            Get.back();
-          }
+        context: context, 
+        message:  "59".tr, 
+        type: AlertType.comfirmation, 
+        onTap: () { 
+          Navigator.pop(context);
+          Get.back();
+        }
       );
 
-    }catch (e) {
+    }on FirebaseAuthException catch (e) {
+
       Navigator.pop(context);
-      if(e.toString()=='ERROR_USER_NOT_FOUND'){
+
+      if(e.code=='ERROR_USER_NOT_FOUND'){
         CustomAlertDialog.show(
           context: context, 
-          message:  "46".tr, 
+          message:  "57".tr, 
           type: AlertType.warning, 
           onTap: () { 
             Navigator.pop(context);
@@ -208,13 +214,49 @@ class AuthentificationController extends GetxController {
       else{
         CustomAlertDialog.show(
           context: context, 
-          message:  "Un probleme est survenu. Ressayer une autre fois".tr, 
+          message:  "58".tr, 
           type: AlertType.warning, 
           onTap: () { 
             Navigator.pop(context);
           }
         );
       }
+    }
+  }
+
+  //************************************
+  //signOut Function 
+  //***************************
+  Future<void> signOut(BuildContext context) async{
+    try{
+      showDialog(
+        context: context
+        , builder: (context){
+          return  Center(
+            child: CircularProgressIndicator(
+              color: Theme.of(context).colorScheme.secondary,),
+            );
+        },
+        barrierDismissible: false
+      );
+
+      await AuthentificationDao.signOut();
+
+      Navigator.pop(context);
+
+      Get.offAllNamed('/');
+
+    }catch (e){
+      Navigator.pop(context);
+
+       CustomAlertDialog.show(
+          context: context, 
+          message:  "58".tr, 
+          type: AlertType.warning, 
+          onTap: () { 
+            Navigator.pop(context);
+          }
+        );
     }
   }
 

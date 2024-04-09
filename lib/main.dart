@@ -11,6 +11,7 @@ import 'package:gestion_patients_flutter/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'controllers/authentification_controller.dart';
 import 'firebase_options.dart';
 
 
@@ -32,6 +33,8 @@ class GestionPatient extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
+    Get.put(AuthentificationController());
+
     String currentLanguage = Get.find<LanguageController>().chosenLanguage;
     return GetMaterialApp(
       translations: myLocale(),
