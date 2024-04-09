@@ -70,7 +70,7 @@ class ResetPasswordScreen extends GetView {
                     onTap: () {
                       if (_resetFormKey.currentState!.validate()) {
                         String emailValue=_email.text;
-                        Get.find<AuthentificationController>().resetPassword(emailValue);
+                        Get.find<AuthentificationController>().resetPassword(email: emailValue, context: context);
 
                       }
                     },

@@ -44,7 +44,7 @@ class AppPages {
       page: ()=>const AppointementsHistoryScreen(),
       binding:AppointementHistoryScreenBinding(),
       transition: Transition.downToUp,
-      transitionDuration:const Duration(milliseconds: 400), 
+      transitionDuration:const Duration(milliseconds: 450), 
     ),
     GetPage(
       name: "/", 

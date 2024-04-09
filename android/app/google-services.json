@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "700890768245",
+    "project_id": "patients-management-c8d2d",
+    "storage_bucket": "patients-management-c8d2d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:700890768245:android:94535ec0f1b3728ce3293c",
+        "android_client_info": {
+          "package_name": "com.example.gestion_patients_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGya8Wbz6lxUAtWtE_xOy_O6_Cn8RjZLg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

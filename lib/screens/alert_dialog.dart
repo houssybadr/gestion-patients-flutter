@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 
 
 class CustomAlertDialog {
-  static void show({required BuildContext context,required String message}) {
+  static void show({required BuildContext context,required String message,required AlertType type , required VoidCallback onTap}) {
     showDialog(
+      barrierDismissible: false,
       context: context,
       builder: (context) {
         return Center(
@@ -23,12 +24,18 @@ class CustomAlertDialog {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Center(
-                    child: Icon(
+                   Center(
+                    child:(type==AlertType.warning)
+                    ?const Icon(
                       Icons.warning_rounded,
                       color: Colors.red,
                       size: 50,
-                    ),
+                    )
+                    :const Icon(
+                      Icons.check_circle,
+                      color: Colors.green,
+                      size: 50,
+                    )
                   ),
                   const SizedBox(height: 15),
                   Center(
@@ -44,11 +51,11 @@ class CustomAlertDialog {
                   const SizedBox(height: 20),
                   Flexible(
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
+                      onPressed: onTap,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red.shade200,
+                        backgroundColor:(type==AlertType.warning)
+                        ?Colors.red.shade200
+                        :Colors.green.shade200,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -68,3 +75,6 @@ class CustomAlertDialog {
     );
   }
 }
+
+
+ enum AlertType{comfirmation,warning}

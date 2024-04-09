@@ -1,3 +1,5 @@
+
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Locale/Locale.dart';
 import 'package:gestion_patients_flutter/Locale/Themes.dart';
@@ -9,12 +11,15 @@ import 'package:gestion_patients_flutter/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'firebase_options.dart';
 
 
+Future<void> main() async {
+  await GetStorage.init(); 
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.android);
 
-
-void main() async {
-await GetStorage.init(); 
   runApp(
     const GestionPatient()
     );
@@ -35,7 +40,7 @@ class GestionPatient extends StatelessWidget {
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      initialRoute: '/mainScreen',
+      initialRoute: '/',
       getPages: AppPages.routes,
       
      
