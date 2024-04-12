@@ -11,14 +11,15 @@ class LanguageController extends GetxController {
 
   final _storage = GetStorage(); // Instance of GetStorage
 
-  String get chosenLanguage => _storage.read('language') ?? Get.deviceLocale.toString() ; // Retrieve language from GetStorage
+  String get chosenLanguage =>
+      _storage.read('language') ??
+      Get.deviceLocale.toString(); // Retrieve language from GetStorage
 
   set language(String language) {
     // Store the selected language using GetStorage
     _storage.write('language', language);
     // Update locale
     changeLocale(language);
-   
   }
 
   void changeLocale(String language) {

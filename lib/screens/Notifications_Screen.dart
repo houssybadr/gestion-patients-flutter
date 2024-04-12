@@ -11,41 +11,31 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-      
-      body:ListView.builder(
+      body: ListView.builder(
         itemCount: 10,
         itemBuilder: (BuildContext context, int index) {
-          return  Slidable(
-            endActionPane: ActionPane(
-              motion:const StretchMotion(),
-              children: [
-                SlidableAction(
-                  onPressed: (context) {},
-                  backgroundColor: Colors.red,
-                  label: "Delete",
-                  icon: Icons.delete_rounded,
-                )
-              ],
+          return Slidable(
+              endActionPane: ActionPane(
+                motion: const StretchMotion(),
+                children: [
+                  SlidableAction(
+                    onPressed: (context) {},
+                    backgroundColor: Colors.red,
+                    label: "Delete",
+                    icon: Icons.delete_rounded,
+                  )
+                ],
               ),
-            child: Container(
-              decoration: const BoxDecoration(
-                border: Border(
-                 
-                )
-              ),
-              child:const NotificationListTile(
-                image: 'images/image1.png', 
-                title: "Notification Title", 
-                text: "Don't miss your surgery tommorow",
-              ),
-            )
-          );
+              child: Container(
+                decoration: const BoxDecoration(border: Border()),
+                child: const NotificationListTile(
+                  image: 'images/image1.png',
+                  title: "Notification Title",
+                  text: "Don't miss your surgery tommorow",
+                ),
+              ));
         },
       ),
-     
     );
   }
 }
-
-

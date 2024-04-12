@@ -9,24 +9,22 @@ class AppointmentsScreen extends GetView {
 
   @override
   Widget build(BuildContext context) {
-    return   Scaffold(
+    return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 10,),
+          const SizedBox(
+            height: 10,
+          ),
           Padding(
-            padding:  EdgeInsets.only(
-              left: MediaQuery.of(context).size.height * 0.02,
-              right: MediaQuery.of(context).size.height * 0.02,
-              top: 20
-            ),
-          
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                top: 20),
             child: InkWell(
               borderRadius: BorderRadius.circular(15),
               onTap: () {
                 Get.toNamed('/addApointementScreen');
-
-               
               },
               child: Ink(
                 height: 130,
@@ -43,94 +41,91 @@ class AppointmentsScreen extends GetView {
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment:  CrossAxisAlignment.center,
-                  children: 
-                  [
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
                     Text(
                       "40".tr,
                       style: TextStyle(
-                        color: Theme.of(context).colorScheme.secondary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 20
-                      ),
+                          color: Theme.of(context).colorScheme.secondary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 20),
                     ),
-                    const SizedBox(height: 10,),
+                    const SizedBox(
+                      height: 10,
+                    ),
                     Icon(
                       Icons.add_circle_outline_rounded,
                       size: 50,
                       color: Theme.of(context).colorScheme.secondary,
                     ),
-                    const SizedBox(height: 10,),
-                    
+                    const SizedBox(
+                      height: 10,
+                    ),
                   ],
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 15,),
+          const SizedBox(
+            height: 15,
+          ),
           Padding(
-            padding:  EdgeInsets.only(
-              left: MediaQuery.of(context).size.height * 0.02,
-              right: MediaQuery.of(context).size.height * 0.02,
-              top: 10,
-              bottom: 7
-            ),
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                top: 10,
+                bottom: 7),
             child: Title(
-              color: Theme.of(context).colorScheme.onBackground, 
-              child: Text(
-                '41'.tr,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
+                color: Theme.of(context).colorScheme.onBackground,
+                child: Text(
+                  '41'.tr,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                )),
+          ),
+          GetBuilder<PenddingAppointmentController>(builder: (controller) {
+            return Expanded(
+                child: Padding(
+              padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02 - 5,
+                right: MediaQuery.of(context).size.height * 0.02 - 5,
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.transparent,
+                  ),
+                  child: ListView.builder(
+                    itemCount: controller.appointment.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: EdgeInsets.only(
+                            top: 10,
+                            left: 5,
+                            right: 5,
+                            bottom: (controller.appointment[index + 1] == null)
+                                ? 10
+                                : 0),
+                        child: PatientAppointement(
+                          title: controller.appointment[index]!.elementAt(0),
+                          date: DateTime.parse(
+                              controller.appointment[index]!.elementAt(1)),
+                          docName: controller.appointment[index]!.elementAt(2),
+                          image: controller.appointment[index]!.elementAt(3),
+                          docImage: controller.appointment[index]!.elementAt(4),
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              )
-            ),
-          ),
-          GetBuilder<PenddingAppointmentController>(
-            builder: (controller) {
-              return Expanded(
-                child:Padding(
-                  padding: EdgeInsets.only(
-                    left: MediaQuery.of(context).size.height * 0.02-5,
-                    right: MediaQuery.of(context).size.height * 0.02-5,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Container(
-                      decoration:const BoxDecoration(
-                        color: Colors.transparent,
-                      ),
-                      child: ListView.builder(
-                        itemCount: controller.appointment.length,
-                        itemBuilder:(context, index) {
-                          return Padding(
-                            padding: EdgeInsets.only(
-                              top: 10,
-                              left: 5,
-                              right: 5,
-                              bottom: (controller.appointment[index+1]==null)?10:0
-                            ),
-                            child: PatientAppointement(
-                              title: controller.appointment[index]!.elementAt(0),
-                              date: DateTime.parse(controller.appointment[index]!.elementAt(1)),
-                              docName: controller.appointment[index]!.elementAt(2),
-                              image: controller.appointment[index]!.elementAt(3),
-                              docImage: controller.appointment[index]!.elementAt(4),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                )
-              );
-            }
-          ),
+              ),
+            ));
+          }),
         ],
-        
       ),
-      
-      
     );
   }
 }

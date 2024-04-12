@@ -19,14 +19,8 @@ class MainScreen extends GetView {
         title: "Badr",
         image: "images/badr.jpg",
       ),
-
-      drawer: const SideMenu( 
-        image: "images/badr.jpg", 
-        name: "Badr houssy"
-      ),
-      
-      bottomNavigationBar: const ButtomNavBar(), 
-      
+      drawer: const SideMenu(image: "images/badr.jpg", name: "Badr houssy"),
+      bottomNavigationBar: const ButtomNavBar(),
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
@@ -41,7 +35,6 @@ class MainScreen extends GetView {
           ],
         ),
       ),
-      
     );
   }
 }

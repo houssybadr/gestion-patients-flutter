@@ -65,7 +65,7 @@ class PatientAppointement extends StatelessWidget {
                       children: [
                         Text(
                           "${"30".tr} :",
-                          style:const TextStyle(
+                          style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
@@ -73,7 +73,7 @@ class PatientAppointement extends StatelessWidget {
                         const SizedBox(height: 7),
                         Text(
                           "${"37".tr} :",
-                          style:const TextStyle(
+                          style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
@@ -98,8 +98,9 @@ class PatientAppointement extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               PopupMenuButton<String>(
-                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15), // Personnalisez le rayon ici
+                shape: RoundedRectangleBorder(
+                  borderRadius:
+                      BorderRadius.circular(15), // Personnalisez le rayon ici
                 ),
                 padding: EdgeInsets.zero,
                 itemBuilder: (BuildContext context) => [
@@ -119,23 +120,25 @@ class PatientAppointement extends StatelessWidget {
                       children: [
                         Text(
                           "32".tr,
-                          style:const TextStyle(color: Colors.red),
+                          style: const TextStyle(color: Colors.red),
                         ),
                         Expanded(child: Container()),
-                        const Icon(Icons.delete_rounded,color: Colors.red,),
+                        const Icon(
+                          Icons.delete_rounded,
+                          color: Colors.red,
+                        ),
                       ],
                     ),
                   ),
                   PopupMenuItem(
-                    value: "ajouterRapport",
-                    child: Row(
-                      children: [
-                        Text("47".tr),
-                        Expanded(child: Container()),
-                        const Icon(Icons.add_circle_sharp),
-                      ],
-                    )
-                  )
+                      value: "ajouterRapport",
+                      child: Row(
+                        children: [
+                          Text("47".tr),
+                          Expanded(child: Container()),
+                          const Icon(Icons.add_circle_sharp),
+                        ],
+                      ))
                 ],
                 onSelected: (String value) {
                   switch (value) {
@@ -150,10 +153,9 @@ class PatientAppointement extends StatelessWidget {
               ),
               Expanded(child: Container()),
               GestureDetector(
-                child:  Row(
-                  children: 
-                  [
-                    Text('36'.tr), 
+                child: Row(
+                  children: [
+                    Text('36'.tr),
                     const Icon(Icons.navigate_next_rounded)
                   ],
                 ),
@@ -166,11 +168,8 @@ class PatientAppointement extends StatelessWidget {
   }
 
   String formatDate() {
-    return "${date.year}-${date.month<10?"0${date.month}":'${date.month}'}-${date.day<10?"0${date.day}":'${date.day}'}";
+    return "${date.year}-${date.month < 10 ? "0${date.month}" : '${date.month}'}-${date.day < 10 ? "0${date.day}" : '${date.day}'}";
   }
 }
-enum PopupMenuItemType{
-  suprimer,
-  modifier,
-  ajouerRapport
-}
+
+enum PopupMenuItemType { suprimer, modifier, ajouerRapport }

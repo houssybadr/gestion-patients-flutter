@@ -1,21 +1,19 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
+class CustomTextFieldController extends GetxController {
+  bool _obscureText = true;
 
-class CustomTextFieldController extends GetxController{
-
-  bool _obscureText=true;
-
-  void toggle(){
-    _obscureText=!obscureText;
+  void toggle() {
+    _obscureText = !obscureText;
     update();
   }
 
-  bool get obscureText =>_obscureText;
+  bool get obscureText => _obscureText;
 
-  Icon switchVisibilityIcon(){
-    return _obscureText? const Icon(Icons.visibility_off):const Icon(Icons.visibility);
-  } 
-
-  
+  Icon switchVisibilityIcon() {
+    return _obscureText
+        ? const Icon(Icons.visibility_off)
+        : const Icon(Icons.visibility);
+  }
 }

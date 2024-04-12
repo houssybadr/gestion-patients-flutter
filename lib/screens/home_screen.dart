@@ -5,76 +5,72 @@ import 'package:get/get.dart';
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
 
-class HomeScreen extends GetView{
+class HomeScreen extends GetView {
   const HomeScreen({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-    
-
       body: ListView(
         children: [
           SizedBox(height: MediaQuery.of(context).size.height * .015),
           Padding(
-            padding:  EdgeInsets.symmetric(
+            padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
             child: CalendarHome(),
           ),
           SizedBox(height: MediaQuery.of(context).size.height * .04),
           Padding(
-            padding:  EdgeInsets.symmetric(
-              horizontal: MediaQuery.of(context).size.height * 0.02,
-            ),              child: Title(
-              color: Theme.of(context).colorScheme.onBackground, 
-              child: Text(
-                '24'.tr,
-                style:const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800
-                ),
-              )
-            ),
-          ),
-          const SizedBox(height: 10,),
-          Padding(
-            padding:  EdgeInsets.symmetric(
-              horizontal: MediaQuery.of(context).size.height * 0.02,
-            ),
-            child: PatientAppointement(
-              title: "Surgery", 
-              date: DateTime.now(), 
-              docName: "Imad Skalo", 
-              image: "images/surgery.png", 
-              docImage: "images/badr.jpg"
-            ),
-          ),
-          SizedBox(height: MediaQuery.of(context).size.height * .04),
-          Padding(
-            padding:  EdgeInsets.symmetric(
+            padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
             child: Title(
-              color: Theme.of(context).colorScheme.onBackground, 
-              child: Text(
-                '23'.tr,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                ),
-              )
-            ),
+                color: Theme.of(context).colorScheme.onBackground,
+                child: Text(
+                  '24'.tr,
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w800),
+                )),
           ),
-          const SizedBox(height: 10,),
+          const SizedBox(
+            height: 10,
+          ),
           Padding(
-            padding:  EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.height * 0.02,
-              ),
+            padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
+            child: PatientAppointement(
+                title: "Surgery",
+                date: DateTime.now(),
+                docName: "Imad Skalo",
+                image: "images/surgery.png",
+                docImage: "images/badr.jpg"),
+          ),
+          SizedBox(height: MediaQuery.of(context).size.height * .04),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
+            child: Title(
+                color: Theme.of(context).colorScheme.onBackground,
+                child: Text(
+                  '23'.tr,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                )),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
             child: Container(
-              
               decoration: BoxDecoration(
-                
                 borderRadius: BorderRadius.circular(20),
                 color: Theme.of(context).colorScheme.primary,
                 boxShadow: const [
@@ -85,38 +81,37 @@ class HomeScreen extends GetView{
                   ),
                 ],
               ),
-              
-              padding:const EdgeInsets.symmetric(vertical: 15),
+              padding: const EdgeInsets.symmetric(vertical: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: 
-                [
+                children: [
                   Column(
                     children: [
                       Hero(
-                        
                         tag: 'atended-appoitements',
                         child: GestureDetector(
                           onTap: () {
-                            Get.toNamed('/apointementsHistoryScreen?historyType=attended',);
-                            
+                            Get.toNamed(
+                              '/apointementsHistoryScreen?historyType=attended',
+                            );
                           },
                           child: Padding(
-                            padding:const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.only(bottom: 8),
                             child: CircularStatistique.normal(
                               percent: 0.7,
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10,),
+                      const SizedBox(
+                        height: 10,
+                      ),
                       Text(
                         "34".tr,
                         style: TextStyle(
                             color: Colors.deepPurple.shade200,
                             fontWeight: FontWeight.bold,
-                            fontSize: 15
-                        ),
+                            fontSize: 15),
                       ),
                     ],
                   ),
@@ -126,24 +121,24 @@ class HomeScreen extends GetView{
                         tag: 'canceled-appoitement',
                         child: GestureDetector(
                           onTap: () {
-                            
-                            Get.toNamed('/apointementsHistoryScreen?historyType=canceled');
+                            Get.toNamed(
+                                '/apointementsHistoryScreen?historyType=canceled');
                           },
                           child: Padding(
-                            padding:const EdgeInsets.only(bottom: 8),
-                            child: CircularStatistique.red(
-                              percent: 0.3
-                            ),
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: CircularStatistique.red(percent: 0.3),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10,),
+                      const SizedBox(
+                        height: 10,
+                      ),
                       Text(
                         "35".tr,
                         style: TextStyle(
-                            color: Colors.red.shade200,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
+                          color: Colors.red.shade200,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
                         ),
                       ),
                     ],
@@ -152,14 +147,11 @@ class HomeScreen extends GetView{
               ),
             ),
           ),
-          const SizedBox(height: 10,)
+          const SizedBox(
+            height: 10,
+          )
         ],
       ),
-     
-
     );
-  } 
-
-
+  }
 }
-

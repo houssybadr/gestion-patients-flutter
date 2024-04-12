@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 class CustomAlertDialog {
-  static void show({required BuildContext context,required String message,required AlertType type , required VoidCallback onTap}) {
+  static void show(
+      {required BuildContext context,
+      required String message,
+      required AlertType type,
+      required VoidCallback onTap}) {
     showDialog(
       barrierDismissible: false,
       context: context,
@@ -14,7 +17,7 @@ class CustomAlertDialog {
               horizontal: MediaQuery.of(context).size.height * 0.05,
             ),
             child: Container(
-              padding:const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
               height: 170,
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
@@ -24,19 +27,18 @@ class CustomAlertDialog {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                   Center(
-                    child:(type==AlertType.warning)
-                    ?const Icon(
-                      Icons.warning_rounded,
-                      color: Colors.red,
-                      size: 50,
-                    )
-                    :const Icon(
-                      Icons.check_circle,
-                      color: Colors.green,
-                      size: 50,
-                    )
-                  ),
+                  Center(
+                      child: (type == AlertType.warning)
+                          ? const Icon(
+                              Icons.warning_rounded,
+                              color: Colors.red,
+                              size: 50,
+                            )
+                          : const Icon(
+                              Icons.check_circle,
+                              color: Colors.green,
+                              size: 50,
+                            )),
                   const SizedBox(height: 15),
                   Center(
                     child: Text(
@@ -53,9 +55,9 @@ class CustomAlertDialog {
                     child: ElevatedButton(
                       onPressed: onTap,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:(type==AlertType.warning)
-                        ?Colors.red.shade200
-                        :Colors.green.shade200,
+                        backgroundColor: (type == AlertType.warning)
+                            ? Colors.red.shade200
+                            : Colors.green.shade200,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -76,5 +78,4 @@ class CustomAlertDialog {
   }
 }
 
-
- enum AlertType{comfirmation,warning}
+enum AlertType { comfirmation, warning }

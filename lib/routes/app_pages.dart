@@ -14,56 +14,48 @@ import 'package:get/get.dart';
 import '../screens/add_appointement_screen.dart';
 
 class AppPages {
-  
   static final routes = [
     GetPage(
-      name: "/mainScreen", 
-      page: ()=>const MainScreen(),
-      binding:MainScreenBindings() ,
+      name: "/mainScreen",
+      page: () => const MainScreen(),
+      binding: MainScreenBindings(),
       transition: Transition.rightToLeft,
-      transitionDuration: const Duration(milliseconds: 500) ,
-      
+      transitionDuration: const Duration(milliseconds: 500),
     ),
     GetPage(
-      name: '/addReportScreen', 
-      page: ()=>AddReportScreen(),
-      binding:AddReportScreenBinding(),
-      transitionDuration:const Duration(milliseconds: 600),
+      name: '/addReportScreen',
+      page: () => AddReportScreen(),
+      binding: AddReportScreenBinding(),
+      transitionDuration: const Duration(milliseconds: 600),
       transition: Transition.downToUp,
-      
     ),
     GetPage(
-      name: '/addApointementScreen', 
-      page: ()=> AddAppointementScreen(),
-      transitionDuration:const Duration(milliseconds: 600),
+        name: '/addApointementScreen',
+        page: () => AddAppointementScreen(),
+        transitionDuration: const Duration(milliseconds: 600),
+        transition: Transition.downToUp,
+        binding: AddApoitementScreenBinding()),
+    GetPage(
+      name: '/apointementsHistoryScreen',
+      page: () => const AppointementsHistoryScreen(),
+      binding: AppointementHistoryScreenBinding(),
       transition: Transition.downToUp,
-      binding:AddApoitementScreenBinding() 
+      transitionDuration: const Duration(milliseconds: 450),
     ),
     GetPage(
-      name: '/apointementsHistoryScreen', 
-      page: ()=>const AppointementsHistoryScreen(),
-      binding:AppointementHistoryScreenBinding(),
-      transition: Transition.downToUp,
-      transitionDuration:const Duration(milliseconds: 450), 
-    ),
-    GetPage(
-      name: "/", 
-      page: ()=> LoginScreen(),
-      binding:AuthentificationBindings(),
-      transition: Transition.leftToRight,
-      children: [
-        GetPage(
-          name: "/signUpScreen", 
-          page: ()=> SignUpScreen(),
-          transition: Transition.fadeIn
-        ),
-        GetPage(
-          name: "/resetPasswordScreen",
-          page: ()=>ResetPasswordScreen(),
-          transition: Transition.fadeIn
-        )
-      ]
-    ),
+        name: "/",
+        page: () => LoginScreen(),
+        binding: AuthentificationBindings(),
+        transition: Transition.leftToRight,
+        children: [
+          GetPage(
+              name: "/signUpScreen",
+              page: () => SignUpScreen(),
+              transition: Transition.fadeIn),
+          GetPage(
+              name: "/resetPasswordScreen",
+              page: () => ResetPasswordScreen(),
+              transition: Transition.fadeIn)
+        ]),
   ];
 }
-

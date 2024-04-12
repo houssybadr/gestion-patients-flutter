@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CalendarHome extends StatelessWidget{
+class CalendarHome extends StatelessWidget {
   final DateTime _date = DateTime.now();
 
   final List<String> months = [
@@ -19,7 +19,7 @@ class CalendarHome extends StatelessWidget{
     "Dec".tr
   ];
 
-  final List<String> days = [ 
+  final List<String> days = [
     "Mon".tr,
     "Tue".tr,
     "Wed".tr,
@@ -27,78 +27,76 @@ class CalendarHome extends StatelessWidget{
     "Fri".tr,
     "Sat".tr,
     "Sun".tr,
-  ]; 
+  ];
 
   CalendarHome({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const Icon(
-                  Icons.calendar_month_outlined,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  "${_date.day} ${months[_date.month-1]} ${_date.year}",
-                  style:const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800
-                  ),
-                ),
-              ],
+            const Icon(
+              Icons.calendar_month_outlined,
             ),
-            const SizedBox(height: 10),
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 4,
-                    spreadRadius: 2,
-                  )
-                ],
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: List.generate(days.length, (index) {
-                  final date = _date.add(Duration(days: index - _date.weekday + 1));
-                  final iscurrentdate = date.day == _date.day ;
-                  return Container(
-                      padding:const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 0
-                      ),
-                      decoration: BoxDecoration(
-                        color: iscurrentdate ? Colors.deepPurple.shade100 : null, 
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      width: 45,
-                      child: Column(
-                        children: [
-                          Text(
-                            days[index],
-                            style:iscurrentdate?const TextStyle(color: Colors.black54):null,
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            "${date.day}",
-                            style:iscurrentdate?const TextStyle(color: Colors.black54):null,
-                          )
-                        ],
-                      ),
-                  );  
-                }),
-              ),
-            )
+            const SizedBox(width: 5),
+            Text(
+              "${_date.day} ${months[_date.month - 1]} ${_date.year}",
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+            ),
           ],
-      );
+        ),
+        const SizedBox(height: 10),
+        Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primary,
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 4,
+                spreadRadius: 2,
+              )
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(days.length, (index) {
+              final date = _date.add(Duration(days: index - _date.weekday + 1));
+              final iscurrentdate = date.day == _date.day;
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+                decoration: BoxDecoration(
+                  color: iscurrentdate ? Colors.deepPurple.shade100 : null,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                width: 45,
+                child: Column(
+                  children: [
+                    Text(
+                      days[index],
+                      style: iscurrentdate
+                          ? const TextStyle(color: Colors.black54)
+                          : null,
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      "${date.day}",
+                      style: iscurrentdate
+                          ? const TextStyle(color: Colors.black54)
+                          : null,
+                    )
+                  ],
+                ),
+              );
+            }),
+          ),
+        )
+      ],
+    );
   }
 }

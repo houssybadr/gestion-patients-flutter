@@ -46,7 +46,7 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web =FirebaseOptions(
+  static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyBPOadx4uhAY-l3M5eFs3yw92K0SJJINJo',
     appId: '1:700890768245:web:a535d7e8505f5a02e3293c',
     messagingSenderId: '700890768245',

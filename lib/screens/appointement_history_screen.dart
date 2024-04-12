@@ -16,63 +16,61 @@ class AppointementsHistoryScreen extends GetView {
             backgroundColor: Theme.of(context).colorScheme.background,
             pinned: true,
             floating: false,
-            expandedHeight: (MediaQuery.of(context).size.width / MediaQuery.of(context).size.height) < 1.63
+            expandedHeight: (MediaQuery.of(context).size.width /
+                        MediaQuery.of(context).size.height) <
+                    1.63
                 ? (MediaQuery.of(context).size.width * 0.19 * 2.1) + 80
                 : (MediaQuery.of(context).size.width * 0.09 * 2.1) + 80,
             flexibleSpace: FlexibleSpaceBar(
-              title:((Get.parameters['historyType'])=='attended')
-               ?Text(
-                "38".tr,
-                style: TextStyle(fontSize: 15,
-                fontWeight: FontWeight.w900,
-                color: Colors.deepPurple.shade200),
-              )
-              :Text(
-                "39".tr,
-                style: TextStyle(fontSize: 15,
-                fontWeight: FontWeight.w900,
-                color: Colors.red.shade200),
-              ),
-              background: ((Get.parameters['historyType'])=='attended')
-              ?Hero(
-                tag: 'atended-appoitements',
-                child: GestureDetector(
-                  child: CircularStatistique.normal(
-                    percent: 0.7,
-                  ),
-                ),
-              )
-              :Hero(
-                tag: 'canceled-appoitement',
-                child: CircularStatistique.red(
-                  percent: 0.3
-                ),
-              ),
+              title: ((Get.parameters['historyType']) == 'attended')
+                  ? Text(
+                      "38".tr,
+                      style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.deepPurple.shade200),
+                    )
+                  : Text(
+                      "39".tr,
+                      style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.red.shade200),
+                    ),
+              background: ((Get.parameters['historyType']) == 'attended')
+                  ? Hero(
+                      tag: 'atended-appoitements',
+                      child: GestureDetector(
+                        child: CircularStatistique.normal(
+                          percent: 0.7,
+                        ),
+                      ),
+                    )
+                  : Hero(
+                      tag: 'canceled-appoitement',
+                      child: CircularStatistique.red(percent: 0.3),
+                    ),
             ),
           ),
-          
           SliverPadding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (BuildContext context, int index) {
-                  return Padding(
-                    padding: EdgeInsets.only(
+              delegate:
+                  SliverChildBuilderDelegate((BuildContext context, int index) {
+                return Padding(
+                  padding: EdgeInsets.only(
                       left: MediaQuery.of(context).size.height * 0.02,
                       right: MediaQuery.of(context).size.height * 0.02,
-                      bottom: 10
-                    ),
-                    child: AppointmentCont(
-                      title: "Surgery",
-                      date: DateTime.now(),
-                      docName: "Imad Skalo",
-                      image: "images/surgery.png",
-                      docImage: "images/badr.jpg",
-                    ),
-                  );
-                },
-                childCount: 20 
-              ),
+                      bottom: 10),
+                  child: AppointmentCont(
+                    title: "Surgery",
+                    date: DateTime.now(),
+                    docName: "Imad Skalo",
+                    image: "images/surgery.png",
+                    docImage: "images/badr.jpg",
+                  ),
+                );
+              }, childCount: 20),
             ),
           ),
         ],

@@ -3,7 +3,7 @@ import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
 import 'package:gestion_patients_flutter/controllers/add_appointment_controller.dart';
 import 'package:get/get.dart';
 
-final _addAppointemenFormKey= GlobalKey<FormState>();
+final _addAppointemenFormKey = GlobalKey<FormState>();
 
 // ignore: must_be_immutable
 class AddAppointementScreen extends GetView {
@@ -11,7 +11,7 @@ class AddAppointementScreen extends GetView {
   late TextEditingController _namecontroller;
   late TextEditingController _prenomcontroller;
 
-  AddAppointementScreen({super.key}){
+  AddAppointementScreen({super.key}) {
     _datecontroller = TextEditingController();
     _namecontroller = TextEditingController();
     _prenomcontroller = TextEditingController();
@@ -20,47 +20,51 @@ class AddAppointementScreen extends GetView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        
-      ),
+      appBar: AppBar(),
       floatingActionButton: FloatingActionButton(
-        onPressed:(){
-          if(_addAppointemenFormKey.currentState!.validate()){
-              Get.find<AddAppointementController>().rr(_datecontroller);
-              Get.back();
+        onPressed: () {
+          if (_addAppointemenFormKey.currentState!.validate()) {
+            Get.find<AddAppointementController>().rr(_datecontroller);
+            Get.back();
           }
-        } ,
+        },
         backgroundColor: Theme.of(context).colorScheme.secondary,
-        child: Icon(Icons.save,color: Colors.deepPurple.shade100,),
+        child: Icon(
+          Icons.save,
+          color: Colors.deepPurple.shade100,
+        ),
       ),
       body: Form(
-        key: _addAppointemenFormKey,
-        child:Padding(
-          padding:  EdgeInsets.only(
-            left: MediaQuery.of(context).size.height * 0.02,
-            right: MediaQuery.of(context).size.height * 0.02,
-            bottom: 7
-          ),
-          child: ListView(
-            children: 
-            [
-              Title(
-                color: Theme.of(context).colorScheme.onBackground, 
-                child: Text(
-                  '40'.tr,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                  ),
-                )
-              ),
-              const SizedBox(height: 20,),
-              CustomTextField.nom(controller: _namecontroller),
-              const SizedBox(height: 20,),
-              CustomTextField.prenom(controller: _prenomcontroller),
-              const SizedBox(height: 20,),
-              CustomTextField.date(controller: _datecontroller),
-              /* const SizedBox(height: 20,),
+          key: _addAppointemenFormKey,
+          child: Padding(
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                bottom: 7),
+            child: ListView(
+              children: [
+                Title(
+                    color: Theme.of(context).colorScheme.onBackground,
+                    child: Text(
+                      '40'.tr,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    )),
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField.nom(controller: _namecontroller),
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField.prenom(controller: _prenomcontroller),
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField.date(controller: _datecontroller),
+                /* const SizedBox(height: 20,),
               DropdownButton(
                 hint: const Text('Please choose a location'),
                 value: Get.find<AddAppointementController>().selecteddepartment,
@@ -74,7 +78,7 @@ class AddAppointementScreen extends GetView {
                   Get.find<AddAppointementController>().changetheselected(newvalue);
                 }
               ), */
-              /* const SizedBox(height: 20,),
+                /* const SizedBox(height: 20,),
               DropdownButton(
                 hint: const Text('Please choose the appointment kind'),
                 value: Get.find<AddAppointementController>().selectedkind,
@@ -88,12 +92,9 @@ class AddAppointementScreen extends GetView {
                   Get.find<AddAppointementController>().changetheselectedkind(newvalue);
                 }
               ), */
-            ],
-          ),
-        )
-      ),
+              ],
+            ),
+          )),
     );
   }
 }
-
-

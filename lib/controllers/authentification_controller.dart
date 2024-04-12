@@ -8,256 +8,235 @@ import '../dao/authentification_dao.dart';
 import '../screens/alert_dialog.dart';
 
 class AuthentificationController extends GetxController {
-
   //************************************
-  //Login Function 
+  //Login Function
   //***************************
-  Future<void> login({required BuildContext context,required String email,required String password}) async {
+  Future<void> login(
+      {required BuildContext context,
+      required String email,
+      required String password}) async {
     try {
-
       showDialog(
-        context: context
-        , builder: (context){
-          return  Center(child: CircularProgressIndicator(
-            color: Theme.of(context).colorScheme.secondary,
-          ),);
-        },
-        barrierDismissible: false
-      );
+          context: context,
+          builder: (context) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.secondary,
+              ),
+            );
+          },
+          barrierDismissible: false);
 
-      await AuthentificationDao.login(email: email.trim(), password: password.trim());
+      await AuthentificationDao.login(
+          email: email.trim(), password: password.trim());
 
       Navigator.pop(context);
       Get.offAllNamed(
         '/mainScreen',
       );
-      
-    }on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (e) {
       Navigator.pop(context);
 
-      if(e.code=="invalid-credential"){
+      if (e.code == "invalid-credential") {
         CustomAlertDialog.show(
-          onTap: () {
-            Navigator.pop(context);
-            Get.back();
-          },
-          type: AlertType.warning,
-          context: context, 
-          message:  "64".tr
-        );
-      }
-      else{
+            onTap: () {
+              Navigator.pop(context);
+              Get.back();
+            },
+            type: AlertType.warning,
+            context: context,
+            message: "64".tr);
+      } else {
         CustomAlertDialog.show(
-          type: AlertType.warning,
-          context: context, 
-          message:  "58".tr, 
-          onTap: () { 
-             Navigator.pop(context);
-          }
-        );
+            type: AlertType.warning,
+            context: context,
+            message: "58".tr,
+            onTap: () {
+              Navigator.pop(context);
+            });
       }
     }
   }
 
   //************************************
-  //SignUp Function 
+  //SignUp Function
   //***************************
-  Future<void> signUp({
-                required BuildContext context,
-                required String firstName,
-                required String lastName,
-                required String id,
-                required String email,
-                required String password,
-                required String phoneNumber,
-                required String confirmationPassword
-              } 
-              ) async
-  {
+  Future<void> signUp(
+      {required BuildContext context,
+      required String firstName,
+      required String lastName,
+      required String id,
+      required String email,
+      required String password,
+      required String phoneNumber,
+      required String confirmationPassword}) async {
     try {
-
-      if(password!=confirmationPassword){
+      if (password != confirmationPassword) {
         throw Exception("Confirmation-password-invalid");
       }
 
       showDialog(
-        context: context
-        , builder: (context){
-          return Center(child: CircularProgressIndicator(
-            color: Theme.of(context).colorScheme.secondary,
-          ),);
-        },
-        barrierDismissible: false
-      );
+          context: context,
+          builder: (context) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.secondary,
+              ),
+            );
+          },
+          barrierDismissible: false);
 
       await AuthentificationDao.signUp(
-        firstName: firstName.trim(), 
-        lastName: lastName.trim(), 
-        id: id.trim(), 
-        email: email.trim(), 
-        password: password.trim(), 
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        id: id.trim(),
+        email: email.trim(),
+        password: password.trim(),
         phoneNumber: phoneNumber.trim(),
       );
 
       Navigator.pop(context);
 
       CustomAlertDialog.show(
-        context: context, 
-        message:  "63".tr, 
-        type: AlertType.comfirmation, 
-        onTap: () { 
-          Navigator.pop(context);
-        }
-      );
-
-    } on FirebaseAuthException catch(e){
+          context: context,
+          message: "63".tr,
+          type: AlertType.comfirmation,
+          onTap: () {
+            Navigator.pop(context);
+          });
+    } on FirebaseAuthException catch (e) {
       Navigator.pop(context);
-      if(e.code=="email-already-in-use"){
+      if (e.code == "email-already-in-use") {
         CustomAlertDialog.show(
-          context: context, 
-          message:  "62".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
-      }else if(e.code=="invalid-email"){
+            context: context,
+            message: "62".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
+      } else if (e.code == "invalid-email") {
         CustomAlertDialog.show(
-          context: context, 
-          message:  "61".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
-      }else{
+            context: context,
+            message: "61".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
+      } else {
         CustomAlertDialog.show(
-          context: context, 
-          message:  "58".tr, 
-          type: AlertType.comfirmation, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
+            context: context,
+            message: "58".tr,
+            type: AlertType.comfirmation,
+            onTap: () {
+              Navigator.pop(context);
+            });
       }
-    }
-    on Exception catch(e){
-      if(e.toString()=="Exception: Confirmation-password-invalid"){
+    } on Exception catch (e) {
+      if (e.toString() == "Exception: Confirmation-password-invalid") {
         CustomAlertDialog.show(
-          context: context, 
-          message:  "46".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
+            context: context,
+            message: "46".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
       }
-      if(e.toString()=="Exception: invalid-email"){
+      if (e.toString() == "Exception: invalid-email") {
         Navigator.pop(context);
         CustomAlertDialog.show(
-          context: context, 
-          message:  "58".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
+            context: context,
+            message: "58".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
       }
     }
   }
 
   //************************************
-  //ResetPassword Function 
+  //ResetPassword Function
   //***************************
-  Future<void> resetPassword({required String email,required BuildContext context}) async{
+  Future<void> resetPassword(
+      {required String email, required BuildContext context}) async {
     try {
-
       showDialog(
-        context: context
-        , builder: (context){
-          return  Center(
-            child: CircularProgressIndicator(
-              color: Theme.of(context).colorScheme.secondary,),
+          context: context,
+          builder: (context) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.secondary,
+              ),
             );
-        },
-        barrierDismissible: false
-      );
+          },
+          barrierDismissible: false);
 
       await AuthentificationDao.resetPassword(email: email);
 
       Navigator.pop(context);
 
       CustomAlertDialog.show(
-        context: context, 
-        message:  "59".tr, 
-        type: AlertType.comfirmation, 
-        onTap: () { 
-          Navigator.pop(context);
-          Get.back();
-        }
-      );
-
-    }on FirebaseAuthException catch (e) {
-
+          context: context,
+          message: "59".tr,
+          type: AlertType.comfirmation,
+          onTap: () {
+            Navigator.pop(context);
+            Get.back();
+          });
+    } on FirebaseAuthException catch (e) {
       Navigator.pop(context);
 
-      if(e.code=='ERROR_USER_NOT_FOUND'){
+      if (e.code == 'ERROR_USER_NOT_FOUND') {
         CustomAlertDialog.show(
-          context: context, 
-          message:  "57".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
-      }
-      else{
+            context: context,
+            message: "57".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
+      } else {
         CustomAlertDialog.show(
-          context: context, 
-          message:  "58".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
-            Navigator.pop(context);
-          }
-        );
+            context: context,
+            message: "58".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
       }
     }
   }
 
   //************************************
-  //signOut Function 
+  //signOut Function
   //***************************
-  Future<void> signOut(BuildContext context) async{
-    try{
+  Future<void> signOut(BuildContext context) async {
+    try {
       showDialog(
-        context: context
-        , builder: (context){
-          return  Center(
-            child: CircularProgressIndicator(
-              color: Theme.of(context).colorScheme.secondary,),
+          context: context,
+          builder: (context) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.secondary,
+              ),
             );
-        },
-        barrierDismissible: false
-      );
+          },
+          barrierDismissible: false);
 
       await AuthentificationDao.signOut();
 
       Navigator.pop(context);
 
       Get.offAllNamed('/');
-
-    }catch (e){
+    } catch (e) {
       Navigator.pop(context);
 
-       CustomAlertDialog.show(
-          context: context, 
-          message:  "58".tr, 
-          type: AlertType.warning, 
-          onTap: () { 
+      CustomAlertDialog.show(
+          context: context,
+          message: "58".tr,
+          type: AlertType.warning,
+          onTap: () {
             Navigator.pop(context);
-          }
-        );
+          });
     }
   }
-
 }

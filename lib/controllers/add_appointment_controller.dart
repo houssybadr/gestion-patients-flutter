@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddAppointementController extends GetxController {
-
-
-  
-  
-  void rr(TextEditingController controller){
+  void rr(TextEditingController controller) {
     print(controller.text);
   }
   //*****************for the drop down logic*********************//
@@ -34,9 +30,9 @@ class AddAppointementController extends GetxController {
   //if you have some date that you want to obscure
   //the list below is a example
   List<DateTime> datestogrey = [
-    DateTime(2024,4,7),
-    DateTime(2024,4,8),
-    DateTime(2024,4,9),
+    DateTime(2024, 4, 7),
+    DateTime(2024, 4, 8),
+    DateTime(2024, 4, 9),
   ];
 
   bool decideWhichDayToEnable(DateTime day) {
@@ -46,18 +42,20 @@ class AddAppointementController extends GetxController {
     }
     return true;
   }
+
   //date choosing pop up
-  Future<void> choosedatefromcalendar(BuildContext context, TextEditingController controller) async{    
+  Future<void> choosedatefromcalendar(
+      BuildContext context, TextEditingController controller) async {
     //picking date
     DateTime? pickeddate = await showDatePicker(
-      context: context, 
-      firstDate: DateTime(DateTime.now().year - 50), 
-      lastDate: DateTime(DateTime.now().year + 50),
-      initialEntryMode: DatePickerEntryMode.calendarOnly,
-      selectableDayPredicate: decideWhichDayToEnable
-    );
+        context: context,
+        firstDate: DateTime(DateTime.now().year - 50),
+        lastDate: DateTime(DateTime.now().year + 50),
+        initialEntryMode: DatePickerEntryMode.calendarOnly,
+        selectableDayPredicate: decideWhichDayToEnable);
     if (pickeddate != null) {
-      controller.text = "${pickeddate.day}/${pickeddate.month}/${pickeddate.year}";
+      controller.text =
+          "${pickeddate.day}/${pickeddate.month}/${pickeddate.year}";
     }
   }
 }
