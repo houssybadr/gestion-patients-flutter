@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:gestion_patients_flutter/dao/patient_dao.dart';
 
 class AuthentificationDao {
 
@@ -7,6 +8,12 @@ class AuthentificationDao {
   }
 
   static Future resetPassword({required String email})async {
+    PatientDao patientDao =PatientDao();
+    bool exists=await patientDao.emailExists(email: email);
+    if(!exists){
+      throw Exception('user-not-found');
+    }
+
     await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
   }
 

@@ -1,7 +1,7 @@
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:gestion_patients_flutter/Widgets/custom_text_area.dart";
 import "package:gestion_patients_flutter/controllers/add_report_screen_controller.dart";
+import "package:gestion_patients_flutter/dao/patient_dao.dart";
 import "package:get/get.dart";
 
 final _addRepportScreenFormKey = GlobalKey<FormState>();
@@ -34,8 +34,19 @@ class AddReportScreen extends GetView {
                 Flexible(
                   flex: 2,
                   child: ElevatedButton(
-                    onPressed: () {
-                      if (_addRepportScreenFormKey.currentState!.validate()) {}
+                    onPressed: () async{
+                      //print(await FirebaseAuth.instance.currentUser!.email);
+                      //print(await FirebaseAuth.instance.cu);
+                      PatientDao test =PatientDao();
+                      try{
+                        test.emailExists(email: 'bad.houssy@gmail.com');
+                      }catch(e){
+                        print(e.toString());
+                      }
+                      
+                      if (_addRepportScreenFormKey.currentState!.validate()) {
+                        
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(

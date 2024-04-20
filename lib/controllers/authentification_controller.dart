@@ -1,5 +1,4 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -140,8 +139,7 @@ class AuthentificationController extends GetxController {
             onTap: () {
               Navigator.pop(context);
             });
-      }
-      if (e.toString() == "Exception: invalid-email") {
+      }else if (e.toString() == "Exception: invalid-email") {
         Navigator.pop(context);
         CustomAlertDialog.show(
             context: context,
@@ -198,6 +196,17 @@ class AuthentificationController extends GetxController {
         CustomAlertDialog.show(
             context: context,
             message: "58".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
+      }
+    }on Exception catch(e){
+      if(e.toString()=='Exception: user-not-found'){
+        Navigator.pop(context);
+        CustomAlertDialog.show(
+            context: context,
+            message: "57".tr,
             type: AlertType.warning,
             onTap: () {
               Navigator.pop(context);

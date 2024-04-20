@@ -152,6 +152,8 @@ class SignUpScreen extends GetView {
                             phoneNumber: phoneNumberValue,
                             confirmationPassword: confirmationPasswordValue,
                           );
+
+                          
                         }
                       },
                       text: "S'identifier".tr,
