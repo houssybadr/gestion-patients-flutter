@@ -1,0 +1,4 @@
+enum Filtre{
+  surgery,
+  consultation,
+}
