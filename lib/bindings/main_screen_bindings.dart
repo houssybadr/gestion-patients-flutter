@@ -7,7 +7,7 @@ class MainScreenBindings extends Bindings {
   @override
   void dependencies(){
     Get.put<BottomNavBarController>(BottomNavBarController());
-    Get.put<PenddingAppointmentController>( PenddingAppointmentController());
+    Get.put<PenddingAppointmentController>( PenddingAppointmentController(),permanent: false);
 
     //Get.lazyPut<MedicalHistoryScreenController>(() => PenddingAppointmentContr());
     //Get.lazyPut<NotificationsScreenController>(() => PenddingAppointmentContr());

@@ -12,7 +12,9 @@ class Staff extends Person{
     super._lname,
     super._email,
     super._password,
-    super._notiffications,            
+    super._phoneNumber,
+    super._cin,
+    //super._notiffications,           
     this._department,
     this._qualification
   );

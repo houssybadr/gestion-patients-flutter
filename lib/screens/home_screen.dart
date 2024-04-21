@@ -1,9 +1,12 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/calendarhome.dart';
+import 'package:gestion_patients_flutter/models/appointment.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
+import '../controllers/pendding_appointment_controller.dart';
 
 class HomeScreen extends GetView {
   const HomeScreen({super.key});
@@ -27,10 +30,15 @@ class HomeScreen extends GetView {
             ),
             child: Title(
                 color: Theme.of(context).colorScheme.onBackground,
-                child: Text(
-                  '24'.tr,
-                  style: const TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w800),
+                child: Row(
+                  children: [
+                   
+                    Text(
+                      '24'.tr,
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.w800),
+                    ),
+                  ],
                 )),
           ),
           const SizedBox(
@@ -40,12 +48,50 @@ class HomeScreen extends GetView {
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
-            child: PatientAppointement(
-                title: "Surgery",
-                date: DateTime.now(),
-                docName: "Imad Skalo",
-                image: "images/surgery.png",
-                docImage: "images/badr.jpg"),
+            child: GetBuilder<PenddingAppointmentController>(
+              builder: (controller) {
+
+                return StreamBuilder(
+                  stream: controller.getNextPatientAppointement(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                        return  Center(child:CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
+                      } else if (snapshot.hasError) {
+                        return Text('Error: ${snapshot.error}');
+                      } else {
+                      QuerySnapshot querySnapshot = snapshot.data as QuerySnapshot;
+                
+                   
+                      return (querySnapshot.docs.isEmpty)
+                        ?Container(
+                          height: 150,
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary,
+                            borderRadius: BorderRadius.circular(15),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Colors.black12,
+                                blurRadius: 4,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                          child: Center(child: Text("68".tr))
+                        )
+                        :PatientAppointement(
+                          title: controller.filtreToString((querySnapshot.docs[0].data() as Appointment).filtre),
+                          date: DateTime.now(),
+                          docName: (querySnapshot.docs[0].data() as Appointment).doctorId,
+                          image: controller.filtreToImage((querySnapshot.docs[0].data() as Appointment).filtre), 
+                          documentId: querySnapshot.docs[0].id,
+                          appointment: (querySnapshot.docs[0].data() as Appointment),
+                        );
+                    }
+                  });
+              },
+          
+            ),
           ),
           SizedBox(height: MediaQuery.of(context).size.height * .04),
           Padding(
@@ -54,12 +100,17 @@ class HomeScreen extends GetView {
             ),
             child: Title(
                 color: Theme.of(context).colorScheme.onBackground,
-                child: Text(
-                  '23'.tr,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                  ),
+                child: Row(
+                  children: [
+                    
+                    Text(
+                      '23'.tr,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
                 )),
           ),
           const SizedBox(

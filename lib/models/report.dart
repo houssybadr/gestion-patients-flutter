@@ -1,10 +1,30 @@
 class Report {
   
-  final String _description;
+  late String diagnisis;
+  late String exams;
+  late String reason;
+  late String treatement;
 
   Report(
-    this._description
+    {
+      required this.diagnisis,
+      required this.exams,
+      required this.treatement,
+      required this.reason
+    }
   );
 
-  String get reportdescription => _description;
+  Report.fromJson(Map<String,dynamic>? json):this(
+    diagnisis: json?['Diagnostique'] as String,
+    exams: json?['Examens'] as String,
+    reason:json?['motif'] as String,
+    treatement: json?['treatment'] as String,
+  );
+
+  Map<String,dynamic> toJson()=>{
+    "Diagnostique":diagnisis,
+    "Examens":exams,
+    "Motif":reason,
+    "Traitement":treatement,
+  };
 }

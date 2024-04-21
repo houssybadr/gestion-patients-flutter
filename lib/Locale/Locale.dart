@@ -90,7 +90,11 @@ class myLocale implements Translations {
       "61":"البريد الإلكتروني غير صالح",
       "62":"البريد الإلكتروني مستخدم بالفعل",
       "63":"تم إنشاء الحساب بنجاح",
-      "64":"كلمة المرور أو البريد الإلكتروني غير صحيح"
+      "64":"كلمة المرور أو البريد الإلكتروني غير صحيح",
+      "65":"تمت إضافة التقرير بنجاح",
+      "66":"استشارة ",
+      "67":"جراحة ",
+      "68":"ليس لديك موعد",
     },
 
     "en": {
@@ -181,6 +185,10 @@ class myLocale implements Translations {
       "62":"Email already in use",
       "63":"Account created successfully",
       "64":"Incorrect password or email",
+      "65":"The report has been successfully added",
+      "66":"Consultation",
+      "67":"Surgery",
+      "68":"You don't have an appointment"
     },
 
     'fr': {
@@ -271,6 +279,11 @@ class myLocale implements Translations {
       "62":"Email deja utilise",
       "63":"Compte cree avec succes",
       "64":"Mot de passe ou email incorrect",
+      "65":"Le rapport est ajouté avec succès",
+      "66":"Consultation",
+      "67":"Chirurgie",
+      "68":"Vous n'avez pas de rendez-vous"
+
     }
 
   };

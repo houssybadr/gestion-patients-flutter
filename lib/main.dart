@@ -38,7 +38,7 @@ class GestionPatient extends StatelessWidget {
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      initialRoute: '/',
+      initialRoute: '/mainScreen',
       getPages: AppPages.routes,
     );
   }

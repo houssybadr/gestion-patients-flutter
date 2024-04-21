@@ -1,7 +1,6 @@
 import "package:flutter/material.dart";
 import "package:gestion_patients_flutter/Widgets/custom_text_area.dart";
 import "package:gestion_patients_flutter/controllers/add_report_screen_controller.dart";
-import "package:gestion_patients_flutter/dao/patient_dao.dart";
 import "package:get/get.dart";
 
 final _addRepportScreenFormKey = GlobalKey<FormState>();
@@ -36,17 +35,19 @@ class AddReportScreen extends GetView {
                   child: ElevatedButton(
                     onPressed: () async{
                       //print(await FirebaseAuth.instance.currentUser!.email);
-                      //print(await FirebaseAuth.instance.cu);
-                      PatientDao test =PatientDao();
-                      try{
-                        test.emailExists(email: 'bad.houssy@gmail.com');
-                      }catch(e){
-                        print(e.toString());
-                      }
-                      
                       if (_addRepportScreenFormKey.currentState!.validate()) {
-                        
-                      }
+                          Get.find<AddReportScreenControler>().addReport(
+                            patientId: "7tFeAWTHU6EpxyDjiNPE", 
+                            appointementId: "KpJFZdyi1Vw2kDRo0AGU",
+                            reasonForConsultation: _reasonForConsultation.text,
+                            testsConducted: _testsConducted.text, 
+                            diagnosis: _diagnosis.text, 
+                            prescribedTreatment: _prescribedTreatment.text,
+                            context: context
+                          );
+                        }
+                      
+                      
                     },
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(
@@ -69,14 +70,19 @@ class AddReportScreen extends GetView {
                   flex: 1,
                   child: ElevatedButton(
                       onPressed: () {
+                        
                         if (_addRepportScreenFormKey.currentState!.validate()) {
                           Get.find<AddReportScreenControler>().addReport(
+                            patientId: "7tFeAWTHU6EpxyDjiNPE", 
+                            appointementId: "KpJFZdyi1Vw2kDRo0AGU",
                             reasonForConsultation: _reasonForConsultation.text,
-                            testsConducted: _testsConducted.text,
-                            diagnosis: _diagnosis.text,
+                            testsConducted: _testsConducted.text, 
+                            diagnosis: _diagnosis.text, 
                             prescribedTreatment: _prescribedTreatment.text,
+                            context: context
                           );
                         }
+                       
                       },
                       style: ElevatedButton.styleFrom(
                         minimumSize: const Size(60, 55),

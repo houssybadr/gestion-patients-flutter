@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gestion_patients_flutter/screens/Appointments_Screen.dart';
+import 'package:gestion_patients_flutter/screens/appointments_screen.dart';
 import 'package:gestion_patients_flutter/screens/History_Screen.dart';
 import 'package:gestion_patients_flutter/screens/Notifications_Screen.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';

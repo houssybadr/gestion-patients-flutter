@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/models/appointment.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
@@ -7,6 +9,7 @@ import '../controllers/pendding_appointment_controller.dart';
 class AppointmentsScreen extends GetView {
   const AppointmentsScreen({super.key});
 
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -87,7 +90,7 @@ class AppointmentsScreen extends GetView {
           ),
           GetBuilder<PenddingAppointmentController>(builder: (controller) {
             return Expanded(
-                child: Padding(
+              child: Padding(
               padding: EdgeInsets.only(
                 left: MediaQuery.of(context).size.height * 0.02 - 5,
                 right: MediaQuery.of(context).size.height * 0.02 - 5,
@@ -98,27 +101,66 @@ class AppointmentsScreen extends GetView {
                   decoration: const BoxDecoration(
                     color: Colors.transparent,
                   ),
-                  child: ListView.builder(
-                    itemCount: controller.appointment.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: EdgeInsets.only(
-                            top: 10,
-                            left: 5,
-                            right: 5,
-                            bottom: (controller.appointment[index + 1] == null)
-                                ? 10
-                                : 0),
-                        child: PatientAppointement(
-                          title: controller.appointment[index]!.elementAt(0),
-                          date: DateTime.parse(
-                              controller.appointment[index]!.elementAt(1)),
-                          docName: controller.appointment[index]!.elementAt(2),
-                          image: controller.appointment[index]!.elementAt(3),
-                          docImage: controller.appointment[index]!.elementAt(4),
-                        ),
+                  child:StreamBuilder(
+                    stream: controller.getUpcomingAppointements(),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return  Center(child:CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
+                      } else if (snapshot.hasError) {
+                        return Text('Error: ${snapshot.error}');
+                      } else {
+                      QuerySnapshot querySnapshot = snapshot.data as QuerySnapshot;
+                      List appointments = querySnapshot.docs;
+                      return(appointments.isEmpty)
+                        ?Padding(
+                          padding: EdgeInsets.only(
+                          left: MediaQuery.of(context).size.height * 0.01,
+                          right: MediaQuery.of(context).size.height * 0.01,
+                          bottom: 20
+                          ),
+                          child: Container(
+                            height: double.maxFinite,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.primary,
+                              borderRadius: BorderRadius.circular(15),
+                              boxShadow: const [
+                              BoxShadow(
+                                color: Colors.black12,
+                                blurRadius: 4,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                            ),
+                            child: Center(
+                              child: Text("68".tr),
+                            ),
+                          ),
+                        )
+                        :ListView.builder(
+                          itemCount: appointments.length,
+                          itemBuilder: (context, index) {
+                            Appointment appointment = appointments[index].data() as Appointment;
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                  top: 10,
+                                  left: 5,
+                                  right: 5,
+                                  bottom: (appointments.length-1==index)
+                                      ? 10
+                                      : 0),
+                              child: PatientAppointement(
+                                title: controller.filtreToString(appointment.filtre),
+                                date: DateTime.now(),
+                                docName: appointments[index].id as String,
+                                image: controller.filtreToImage(appointment.filtre),
+                                documentId: appointments[index].id as String, 
+                                appointment: appointment,
+                              ),
+                            );
+                        },
                       );
-                    },
+                    }
+                    }
                   ),
                 ),
               ),
@@ -128,4 +170,6 @@ class AppointmentsScreen extends GetView {
       ),
     );
   }
+
+  
 }

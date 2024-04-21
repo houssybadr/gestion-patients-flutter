@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/pendding_appointment_controller.dart';
+import 'package:gestion_patients_flutter/models/appointment.dart';
 import 'package:get/get.dart';
+import 'package:gestion_patients_flutter/models/enums/state.dart'; // import the enum file
 
 class PatientAppointement extends StatelessWidget {
   final String title;
   final DateTime date;
   final String docName;
-  final String docImage;
   final String image;
+  final String documentId;
+  final Appointment appointment;
 
   const PatientAppointement({
     required this.title,
     required this.date,
     required this.docName,
     required this.image,
-    required this.docImage,
-    Key? key,
+    required this.documentId,
+    required this.appointment,
+    Key? key, 
   }) : super(key: key);
 
   @override
@@ -100,7 +105,7 @@ class PatientAppointement extends StatelessWidget {
               PopupMenuButton<String>(
                 shape: RoundedRectangleBorder(
                   borderRadius:
-                      BorderRadius.circular(15), // Personnalisez le rayon ici
+                      BorderRadius.circular(15), // Customize the radius here
                 ),
                 padding: EdgeInsets.zero,
                 itemBuilder: (BuildContext context) => [
@@ -142,7 +147,11 @@ class PatientAppointement extends StatelessWidget {
                 ],
                 onSelected: (String value) {
                   switch (value) {
-                    case 'Supprimer':
+                    case 'Annuler':
+                        Get.find<PenddingAppointmentController>().updateAppoitment(
+                          documentId: documentId, 
+                          appointement: appointment.copyWith(state: appointmentState.cancelled), 
+                        );
                       break;
                     case 'Modifier':
                       break;
@@ -172,4 +181,3 @@ class PatientAppointement extends StatelessWidget {
   }
 }
 
-enum PopupMenuItemType { suprimer, modifier, ajouerRapport }

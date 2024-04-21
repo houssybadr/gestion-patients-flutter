@@ -1,11 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
-const String PATIENT_COLLECTION_NAME="Patient";
+import 'package:gestion_patients_flutter/dao/collections_names.dart';
 
 class PatientDao {
   late CollectionReference patients;
   PatientDao(){
-    patients = FirebaseFirestore.instance.collection(PATIENT_COLLECTION_NAME);
+    patients = FirebaseFirestore.instance.collection(CollectionNames.PATIENT_COLLECTION_NAME);
   }
     
 
