@@ -1,25 +1,49 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/dao/appoitement_dao.dart';
 import 'package:get/get.dart';
+import '../dao/doctor_dao.dart';
+import '../dao/patient_dao.dart';
 import '../models/appointment.dart';
 import '../models/enums/filtre.dart';
 
 class PenddingAppointmentController extends GetxController {
   late AppoitementDao _appoitementDao;
-
+  late DoctorDao _doctorDao;
+  late PatientDao _patientDao;
   PenddingAppointmentController(){
-    _appoitementDao=AppoitementDao("7tFeAWTHU6EpxyDjiNPE");
+    _appoitementDao=AppoitementDao(Get.find<SessionVariablesController>().userId);
+    _doctorDao=DoctorDao();
+    _patientDao=PatientDao();
   }
 
   Stream<QuerySnapshot> getUpcomingAppointements(){
-    return _appoitementDao.getUpcomingAppointements();
+    return _appoitementDao.getUpcomingAppointementsPatientVersion();
+  }
+
+  Stream<QuerySnapshot> getTodaysAppointementsDoctorVersion(){
+    try{
+      return _appoitementDao.getTodaysAppointementsDoctorVersion();
+    }catch(e){
+      print(e.toString());
+      return _appoitementDao.getTodaysAppointementsDoctorVersion();
+    }
+    
   }
 
   Stream<QuerySnapshot> getNextPatientAppointement(){
-    return _appoitementDao.getNextPatientAppointement();
+    return _appoitementDao.getNextPatientAppointementPatientVersion();
   }
 
+  Stream<DocumentSnapshot> getDoctorSnapshot(String documentId){
+    return _doctorDao.getDoctorSnapshot(documentId);
+  }
+
+  Stream<DocumentSnapshot?> findPatientByAppoitment(String appointmentID){
+    return _patientDao.findPatientByAppointment(appointmentID);
+  }
+  
   void updateAppoitment({required String documentId,required Appointment appointement}){
     _appoitementDao.updateAppointment(
       documentId: documentId, 

@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../Widgets/appoitment_patient.dart';
 import '../Widgets/circular_statistiques.dart';
 import '../controllers/pendding_appointment_controller.dart';
+import '../models/doctor.dart';
 
 class HomeScreen extends GetView {
   const HomeScreen({super.key});
@@ -79,13 +80,24 @@ class HomeScreen extends GetView {
                           ),
                           child: Center(child: Text("68".tr))
                         )
-                        :PatientAppointement(
-                          title: controller.filtreToString((querySnapshot.docs[0].data() as Appointment).filtre),
-                          date: DateTime.now(),
-                          docName: (querySnapshot.docs[0].data() as Appointment).doctorId,
-                          image: controller.filtreToImage((querySnapshot.docs[0].data() as Appointment).filtre), 
-                          documentId: querySnapshot.docs[0].id,
-                          appointment: (querySnapshot.docs[0].data() as Appointment),
+                        :StreamBuilder(
+                          stream: controller.getDoctorSnapshot( (querySnapshot.docs[0].data() as Appointment).doctorId),
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState == ConnectionState.waiting) {
+                                      return const SizedBox() ;
+                                    } else if (snapshot.hasError) {
+                                      return Text('Error: ${snapshot.error}');
+                                    } else{
+                                      DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
+                                      Doctor doctor=doctorSnapshot.data() as Doctor;
+                            return PatientAppointement.patient(
+                              
+                              documentId: querySnapshot.docs[0].id,
+                              appointment: (querySnapshot.docs[0].data() as Appointment), 
+                              doctor: doctor,
+                            );
+                          }
+                          }
                         );
                     }
                   });

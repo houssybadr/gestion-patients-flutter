@@ -5,6 +5,7 @@ import 'package:gestion_patients_flutter/Locale/Themes.dart';
 
 import 'package:gestion_patients_flutter/controllers/dark_light_mode_controller.dart';
 import 'package:gestion_patients_flutter/controllers/language_controller.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -26,6 +27,7 @@ class GestionPatient extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(SessionVariablesController());
     Get.put(LanguageController());
     Get.put(DarkLightModeController());
     Get.put(AuthentificationController());
@@ -38,7 +40,7 @@ class GestionPatient extends StatelessWidget {
       darkTheme: Themes.darkMode,
       themeMode: Get.find<DarkLightModeController>().themMode,
       debugShowCheckedModeBanner: false,
-      initialRoute: '/mainScreen',
+      initialRoute: '/',
       getPages: AppPages.routes,
     );
   }

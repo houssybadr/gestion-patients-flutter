@@ -11,50 +11,54 @@ class AuthentificationController extends GetxController {
   //Login Function
   //***************************
   Future<void> login(
-      {required BuildContext context,
-      required String email,
-      required String password}) async {
-    try {
-      showDialog(
-          context: context,
-          builder: (context) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: Theme.of(context).colorScheme.secondary,
-              ),
-            );
-          },
-          barrierDismissible: false);
-
-      await AuthentificationDao.login(
-          email: email.trim(), password: password.trim());
-
-      Navigator.pop(context);
-      Get.offAllNamed(
-        '/mainScreen',
-      );
-    } on FirebaseAuthException catch (e) {
-      Navigator.pop(context);
-
-      if (e.code == "invalid-credential") {
-        CustomAlertDialog.show(
-            onTap: () {
-              Navigator.pop(context);
-              Get.back();
+      {
+        required BuildContext context,
+        required String email,
+        required String password
+      }) async {
+      try {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              );
             },
-            type: AlertType.warning,
-            context: context,
-            message: "64".tr);
-      } else {
-        CustomAlertDialog.show(
-            type: AlertType.warning,
-            context: context,
-            message: "58".tr,
-            onTap: () {
-              Navigator.pop(context);
-            });
+            barrierDismissible: false);
+
+        await AuthentificationDao.login(
+            email: email.trim(), 
+            password: password.trim()
+          );
+
+        Navigator.pop(context);
+        Get.offAllNamed(
+          '/mainScreen',
+        );
+      } on FirebaseAuthException catch (e) {
+        Navigator.pop(context);
+
+        if (e.code == "invalid-credential") {
+          CustomAlertDialog.show(
+              onTap: () {
+                Navigator.pop(context);
+                Get.back();
+              },
+              type: AlertType.warning,
+              context: context,
+              message: "64".tr);
+        } else {
+          CustomAlertDialog.show(
+              type: AlertType.warning,
+              context: context,
+              message: "58".tr,
+              onTap: () {
+                Navigator.pop(context);
+              });
+        }
       }
-    }
   }
 
   //************************************

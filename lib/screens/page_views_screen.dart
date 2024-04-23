@@ -9,17 +9,23 @@ import 'package:gestion_patients_flutter/screens/History_Screen.dart';
 import 'package:gestion_patients_flutter/screens/Notifications_Screen.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
 
+import '../controllers/session_variables_controller.dart';
+
+
 class MainScreen extends GetView {
   const MainScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: "Badr",
+      appBar:  CustomAppBar(
+        title: Get.find<SessionVariablesController>().userFirstName,
         image: "images/badr.jpg",
       ),
-      drawer: const SideMenu(image: "images/badr.jpg", name: "Badr houssy"),
+      drawer:  SideMenu(
+        image: "images/badr.jpg", 
+        name: "${Get.find<SessionVariablesController>().userFirstName} ${Get.find<SessionVariablesController>().userLastName}"
+      ),
       bottomNavigationBar: const ButtomNavBar(),
       body: SizedBox(
         width: MediaQuery.of(context).size.width,

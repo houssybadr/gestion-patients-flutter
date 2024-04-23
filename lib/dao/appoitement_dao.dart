@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/dao/collections_names.dart';
+import 'package:get/get.dart';
 
 
 import '../models/appointment.dart';
@@ -20,17 +22,42 @@ class AppoitementDao{
 
   }
 
-  Stream<QuerySnapshot> getUpcomingAppointements(){
-    return  _appointements.where('etat',isEqualTo: 'waiting').orderBy("date",descending: false).snapshots();
+  Stream<QuerySnapshot> getUpcomingAppointementsPatientVersion(){
+    return  _appointements
+    .where('etat',isEqualTo: 'waiting')
+    .orderBy("date",descending: false)
+    .snapshots();
   }
 
-  Stream<QuerySnapshot> getNextPatientAppointement(){
-    return  _appointements.where('etat',isEqualTo: 'waiting').orderBy("date",descending: false).limit(1).snapshots();
+  Stream<QuerySnapshot> getTodaysAppointementsDoctorVersion(){
+    //print("UserId: ${Get.find<SessionVariablesController>().userId}");
+    return  _appointements
+    .where('etat',isEqualTo: 'waiting')
+    .orderBy("date",descending: false)
+    .snapshots();
+  }
+
+  Stream<QuerySnapshot> getNextPatientAppointementPatientVersion(){
+    return  _appointements
+    .where('etat',isEqualTo: 'waiting')
+    .orderBy("date",descending: false)
+    .limit(1)
+    .snapshots();
+  }
+
+  Stream<QuerySnapshot> getNextPatientAppointementDoctorVersion(){
+    return  _appointements.where('etat',isEqualTo: 'waiting')
+    .where("doctorId",isEqualTo: Get.find<SessionVariablesController>().userId)
+    .orderBy("date",descending: false)
+    .limit(1)
+    .snapshots();
   }
 
   void updateAppointment({required String documentId,required Appointment appointement}) {
     _appointements.doc(documentId).update(appointement.toJson());
   }
+
+
   /*Future<List<Appointment>> getAppointements() async{
     QuerySnapshot querySnapshot=await _appointements.orderBy("date", descending: true).get(const GetOptions(source: Source.server));
     List<Appointment> appointmentsArray=[];

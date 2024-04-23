@@ -1,10 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
+
 import 'package:gestion_patients_flutter/models/appointment.dart';
+import 'package:gestion_patients_flutter/models/doctor.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
 import '../controllers/pendding_appointment_controller.dart';
+import '../models/patient.dart';
 
 class AppointmentsScreen extends GetView {
   const AppointmentsScreen({super.key});
@@ -26,8 +30,9 @@ class AppointmentsScreen extends GetView {
                 top: 20),
             child: InkWell(
               borderRadius: BorderRadius.circular(15),
-              onTap: () {
-                Get.toNamed('/addApointementScreen');
+              onTap: () async {
+           
+                //Get.toNamed('/addApointementScreen');
               },
               child: Ink(
                 height: 130,
@@ -102,7 +107,9 @@ class AppointmentsScreen extends GetView {
                     color: Colors.transparent,
                   ),
                   child:StreamBuilder(
-                    stream: controller.getUpcomingAppointements(),
+                    stream: (Get.find<SessionVariablesController>().isPatient())
+                    ?controller.getUpcomingAppointements()
+                    :controller.getTodaysAppointementsDoctorVersion(),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return  Center(child:CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
@@ -139,24 +146,62 @@ class AppointmentsScreen extends GetView {
                         :ListView.builder(
                           itemCount: appointments.length,
                           itemBuilder: (context, index) {
-                            Appointment appointment = appointments[index].data() as Appointment;
-                            return Padding(
-                              padding: EdgeInsets.only(
-                                  top: 10,
-                                  left: 5,
-                                  right: 5,
-                                  bottom: (appointments.length-1==index)
-                                      ? 10
-                                      : 0),
-                              child: PatientAppointement(
-                                title: controller.filtreToString(appointment.filtre),
-                                date: DateTime.now(),
-                                docName: appointments[index].id as String,
-                                image: controller.filtreToImage(appointment.filtre),
-                                documentId: appointments[index].id as String, 
-                                appointment: appointment,
-                              ),
-                            );
+                              Appointment appointment = appointments[index].data() as Appointment;
+                              
+                              {
+                              return StreamBuilder(
+                                stream: (Get.find<SessionVariablesController>().isPatient())
+                                ?controller.getDoctorSnapshot(appointment.doctorId)
+                                :controller.findPatientByAppoitment(appointments[index].id as String),
+                                builder: (context, snapshot) {
+                                  
+                                    if (snapshot.connectionState == ConnectionState.waiting) {
+                                      return const SizedBox() ;
+                                    } else if (snapshot.hasError) {
+                                      return Text('Error: ${snapshot.error}');
+                                    } else{
+                                      
+                                      if(Get.find<SessionVariablesController>().isPatient()){  
+                                        DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
+                                        Doctor doctor=doctorSnapshot.data() as Doctor;
+                                        return Padding(
+                                          padding: EdgeInsets.only(
+                                              top: 10,
+                                              left: 5,
+                                              right: 5,
+                                              bottom: (appointments.length-1==index)
+                                                  ? 10
+                                                  : 0),
+                                          child: PatientAppointement.patient(
+                                            
+                                            documentId: appointments[index].id as String, 
+                                            appointment: appointment, 
+                                            doctor: doctor,
+                                          ),
+                                      );
+                                    }else{
+                                      DocumentSnapshot<Patient> patientSnapshot = snapshot.data as DocumentSnapshot<Patient>;
+                                      Patient patient=patientSnapshot.data() as Patient;
+                                      return Padding(
+                                          padding: EdgeInsets.only(
+                                              top: 10,
+                                              left: 5,
+                                              right: 5,
+                                              bottom: (appointments.length-1==index)
+                                                  ? 10
+                                                  : 0),
+                                          child: PatientAppointement.doctor(
+                                            
+                                            documentId: appointments[index].id as String, 
+                                            appointment: appointment, 
+                                            patient: patient,
+                                          ),
+                                      );
+                                    }
+                                  }
+                                }
+                              );
+                            }
                         },
                       );
                     }

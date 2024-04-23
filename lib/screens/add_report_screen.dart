@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:gestion_patients_flutter/Widgets/custom_text_area.dart";
 import "package:gestion_patients_flutter/controllers/add_report_screen_controller.dart";
+import "package:gestion_patients_flutter/controllers/session_variables_controller.dart";
 import "package:get/get.dart";
 
 final _addRepportScreenFormKey = GlobalKey<FormState>();
@@ -37,8 +38,8 @@ class AddReportScreen extends GetView {
                       //print(await FirebaseAuth.instance.currentUser!.email);
                       if (_addRepportScreenFormKey.currentState!.validate()) {
                           Get.find<AddReportScreenControler>().addReport(
-                            patientId: "7tFeAWTHU6EpxyDjiNPE", 
-                            appointementId: "KpJFZdyi1Vw2kDRo0AGU",
+                            patientId: Get.find<SessionVariablesController>().userId, 
+                            appointementId: Get.parameters['documentId'] as String,
                             reasonForConsultation: _reasonForConsultation.text,
                             testsConducted: _testsConducted.text, 
                             diagnosis: _diagnosis.text, 
@@ -73,8 +74,8 @@ class AddReportScreen extends GetView {
                         
                         if (_addRepportScreenFormKey.currentState!.validate()) {
                           Get.find<AddReportScreenControler>().addReport(
-                            patientId: "7tFeAWTHU6EpxyDjiNPE", 
-                            appointementId: "KpJFZdyi1Vw2kDRo0AGU",
+                            patientId: Get.find<SessionVariablesController>().userId, 
+                            appointementId: Get.parameters['documentId'] as String,
                             reasonForConsultation: _reasonForConsultation.text,
                             testsConducted: _testsConducted.text, 
                             diagnosis: _diagnosis.text, 

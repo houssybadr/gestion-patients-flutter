@@ -1,26 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/controllers/pendding_appointment_controller.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/models/appointment.dart';
+import 'package:gestion_patients_flutter/models/doctor.dart';
+import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
-import 'package:gestion_patients_flutter/models/enums/state.dart'; // import the enum file
+import 'package:gestion_patients_flutter/models/enums/state.dart'; 
 
+// ignore: must_be_immutable
 class PatientAppointement extends StatelessWidget {
-  final String title;
-  final DateTime date;
-  final String docName;
-  final String image;
-  final String documentId;
   final Appointment appointment;
+  late Patient? patient; 
+  late Doctor? doctor; 
+  final String documentId;
 
-  const PatientAppointement({
-    required this.title,
-    required this.date,
-    required this.docName,
-    required this.image,
+  PatientAppointement.patient({
     required this.documentId,
     required this.appointment,
+    required this.doctor,
     Key? key, 
-  }) : super(key: key);
+  }) : super(key: key){
+    patient=null;
+  }
+  
+  PatientAppointement.doctor({
+    required this.documentId,
+    required this.appointment,
+   
+    required this.patient,  
+    Key? key, 
+  }) : super(key: key){
+    doctor=null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,12 +58,12 @@ class PatientAppointement extends StatelessWidget {
               Row(
                 children: [
                   CircleAvatar(
-                    backgroundImage: AssetImage(image),
+                    backgroundImage: AssetImage(Get.find<PenddingAppointmentController>().filtreToImage(appointment.filtre),),
                     radius: 25,
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    title,
+                    Get.find<PenddingAppointmentController>().filtreToString(appointment.filtre),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -68,8 +79,17 @@ class PatientAppointement extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if(Get.find<SessionVariablesController>().isPatient())
                         Text(
                           "${"30".tr} :",
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if(Get.find<SessionVariablesController>().isDoctor())
+                        Text(
+                          "${"31".tr} :",
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -89,9 +109,11 @@ class PatientAppointement extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(docName),
+                        Text("${doctor!.fname} ${doctor!.lname}"),
                         const SizedBox(height: 7),
-                        Text(formatDate()),
+                        
+                        Text("2024-02-03"),
+                        
                       ],
                     ),
                   ],
@@ -109,6 +131,7 @@ class PatientAppointement extends StatelessWidget {
                 ),
                 padding: EdgeInsets.zero,
                 itemBuilder: (BuildContext context) => [
+                  if(Get.find<SessionVariablesController>().isPatient())
                   PopupMenuItem(
                     value: 'Modifier',
                     child: Row(
@@ -119,6 +142,7 @@ class PatientAppointement extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if(Get.find<SessionVariablesController>().isPatient())
                   PopupMenuItem(
                     value: "Annuler",
                     child: Row(
@@ -135,6 +159,7 @@ class PatientAppointement extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if(!Get.find<SessionVariablesController>().isDoctor())
                   PopupMenuItem(
                       value: "ajouterRapport",
                       child: Row(
@@ -156,7 +181,7 @@ class PatientAppointement extends StatelessWidget {
                     case 'Modifier':
                       break;
                     case 'ajouterRapport':
-                      Get.toNamed('/addReportScreen');
+                      Get.toNamed('/addReportScreen?documentId=$documentId');
                   }
                 },
               ),
@@ -176,8 +201,8 @@ class PatientAppointement extends StatelessWidget {
     );
   }
 
-  String formatDate() {
+  /*String formatDate() {
     return "${date.year}-${date.month < 10 ? "0${date.month}" : '${date.month}'}-${date.day < 10 ? "0${date.day}" : '${date.day}'}";
-  }
+  }*/
 }
 
