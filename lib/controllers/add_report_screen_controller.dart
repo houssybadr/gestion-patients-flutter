@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/pendding_appointment_controller.dart';
 import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/dao/appoitement_dao.dart';
 import 'package:gestion_patients_flutter/dao/report_dao.dart';
@@ -29,6 +30,8 @@ class AddReportScreenControler extends GetxController {
         patientId: patientId,
         appointementId: appointementId
       );
+      AppoitementDao appoitementDao=AppoitementDao(patientId);
+
       showDialog(
         context: context,
         builder: (context) {
@@ -47,6 +50,8 @@ class AddReportScreenControler extends GetxController {
         treatement: prescribedTreatment.trim(), 
         reason: reasonForConsultation.trim()
       ));
+      
+      await appoitementDao.setStat(etat: "attended", documentId: appointementId);
 
       //await appoitmentDao.updateAppointment(documentId: documentId, appointement: appointement)
     
@@ -64,6 +69,7 @@ class AddReportScreenControler extends GetxController {
      
 
       }catch(e){
+        print(e.toString());
         Navigator.pop(context);
           CustomAlertDialog.show(
               type: AlertType.warning,

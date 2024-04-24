@@ -34,7 +34,7 @@ class PatientDao {
   }
 
   
-  Stream<DocumentSnapshot> getDoctorSnapshot(String documentId){
+  Stream<DocumentSnapshot> getPatientSnapshot(String documentId){
     return _patients.doc(documentId).snapshots();
   }
 
@@ -44,18 +44,32 @@ class PatientDao {
     return snapshot.data()! as Patient;
   }
 
-  Stream<DocumentSnapshot?> findPatientByAppointment(String appointmentID) {
+  
+
+Stream<DocumentSnapshot?> findPatientByAppointment(String appointmentID) {
   return FirebaseFirestore.instance
-      .collectionGroup('appointments')
-      .where('appointmentID', isEqualTo: appointmentID)
-      .snapshots()
+      .collection(CollectionNames.PATIENT_COLLECTION_NAME) // Accéder à la collection 'Patients'
+      .snapshots() // Écouter les changements dans la collection
       .asyncMap((querySnapshot) async {
-    if (querySnapshot.docs.isNotEmpty) {
-      String patientDocPath = querySnapshot.docs.first.reference.parent.parent!.path;
-      return await FirebaseFirestore.instance.doc(patientDocPath).snapshots().first;
-    }
-    return null;
-  });
+        for (var patientDoc in querySnapshot.docs) {
+          // Itérer sur chaque document Patient
+          var rendezVousQuerySnapshot = await patientDoc.reference
+              .collection(CollectionNames.APPOINTEMENT_COLLECTION_NAME) // Accéder à la sous-collection 'rendezVous' du patient
+              .where(FieldPath.documentId, isEqualTo: appointmentID) // Filtrer les rendezVous avec l'ID spécifié
+              .limit(1) // Limiter à un seul résultat, puisque l'ID devrait être unique
+              .get(); // Obtenir le résultat de la requête
+
+          if (rendezVousQuerySnapshot.docs.isNotEmpty) {
+            // Si un rendezVous avec cet ID est trouvé dans la sous-collection du patient
+            return patientDoc;
+          }
+        }
+
+        // Si aucun rendezVous n'est trouvé avec l'ID spécifié, retourner un document vide
+        return null;
+      });
 }
 
+
 }
+

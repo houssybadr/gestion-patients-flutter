@@ -13,6 +13,7 @@ class PatientAppointement extends StatelessWidget {
   late Patient? patient; 
   late Doctor? doctor; 
   final String documentId;
+  late String? patientId;
 
   PatientAppointement.patient({
     required this.documentId,
@@ -28,6 +29,7 @@ class PatientAppointement extends StatelessWidget {
     required this.appointment,
    
     required this.patient,  
+    required this.patientId,
     Key? key, 
   }) : super(key: key){
     doctor=null;
@@ -109,7 +111,10 @@ class PatientAppointement extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if(Get.find<SessionVariablesController>().isPatient())
                         Text("${doctor!.fname} ${doctor!.lname}"),
+                        if(Get.find<SessionVariablesController>().isDoctor())
+                        Text("${patient!.fname} ${patient!.lname}"),
                         const SizedBox(height: 7),
                         
                         Text("2024-02-03"),
@@ -159,7 +164,7 @@ class PatientAppointement extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if(!Get.find<SessionVariablesController>().isDoctor())
+                  if(Get.find<SessionVariablesController>().isDoctor())
                   PopupMenuItem(
                       value: "ajouterRapport",
                       child: Row(
@@ -181,7 +186,7 @@ class PatientAppointement extends StatelessWidget {
                     case 'Modifier':
                       break;
                     case 'ajouterRapport':
-                      Get.toNamed('/addReportScreen?documentId=$documentId');
+                      Get.toNamed('/addReportScreen?appointment=$documentId&patientId=$patientId');
                   }
                 },
               ),

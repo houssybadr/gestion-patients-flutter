@@ -20,4 +20,11 @@ class SessionVariablesController extends GetxController{
   set userType(UserFiltre value) => _userType = value;
   set userFirstName(String value) => _userFirstName = value;
   set userLastName(String value) => _userLastName = value;
+
+  void clear(){
+    _userId="";
+    _userFirstName="";
+    _userLastName="";
+    _userType=UserFiltre.none;
+  }
 }

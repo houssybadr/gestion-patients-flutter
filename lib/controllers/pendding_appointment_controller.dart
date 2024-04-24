@@ -22,12 +22,12 @@ class PenddingAppointmentController extends GetxController {
     return _appoitementDao.getUpcomingAppointementsPatientVersion();
   }
 
-  Stream<QuerySnapshot> getTodaysAppointementsDoctorVersion(){
+  Stream<QuerySnapshot>? getTodaysAppointementsDoctorVersion(){
     try{
-      return _appoitementDao.getTodaysAppointementsDoctorVersion();
+      return _appoitementDao.getTodaysAppointmentsDoctorVersion();
     }catch(e){
       print(e.toString());
-      return _appoitementDao.getTodaysAppointementsDoctorVersion();
+      return null;
     }
     
   }
@@ -40,8 +40,18 @@ class PenddingAppointmentController extends GetxController {
     return _doctorDao.getDoctorSnapshot(documentId);
   }
 
-  Stream<DocumentSnapshot?> findPatientByAppoitment(String appointmentID){
-    return _patientDao.findPatientByAppointment(appointmentID);
+  Stream<DocumentSnapshot?>? findPatientByAppoitment(String appointmentID){
+    try{
+      return _patientDao.findPatientByAppointment(appointmentID);
+    }catch(e){
+      printError(info:e.toString());
+      return null;
+    }
+    
+  }
+  
+  Future<void> setStat({required String etat,required String documentId}) async{
+    await _appoitementDao.setStat(etat: etat, documentId: documentId);
   }
   
   void updateAppoitment({required String documentId,required Appointment appointement}){

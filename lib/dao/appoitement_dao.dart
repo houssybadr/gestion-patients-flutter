@@ -9,16 +9,19 @@ import '../models/appointment.dart';
 class AppoitementDao{
 
   late CollectionReference _appointements;
-
+  late String _patientId;
   AppoitementDao(String patientId){
+    _patientId=patientId;
     _appointements = FirebaseFirestore.instance
     .collection(CollectionNames.PATIENT_COLLECTION_NAME)
-    .doc(patientId)
+    .doc(_patientId)
     .collection(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
     .withConverter<Appointment>(
       fromFirestore: (snapshots, _) => Appointment.fromJson(snapshots.data()!),
       toFirestore: (appointment, _) => appointment.toJson(),
     );
+
+    
 
   }
 
@@ -29,13 +32,21 @@ class AppoitementDao{
     .snapshots();
   }
 
-  Stream<QuerySnapshot> getTodaysAppointementsDoctorVersion(){
-    //print("UserId: ${Get.find<SessionVariablesController>().userId}");
-    return  _appointements
-    .where('etat',isEqualTo: 'waiting')
-    .orderBy("date",descending: false)
-    .snapshots();
+  Stream<QuerySnapshot> getTodaysAppointmentsDoctorVersion() {
+    DateTime today = DateTime.now(); // Obtient la date actuelle
+
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); // Début de la journée
+    DateTime endOfToday = DateTime(today.year, today.month, today.day, 23, 59, 59); // Fin de la journée
+    Query appointments2 = FirebaseFirestore.instance
+    .collectionGroup(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+    .where('etat', isEqualTo: 'waiting')
+    .where('doctorId', isEqualTo: Get.find<SessionVariablesController>().userId)
+    .where('date', isGreaterThanOrEqualTo: startOfToday) // Date >= début de la journée
+    .where('date', isLessThanOrEqualTo: endOfToday) // Date <= fin de la journée
+    .orderBy("date", descending: false);
+    return appointments2.snapshots();
   }
+
 
   Stream<QuerySnapshot> getNextPatientAppointementPatientVersion(){
     return  _appointements
@@ -55,6 +66,15 @@ class AppoitementDao{
 
   void updateAppointment({required String documentId,required Appointment appointement}) {
     _appointements.doc(documentId).update(appointement.toJson());
+  }
+
+  Future<void> setStat({required String etat,required String documentId}) async{
+    await  FirebaseFirestore.instance
+    .collection(CollectionNames.PATIENT_COLLECTION_NAME)
+    .doc(_patientId)
+    .collection(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+    .doc(documentId)
+    .set({'etat':etat},SetOptions(merge: true),);
   }
 
 

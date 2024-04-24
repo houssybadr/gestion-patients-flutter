@@ -106,10 +106,10 @@ class AppointmentsScreen extends GetView {
                   decoration: const BoxDecoration(
                     color: Colors.transparent,
                   ),
-                  child:StreamBuilder(
-                    stream: (Get.find<SessionVariablesController>().isPatient())
-                    ?controller.getUpcomingAppointements()
-                    :controller.getTodaysAppointementsDoctorVersion(),
+                  child:(Get.find<SessionVariablesController>().isPatient())
+                  ?StreamBuilder(
+                    stream: controller.getUpcomingAppointements(),
+                   
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return  Center(child:CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
@@ -150,9 +150,7 @@ class AppointmentsScreen extends GetView {
                               
                               {
                               return StreamBuilder(
-                                stream: (Get.find<SessionVariablesController>().isPatient())
-                                ?controller.getDoctorSnapshot(appointment.doctorId)
-                                :controller.findPatientByAppoitment(appointments[index].id as String),
+                                stream: controller.getDoctorSnapshot(appointment.doctorId),
                                 builder: (context, snapshot) {
                                   
                                     if (snapshot.connectionState == ConnectionState.waiting) {
@@ -160,44 +158,23 @@ class AppointmentsScreen extends GetView {
                                     } else if (snapshot.hasError) {
                                       return Text('Error: ${snapshot.error}');
                                     } else{
-                                      
-                                      if(Get.find<SessionVariablesController>().isPatient()){  
-                                        DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
-                                        Doctor doctor=doctorSnapshot.data() as Doctor;
-                                        return Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 10,
-                                              left: 5,
-                                              right: 5,
-                                              bottom: (appointments.length-1==index)
-                                                  ? 10
-                                                  : 0),
-                                          child: PatientAppointement.patient(
-                                            
-                                            documentId: appointments[index].id as String, 
-                                            appointment: appointment, 
-                                            doctor: doctor,
-                                          ),
-                                      );
-                                    }else{
-                                      DocumentSnapshot<Patient> patientSnapshot = snapshot.data as DocumentSnapshot<Patient>;
-                                      Patient patient=patientSnapshot.data() as Patient;
+                                      DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
+                                      Doctor doctor=doctorSnapshot.data() as Doctor;
                                       return Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 10,
-                                              left: 5,
-                                              right: 5,
-                                              bottom: (appointments.length-1==index)
-                                                  ? 10
-                                                  : 0),
-                                          child: PatientAppointement.doctor(
-                                            
-                                            documentId: appointments[index].id as String, 
-                                            appointment: appointment, 
-                                            patient: patient,
-                                          ),
+                                        padding: EdgeInsets.only(
+                                            top: 10,
+                                            left: 5,
+                                            right: 5,
+                                            bottom: (appointments.length-1==index)
+                                                ? 10
+                                                : 0),
+                                        child: PatientAppointement.patient(
+
+                                          documentId: appointments[index].id as String, 
+                                          appointment: appointment, 
+                                          doctor: doctor,
+                                        ),
                                       );
-                                    }
                                   }
                                 }
                               );
@@ -206,7 +183,80 @@ class AppointmentsScreen extends GetView {
                       );
                     }
                     }
-                  ),
+                  )
+                  :(Get.find<SessionVariablesController>().isDoctor())
+                    ? StreamBuilder(
+                      stream: controller.getTodaysAppointementsDoctorVersion(), 
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.waiting) {
+                          return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary));
+                        } else if (snapshot.hasError) {
+                          return Text('Error: ${snapshot.error}');
+                        } else {
+                          QuerySnapshot<Map<String, dynamic>> querySnapshot = snapshot.data! as QuerySnapshot<Map<String, dynamic>>;
+                          List<DocumentSnapshot<Map<String, dynamic>>> appointments = querySnapshot.docs;
+                          print(appointments);
+                          return (appointments.isEmpty)
+                            ? Padding(
+                                padding: EdgeInsets.only(left: MediaQuery.of(context).size.height * 0.01, right: MediaQuery.of(context).size.height * 0.01, bottom: 20),
+                                child: Container(
+                                  height: double.maxFinite,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).colorScheme.primary,
+                                    borderRadius: BorderRadius.circular(15),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: Colors.black12,
+                                        blurRadius: 4,
+                                        spreadRadius: 2,
+                                      ),
+                                    ],
+                                  ),
+                                  child: Center(
+                                    child: Text("68".tr), // Correction de cette partie
+                                  ),
+                                ),
+                              )
+                            : ListView.builder(
+                                itemCount: appointments.length,
+                                itemBuilder: (context, index) {
+                                  Appointment appointment = Appointment.fromJson(appointments[index].data()!);
+                                  return StreamBuilder(
+                                    stream: controller.findPatientByAppoitment(appointments[index].id), 
+                                    builder: (context, snapshot) {
+                                      if (snapshot.connectionState == ConnectionState.waiting) {
+                                        return const SizedBox();
+                                      } else if (snapshot.hasError) {
+                                        printError(info: "${snapshot.error}" );
+                                        return Text('Error: ${snapshot.error}');
+                                      } else {
+                                        DocumentSnapshot<Object?>? documentSnapshot = snapshot.data ;
+                                        Patient? patient =Patient.fromJson(documentSnapshot!.data() as Map<String, dynamic>) ;
+                                        printError(info:documentSnapshot.id);
+                                        return Padding(
+                                          padding: EdgeInsets.only(
+                                            top: 10,
+                                            left: 5,
+                                            right: 5,
+                                            bottom: (appointments.length - 1 == index) ? 10 : 0,
+                                          ),
+                                          child: PatientAppointement.doctor(
+                                            documentId: appointments[index].id, 
+                                            appointment: appointment, 
+                                            patient: patient, 
+                                            patientId: documentSnapshot.id,
+                                          ),
+                                        );
+                                      }
+                                    }
+                                  );
+                                },
+                              );
+                          }
+                        },
+                    )
+
+                        :Container(child: Text("Who are u"),)
                 ),
               ),
             ));

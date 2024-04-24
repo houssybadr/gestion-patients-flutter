@@ -1,5 +1,6 @@
 enum UserFiltre{
   patient,
   doctor,
-  nurse
+  nurse,
+  none
 }

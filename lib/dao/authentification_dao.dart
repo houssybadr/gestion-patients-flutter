@@ -58,7 +58,7 @@ class AuthentificationDao {
   }
 
   static Future<void> signOut()async {
-    
+    Get.find<SessionVariablesController>().clear();
     await FirebaseAuth.instance.signOut();
   }
 
