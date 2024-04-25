@@ -79,19 +79,23 @@ class AppointmentsScreen extends GetView {
           ),
           Padding(
             padding: EdgeInsets.only(
-                left: MediaQuery.of(context).size.height * 0.02,
-                right: MediaQuery.of(context).size.height * 0.02,
-                top: 10,
-                bottom: 7),
+              left: MediaQuery.of(context).size.height * 0.02,
+              right: MediaQuery.of(context).size.height * 0.02,
+              top: 10,
+              bottom: 7
+            ),
             child: Title(
-                color: Theme.of(context).colorScheme.onBackground,
-                child: Text(
-                  '41'.tr,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                  ),
-                )),
+              color: Theme.of(context).colorScheme.onBackground,
+              child: Text(
+                ((Get.find<SessionVariablesController>().isPatient()))
+                ?'41'.tr
+                :"69".tr,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              )
+            ),
           ),
           GetBuilder<PenddingAppointmentController>(builder: (controller) {
             return Expanded(
@@ -121,6 +125,7 @@ class AppointmentsScreen extends GetView {
                       return(appointments.isEmpty)
                         ?Padding(
                           padding: EdgeInsets.only(
+                            top: 5,
                           left: MediaQuery.of(context).size.height * 0.01,
                           right: MediaQuery.of(context).size.height * 0.01,
                           bottom: 20
@@ -131,12 +136,12 @@ class AppointmentsScreen extends GetView {
                               color: Theme.of(context).colorScheme.primary,
                               borderRadius: BorderRadius.circular(15),
                               boxShadow: const [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 4,
-                                spreadRadius: 2,
-                              ),
-                            ],
+                                BoxShadow(
+                                  color: Colors.black12,
+                                  blurRadius: 4,
+                                  spreadRadius: 2,
+                                ),
+                              ],
                             ),
                             child: Center(
                               child: Text("68".tr),

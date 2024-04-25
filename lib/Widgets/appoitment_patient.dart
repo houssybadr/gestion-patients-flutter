@@ -129,6 +129,7 @@ class PatientAppointement extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              if(Get.currentRoute!="/AppointementsHistoryScreen")
               PopupMenuButton<String>(
                 shape: RoundedRectangleBorder(
                   borderRadius:
@@ -191,10 +192,11 @@ class PatientAppointement extends StatelessWidget {
                 },
               ),
               Expanded(child: Container()),
+              if(Get.currentRoute=="/AppointementsHistoryScreen")
               GestureDetector(
                 child: Row(
                   children: [
-                    Text('36'.tr),
+                    Text('70'.tr),
                     const Icon(Icons.navigate_next_rounded)
                   ],
                 ),

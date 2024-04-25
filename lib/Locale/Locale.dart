@@ -95,6 +95,8 @@ class myLocale implements Translations {
       "66":"استشارة ",
       "67":"جراحة ",
       "68":"ليس لديك موعد",
+      "69":"مواعيد اليوم",
+      "70":"التقرير",
     },
 
     "en": {
@@ -188,7 +190,9 @@ class myLocale implements Translations {
       "65":"The report has been successfully added",
       "66":"Consultation",
       "67":"Surgery",
-      "68":"You don't have an appointment"
+      "68":"You don't have an appointment",
+      "69":"Today's appointments",
+      "70":"Report",
     },
 
     'fr': {
@@ -282,8 +286,9 @@ class myLocale implements Translations {
       "65":"Le rapport est ajouté avec succès",
       "66":"Consultation",
       "67":"Chirurgie",
-      "68":"Vous n'avez pas de rendez-vous"
-
+      "68":"Vous n'avez pas de rendez-vous",
+      "69":"Les rendez-vous d'aujourd'hui",
+      "70":"Raport",
     }
 
   };

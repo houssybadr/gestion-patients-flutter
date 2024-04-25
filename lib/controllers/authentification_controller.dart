@@ -1,6 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/dao/patient_dao.dart';
+import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
 
 import '../dao/authentification_dao.dart';
@@ -74,6 +76,8 @@ class AuthentificationController extends GetxController {
       required String phoneNumber,
       required String confirmationPassword}) async {
     try {
+      PatientDao patientDao=PatientDao();
+
       if (password != confirmationPassword) {
         throw Exception("Confirmation-password-invalid");
       }
@@ -90,14 +94,10 @@ class AuthentificationController extends GetxController {
           barrierDismissible: false);
 
       await AuthentificationDao.signUp(
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
-        id: id.trim(),
-        email: email.trim(),
-        password: password.trim(),
-        phoneNumber: phoneNumber.trim(),
+       Patient(lname: lastName, fname: firstName, email: email, password: password, phoneNumber: phoneNumber, cin: id)
       );
 
+      await patientDao.addPatient(patient: Patient(lname: lastName, fname: firstName, email: email, password: password, phoneNumber: phoneNumber, cin: id));
       Navigator.pop(context);
 
       CustomAlertDialog.show(

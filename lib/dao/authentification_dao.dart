@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gestion_patients_flutter/controllers/enums/user_filtre.dart';
 import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/dao/patient_dao.dart';
+import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
 
 import 'doctor_dao.dart';
@@ -42,15 +43,8 @@ class AuthentificationDao {
     await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
   }
 
-  static Future signUp({
-                required String firstName,
-                required String lastName,
-                required String id,
-                required String email,
-                required String password,
-                required String phoneNumber,
-              })async {
-    await _createAccount(email: email, password: password);
+  static Future signUp(Patient patient)async {
+    await _createAccount(email: patient.email, password: patient.password);
   }
 
   static Future<void> _createAccount({required String email,required String password})async {
