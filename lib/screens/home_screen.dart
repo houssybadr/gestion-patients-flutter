@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/calendarhome.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/models/appointment.dart';
+import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/appoitment_patient.dart';
@@ -53,7 +55,9 @@ class HomeScreen extends GetView {
               builder: (controller) {
 
                 return StreamBuilder(
-                  stream: controller.getNextPatientAppointement(),
+                  stream: (Get.find<SessionVariablesController>().isPatient())
+                  ?controller.getNextPatientAppointement()
+                  :controller.getNextAppointmentsDoctorVersion(),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                         return  Center(child:CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
@@ -61,8 +65,6 @@ class HomeScreen extends GetView {
                         return Text('Error: ${snapshot.error}');
                       } else {
                       QuerySnapshot querySnapshot = snapshot.data as QuerySnapshot;
-                
-                   
                       return (querySnapshot.docs.isEmpty)
                         ?Container(
                           height: 150,
@@ -81,23 +83,36 @@ class HomeScreen extends GetView {
                           child: Center(child: Text("68".tr))
                         )
                         :StreamBuilder(
-                          stream: controller.getDoctorSnapshot( (querySnapshot.docs[0].data() as Appointment).doctorId),
+                          stream: (Get.find<SessionVariablesController>().isPatient())
+                          ?controller.getDoctorSnapshot( (querySnapshot.docs[0].data() as Appointment).doctorId)
+                          :controller.findPatientByAppoitment(querySnapshot.docs[0].id),
                           builder: (context, snapshot) {
                             if (snapshot.connectionState == ConnectionState.waiting) {
-                                      return const SizedBox() ;
-                                    } else if (snapshot.hasError) {
-                                      return Text('Error: ${snapshot.error}');
-                                    } else{
-                                      DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
-                                      Doctor doctor=doctorSnapshot.data() as Doctor;
-                            return PatientAppointement.patient(
-                              
-                              documentId: querySnapshot.docs[0].id,
-                              appointment: (querySnapshot.docs[0].data() as Appointment), 
-                              doctor: doctor,
-                            );
-                          }
-                          }
+                                return const SizedBox() ;
+                              } else if (snapshot.hasError) {
+                                return Text('Error: ${snapshot.error}');
+                              } else{
+
+                                if((Get.find<SessionVariablesController>().isPatient())){
+                                  DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
+                                  Doctor doctor=doctorSnapshot.data() as Doctor;
+                                  return PatientAppointement.patient(
+                                    documentId: querySnapshot.docs[0].id,
+                                    appointment: (querySnapshot.docs[0].data() as Appointment), 
+                                    doctor: doctor,
+                                  );
+                                }else{
+                                  DocumentSnapshot<Object?>? documentSnapshot = snapshot.data ;
+                                  Patient? patient =Patient.fromJson(documentSnapshot!.data() as Map<String, dynamic>) ;
+                                  return PatientAppointement.doctor(
+                                    documentId: querySnapshot.docs[0].id, 
+                                    appointment: Appointment.fromJson(querySnapshot.docs[0].data() as Map<String,dynamic>), 
+                                    patient: patient, 
+                                    patientId: documentSnapshot.id,
+                                  );
+                                }
+                              }
+                            }
                         );
                     }
                   });

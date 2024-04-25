@@ -35,16 +35,32 @@ class AppoitementDao{
   Stream<QuerySnapshot> getTodaysAppointmentsDoctorVersion() {
     DateTime today = DateTime.now(); // Obtient la date actuelle
 
-    DateTime startOfToday = DateTime(today.year, today.month, today.day); // Début de la journée
-    DateTime endOfToday = DateTime(today.year, today.month, today.day, 23, 59, 59); // Fin de la journée
-    Query appointments2 = FirebaseFirestore.instance
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
+    DateTime endOfToday = DateTime(today.year, today.month, today.day, 23, 59, 59); 
+    Query appointments = FirebaseFirestore.instance
     .collectionGroup(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
     .where('etat', isEqualTo: 'waiting')
     .where('doctorId', isEqualTo: Get.find<SessionVariablesController>().userId)
-    .where('date', isGreaterThanOrEqualTo: startOfToday) // Date >= début de la journée
-    .where('date', isLessThanOrEqualTo: endOfToday) // Date <= fin de la journée
+    .where('date', isGreaterThanOrEqualTo: startOfToday) 
+    .where('date', isLessThanOrEqualTo: endOfToday) 
     .orderBy("date", descending: false);
-    return appointments2.snapshots();
+    return appointments.snapshots();
+  }
+
+  Stream<QuerySnapshot> getNextAppointmentsDoctorVersion() {
+    DateTime today = DateTime.now(); // Obtient la date actuelle
+
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
+    DateTime endOfToday = DateTime(today.year, today.month, today.day, 23, 59, 59); 
+    Query appointments = FirebaseFirestore.instance
+    .collectionGroup(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+    .where('etat', isEqualTo: 'waiting')
+    .where('doctorId', isEqualTo: Get.find<SessionVariablesController>().userId)
+    .where('date', isGreaterThanOrEqualTo: startOfToday) 
+    .where('date', isLessThanOrEqualTo: endOfToday) 
+    .orderBy("date", descending: false)
+    .limit(1);
+    return appointments.snapshots();
   }
 
 

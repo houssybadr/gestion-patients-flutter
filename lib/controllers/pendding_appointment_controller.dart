@@ -9,9 +9,11 @@ import '../models/appointment.dart';
 import '../models/enums/filtre.dart';
 
 class PenddingAppointmentController extends GetxController {
+
   late AppoitementDao _appoitementDao;
   late DoctorDao _doctorDao;
   late PatientDao _patientDao;
+
   PenddingAppointmentController(){
     _appoitementDao=AppoitementDao(Get.find<SessionVariablesController>().userId);
     _doctorDao=DoctorDao();
@@ -34,6 +36,10 @@ class PenddingAppointmentController extends GetxController {
 
   Stream<QuerySnapshot> getNextPatientAppointement(){
     return _appoitementDao.getNextPatientAppointementPatientVersion();
+  }
+
+  Stream<QuerySnapshot> getNextAppointmentsDoctorVersion(){
+    return _appoitementDao.getNextAppointmentsDoctorVersion();
   }
 
   Stream<DocumentSnapshot> getDoctorSnapshot(String documentId){
@@ -61,17 +67,7 @@ class PenddingAppointmentController extends GetxController {
     );
   }
 
-  /*Future<void> loadAppointments() async {
-    try {
-      List<Appointment> fetchedAppointments = await AppoitementDao("7tFeAWTHU6EpxyDjiNPE").getAppointements();
-     
-      appointments = fetchedAppointments; 
-      update();
-    } catch (e) {
-      print('\n\n${e.toString()}\n\n');
-    }
-    
-  }*/
+
   String filtreToImage(Filtre filtre){
     switch (filtre) {
       case Filtre.surgery:
