@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/dao/collections_names.dart';
 
 import '../models/patient.dart';
