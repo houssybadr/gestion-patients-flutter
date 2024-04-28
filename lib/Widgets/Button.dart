@@ -20,7 +20,8 @@ class Button extends StatelessWidget {
       onPressed: onTap,
       style: ButtonStyle(
         backgroundColor: MaterialStateProperty.all<Color>(
-            Theme.of(context).colorScheme.secondary),
+          Theme.of(context).colorScheme.secondary
+        ),
         shape: MaterialStateProperty.all<OutlinedBorder>(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -33,7 +34,10 @@ class Button extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(
-            fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white),
+          fontSize: 17, 
+          fontWeight: FontWeight.bold, 
+          color: Colors.white
+        ),
       ),
     );
   }

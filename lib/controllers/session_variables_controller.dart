@@ -27,4 +27,5 @@ class SessionVariablesController extends GetxController{
     _userLastName="";
     _userType=UserFiltre.none;
   }
+  
 }

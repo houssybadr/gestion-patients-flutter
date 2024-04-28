@@ -10,6 +10,8 @@ class AppoitementDao{
 
   late CollectionReference _appointements;
   late String _patientId;
+
+
   AppoitementDao(String patientId){
     _patientId=patientId;
     _appointements = FirebaseFirestore.instance
@@ -26,11 +28,28 @@ class AppoitementDao{
   }
 
   Stream<QuerySnapshot> getUpcomingAppointementsPatientVersion(){
+    DateTime today = DateTime.now(); 
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
     return  _appointements
     .where('etat',isEqualTo: 'waiting')
     .orderBy("date",descending: false)
+    .where('date', isGreaterThanOrEqualTo: startOfToday) 
     .snapshots();
   }
+
+Stream<QuerySnapshot> getAllAppointments() {
+    DateTime today = DateTime.now(); // Obtient la date actuelle
+
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
+   
+    Query appointments = FirebaseFirestore.instance
+    .collectionGroup(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+    .where('etat', isEqualTo: 'waiting')
+    .where('date', isGreaterThanOrEqualTo: startOfToday) 
+    .orderBy("date", descending: false);
+    return appointments.snapshots();
+  }
+
 
   Stream<QuerySnapshot> getTodaysAppointmentsDoctorVersion() {
     DateTime today = DateTime.now(); // Obtient la date actuelle
@@ -65,8 +84,13 @@ class AppoitementDao{
 
 
   Stream<QuerySnapshot> getNextPatientAppointementPatientVersion(){
+
+    DateTime today = DateTime.now(); 
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
+
     return  _appointements
     .where('etat',isEqualTo: 'waiting')
+    .where('date', isGreaterThanOrEqualTo: startOfToday) 
     .orderBy("date",descending: false)
     .limit(1)
     .snapshots();
@@ -92,6 +116,8 @@ class AppoitementDao{
     .doc(documentId)
     .set({'etat':etat},SetOptions(merge: true),);
   }
+
+  
 
 
   /*Future<List<Appointment>> getAppointements() async{

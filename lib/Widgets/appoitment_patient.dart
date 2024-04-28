@@ -185,6 +185,8 @@ class PatientAppointement extends StatelessWidget {
                         );
                       break;
                     case 'Modifier':
+                      Get.toNamed("addApointementScreen?appointmentId=$documentId");
+
                       break;
                     case 'ajouterRapport':
                       Get.toNamed('/addReportScreen?appointment=$documentId&patientId=$patientId');
@@ -208,8 +210,6 @@ class PatientAppointement extends StatelessWidget {
     );
   }
 
-  /*String formatDate() {
-    return "${date.year}-${date.month < 10 ? "0${date.month}" : '${date.month}'}-${date.day < 10 ? "0${date.day}" : '${date.day}'}";
-  }*/
+ 
 }
 

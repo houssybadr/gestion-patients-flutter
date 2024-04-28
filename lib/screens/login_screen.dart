@@ -34,9 +34,9 @@ class LoginScreen extends GetView {
                   tag: 'logo',
                   child: Row(children: [
                     Expanded(
-                        child: Image(
-                      height: MediaQuery.of(context).size.height * 0.38,
-                      image: const AssetImage('images/image1.png'),
+                      child: Image(
+                        height: MediaQuery.of(context).size.height * 0.38,
+                        image: const AssetImage('images/image1.png'),
                     )),
                   ]),
                 ),

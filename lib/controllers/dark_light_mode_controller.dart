@@ -3,14 +3,19 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 class DarkLightModeController extends GetxController {
+
   final _storage = GetStorage();
+
   late Icon _themeModeIcon = (_storage.read('Mode') == 'dark')
       ? const Icon(Icons.light_mode_rounded)
       : const Icon(Icons.dark_mode_rounded);
 
   Mode get mode => (_storage.read('Mode') == 'dark') ? Mode.dark : Mode.light;
-  ThemeMode get themMode =>
-      (_storage.read('Mode') == 'dark') ? ThemeMode.dark : ThemeMode.light;
+  
+  ThemeMode get themMode =>(_storage.read('Mode') == 'dark') 
+    ? ThemeMode.dark 
+    : ThemeMode.light;
+  
   Icon get themeModeIcon => _themeModeIcon;
 
   void modeToggle() {

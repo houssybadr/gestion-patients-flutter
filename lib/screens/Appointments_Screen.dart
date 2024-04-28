@@ -32,7 +32,7 @@ class AppointmentsScreen extends GetView {
               borderRadius: BorderRadius.circular(15),
               onTap: () async {
            
-                //Get.toNamed('/addApointementScreen');
+                Get.toNamed('/addApointementScreen');
               },
               child: Ink(
                 height: 130,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
 import 'package:gestion_patients_flutter/controllers/add_appointment_controller.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:get/get.dart';
 
 final _addAppointemenFormKey = GlobalKey<FormState>();
@@ -19,13 +20,19 @@ class AddAppointementScreen extends GetView {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       appBar: AppBar(),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (_addAppointemenFormKey.currentState!.validate()) {
-            Get.find<AddAppointementController>().rr(_datecontroller);
-            Get.back();
+           if(Get.find<SessionVariablesController>().isPatient()){
+              if(Get.parameters['appoitmentId']!.isNotEmpty){
+                
+              }
+           }else{
+
+           }
           }
         },
         backgroundColor: Theme.of(context).colorScheme.secondary,

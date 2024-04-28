@@ -23,6 +23,7 @@ class Themes {
       textColor: Colors.grey,
       iconColor: Color.fromARGB(255, 168, 168, 168),
     ),
+    
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
