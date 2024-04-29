@@ -1,30 +1,35 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
+import 'package:gestion_patients_flutter/dao/appoitement_dao.dart';
+import 'package:gestion_patients_flutter/dao/doctor_dao.dart';
+import 'package:gestion_patients_flutter/models/appointment.dart';
+import 'package:gestion_patients_flutter/models/enums/filtre.dart';
+import 'package:gestion_patients_flutter/models/enums/state.dart';
+import 'package:gestion_patients_flutter/screens/alert_dialog.dart';
 import 'package:get/get.dart';
 
 class AddAppointementController extends GetxController {
-  void rr(TextEditingController controller) {
-    print(controller.text);
-  }
   //*****************for the drop down logic*********************//
-  /* List<String> departmets = [
+  List<String> departmets = [
     "ophtalmologie",
     "cardiologie",
   ];
   String? selecteddepartment;  
   void changetheselected(String? value){
     selecteddepartment = value;
-    print(selecteddepartment);
-  } */
+    update();
+  }
 
-  /* List<String> appointkinds = [
-    "ophtalmologie",
-    "cardiologie",
+  List<String> appointkinds = [
+    'surgery',
+    'consultation',
   ];
   String? selectedkind;  
   void changetheselectedkind(String? value){
     selectedkind = value;
-    print(selectedkind);
-  } */
+    update();
+  }
 
   //****************date inputs**********************************//
   //if you have some date that you want to obscure
@@ -54,8 +59,78 @@ class AddAppointementController extends GetxController {
         initialEntryMode: DatePickerEntryMode.calendarOnly,
         selectableDayPredicate: decideWhichDayToEnable);
     if (pickeddate != null) {
+      String month = '';
+      String day = '';
+      if(pickeddate.month<10){
+        month = '0${pickeddate.month}';
+      }else{ 
+        month = '${pickeddate.month}';
+      }
+      if(pickeddate.day<10){
+        day = '0${pickeddate.day}';
+      }else{
+        day = '${pickeddate.day}';
+      }
       controller.text =
-          "${pickeddate.day}/${pickeddate.month}/${pickeddate.year}";
+          "${pickeddate.year}-$month-$day";
+    }
+  }
+
+  //***************************adding the appointment to the datebase*****************//
+  
+  Future<void> patientaddappointment({
+    required BuildContext context,
+    required String date,}) async{
+    
+    DoctorDao doctordao = DoctorDao();
+    AppoitementDao appoitementdao = AppoitementDao(Get.find<SessionVariablesController>().userId);
+
+    try {
+      
+      showDialog(
+            context: context,
+            builder: (context) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              );
+            },
+            barrierDismissible: false);
+
+      String thechosendoctorid = await doctordao.getRandomDoctorByDep(selecteddepartment);
+
+      Filtre filtreaftreparse = Filtre.consultation;
+
+      switch(selectedkind){
+        case 'surgery':
+          filtreaftreparse = Filtre.surgery;
+          break;
+        case 'consultation':
+          filtreaftreparse = Filtre.consultation;
+          break;
+      }
+
+      Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
+        ,filtre: filtreaftreparse
+        ,doctorId: thechosendoctorid
+        ,state: appointmentState.waiting, 
+        report: null
+      );
+
+      await appoitementdao.addappointment(appointment: appointmentcreated);
+     
+
+    } catch (e) {
+      e.printError();
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "you did not entre either the department or the appointmnet filtre", //to translation
+        type: AlertType.warning,
+        onTap: () {
+        Navigator.pop(context);
+      });
     }
   }
 }
