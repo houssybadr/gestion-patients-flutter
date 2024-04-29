@@ -27,6 +27,10 @@ class AppoitementDao{
 
   }
 
+  Future<void> addappointment({required Appointment appointment}) async{
+    await _appointements.add(appointment);
+  }
+
   Stream<QuerySnapshot> getUpcomingAppointementsPatientVersion(){
     DateTime today = DateTime.now(); 
     DateTime startOfToday = DateTime(today.year, today.month, today.day); 
