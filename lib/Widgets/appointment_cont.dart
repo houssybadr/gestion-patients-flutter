@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AppointmentCont extends StatelessWidget {
   final String title;
   final DateTime date;
   final String docName;
-  final String docImage;
   final String image;
 
   const AppointmentCont(
@@ -12,7 +12,6 @@ class AppointmentCont extends StatelessWidget {
       required this.date,
       required this.docName,
       required this.image,
-      required this.docImage,
       Key? key})
       : super(key: key);
 
@@ -37,24 +36,32 @@ class AppointmentCont extends StatelessWidget {
             title: Text(
               title,
               style: TextStyle(
-                color: Theme.of(context).colorScheme.onPrimary,
+                color: Theme.of(context).colorScheme.onBackground,
+                fontWeight: FontWeight.w700,
+                fontSize: 17
               ),
             ),
-            subtitle: Row(
-              children: [
-                const SizedBox(height: 30),
-                CircleAvatar(
-                  backgroundImage: AssetImage(docImage),
-                  radius: 10,
-                ),
-                const SizedBox(width: 10),
-                Text(
-                  "dr. $docName",
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSecondary,
+            subtitle: Padding(
+              padding: const EdgeInsets.only(left:10.0),
+              child: Row(
+                children: [
+                  const SizedBox(height: 30),
+                  Text(
+                    "${"30".tr} :",
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onBackground,
+                      fontWeight: FontWeight.w700
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 10),
+                  Text(
+                    docName,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
             trailing: CircleAvatar(
               backgroundImage: AssetImage(image),

@@ -44,8 +44,7 @@ class PatientDao {
   }
 
   
-
-Stream<DocumentSnapshot?> findPatientByAppointment(String appointmentID) {
+  Stream<DocumentSnapshot?> findPatientByAppointment(String appointmentID) {
   return FirebaseFirestore.instance
       .collection(CollectionNames.PATIENT_COLLECTION_NAME) // Accéder à la collection 'Patients'
       .snapshots() // Écouter les changements dans la collection

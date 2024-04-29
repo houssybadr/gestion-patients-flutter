@@ -121,6 +121,7 @@ class HomeScreen extends GetView {
             ),
           ),
           SizedBox(height: MediaQuery.of(context).size.height * .04),
+          if(Get.find<SessionVariablesController>().isPatient())
           Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
@@ -140,89 +141,117 @@ class HomeScreen extends GetView {
                   ],
                 )),
           ),
+           if(Get.find<SessionVariablesController>().isPatient())
           const SizedBox(
             height: 10,
           ),
+          if(Get.find<SessionVariablesController>().isPatient())
           Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: Theme.of(context).colorScheme.primary,
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 4,
-                    spreadRadius: 2,
+            child: GetBuilder<PenddingAppointmentController>(
+              builder: (contoller) {
+                return Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    color: Theme.of(context).colorScheme.primary,
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 4,
+                        spreadRadius: 2,
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Column(
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Hero(
-                        tag: 'atended-appoitements',
-                        child: GestureDetector(
-                          onTap: () {
-                            Get.toNamed(
-                              '/apointementsHistoryScreen?historyType=attended',
-                            );
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: CircularStatistique.normal(
-                              percent: 0.7,
+                      Column(
+                        children: [
+                          Hero(
+                            tag: 'atended-appoitements',
+                            child: FutureBuilder<Object>(
+                              future: contoller.getAttenddedAppointmentsStatistics(),
+                              builder: (context, snapshot) { 
+                                if (snapshot.connectionState == ConnectionState.waiting) {
+                                  return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
+                                } else if (snapshot.hasError) {
+                                  return Text('Error: ${snapshot.error}');
+                                }
+                                return GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(
+                                      '/apointementsHistoryScreen?historyType=attended&percent=${snapshot.data}',
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 8),
+                                    child: CircularStatistique.normal(
+                                      percent: snapshot.data as double,
+                                    ),
+                                  ),
+                                );
+                              }
                             ),
                           ),
-                        ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            "34".tr,
+                            style: TextStyle(
+                                color: Colors.deepPurple.shade200,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15),
+                          ),
+                        ],
                       ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "34".tr,
-                        style: TextStyle(
-                            color: Colors.deepPurple.shade200,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15),
-                      ),
+                      Column(
+                        children: [
+                          Hero(
+                            tag: 'canceled-appoitement',
+                            child: FutureBuilder<Object>(
+                              future: contoller.getCancelledAppointmentsStatistics(),
+                              builder: (context, snapshot) {
+                                if (snapshot.connectionState == ConnectionState.waiting) {
+                                  return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
+                                } else if (snapshot.hasError) {
+                                  return Text('Error: ${snapshot.error}');
+                                }
+                                return GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(
+                                        '/apointementsHistoryScreen?historyType=canceled&percent=${snapshot.data}');
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 8),
+                                    child: CircularStatistique.red(
+                                      percent: snapshot.data as double
+                                    )
+                                  ),
+                                );
+                              }
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            "35".tr,
+                            style: TextStyle(
+                              color: Colors.red.shade200,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ],
+                      )
                     ],
                   ),
-                  Column(
-                    children: [
-                      Hero(
-                        tag: 'canceled-appoitement',
-                        child: GestureDetector(
-                          onTap: () {
-                            Get.toNamed(
-                                '/apointementsHistoryScreen?historyType=canceled');
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: CircularStatistique.red(percent: 0.3),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "35".tr,
-                        style: TextStyle(
-                          color: Colors.red.shade200,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
+                );
+              }
             ),
           ),
           const SizedBox(

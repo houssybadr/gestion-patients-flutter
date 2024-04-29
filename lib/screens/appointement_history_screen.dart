@@ -1,8 +1,13 @@
+
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/pendding_appointment_controller.dart';
 import 'package:get/get.dart';
 
 import '../Widgets/appointment_cont.dart';
 import '../Widgets/circular_statistiques.dart';
+import '../models/appointment.dart';
+import '../models/doctor.dart';
 
 class AppointementsHistoryScreen extends GetView {
   const AppointementsHistoryScreen({Key? key}) : super(key: key);
@@ -42,36 +47,99 @@ class AppointementsHistoryScreen extends GetView {
                       tag: 'atended-appoitements',
                       child: GestureDetector(
                         child: CircularStatistique.normal(
-                          percent: 0.7,
+                          percent: double.parse(Get.parameters['percent']!),
                         ),
                       ),
                     )
                   : Hero(
                       tag: 'canceled-appoitement',
-                      child: CircularStatistique.red(percent: 0.3),
+                      child: CircularStatistique.red(percent: double.parse(Get.parameters['percent']!)),
                     ),
             ),
           ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            sliver: SliverList(
-              delegate:
-                  SliverChildBuilderDelegate((BuildContext context, int index) {
-                return Padding(
-                  padding: EdgeInsets.only(
+          GetBuilder<PenddingAppointmentController>(
+            builder: (controller) {
+              return StreamBuilder(
+                stream: (Get.parameters['historyType']=='attended')
+                  ? controller.getAttendedAppointementsPatientVersion()
+                  : controller.getCancelldAppointementsPatientVersion(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    printError(info:"If snapshot has no data");
+                    return SliverFillRemaining(
+                      child: Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)),
+                    );
+                  } else if (snapshot.hasError) {
+                    printError(info:"If there's an error with the snapshot");
+                    return SliverFillRemaining(
+                      child: Center(child: Text('Error: ${snapshot.error}')),
+                    );
+                  } else if (!snapshot.hasData) {
+                   printError(info:"If snapshot has no data");
+                    return const SliverFillRemaining(
+                      child: Center(child: Text("No data available")),
+                    );
+                  }
+
+                  QuerySnapshot querySnapshot = snapshot.data as QuerySnapshot;
+                  List<DocumentSnapshot> appointments = querySnapshot.docs;
+
+                  return SliverPadding(
+                    padding: EdgeInsets.only(
+                      top: 10,
                       left: MediaQuery.of(context).size.height * 0.02,
                       right: MediaQuery.of(context).size.height * 0.02,
-                      bottom: 10),
-                  child: AppointmentCont(
-                    title: "Surgery",
-                    date: DateTime.now(),
-                    docName: "Imad Skalo",
-                    image: "images/surgery.png",
-                    docImage: "images/badr.jpg",
-                  ),
-                );
-              }, childCount: 20),
-            ),
+                      bottom: 10
+                    ),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (BuildContext context, int index) {
+                          Appointment appointment = appointments[index].data() as Appointment;
+                          return Padding(
+                            padding: const EdgeInsets.only(
+                              bottom: 10
+                            ),
+                            child: StreamBuilder(
+                              stream: controller.getDoctorSnapshot(appointment.doctorId),
+                              builder: (context, snapshot) {
+                                if (snapshot.connectionState == ConnectionState.waiting) {
+                                  return const SizedBox.shrink();
+                                } else if (snapshot.hasError) {
+                                  return Text('Error: ${snapshot.error}');
+                                } else if (!snapshot.hasData) {
+                                  return const Text('No doctor data available');
+                                }
+                              
+                                DocumentSnapshot<Doctor> doctorSnapshot = snapshot.data as DocumentSnapshot<Doctor>;
+                                Doctor doctor = doctorSnapshot.data()!;
+                                return InkWell(
+                                  radius: 20,
+                                  onTap: (){
+                                    if(Get.parameters['historyType']=='attended'){
+                                      printError(info: appointments[index].id);
+                                    }
+                                  },
+                                  child: Ink(
+                                    
+                                    child: AppointmentCont(
+                                      title: controller.filtreToString(appointment.filtre),
+                                      date: DateTime.now(),
+                                      docName: "${doctor.fname} ${doctor.lname}",
+                                      image: controller.filtreToImage(appointment.filtre),
+                                    ),
+                                  ),
+                                );
+                              }
+                            ),
+                          );
+                        }, 
+                        childCount: appointments.length,
+                      ),
+                    ),
+                  );
+                }
+              );
+            },
           ),
         ],
       ),

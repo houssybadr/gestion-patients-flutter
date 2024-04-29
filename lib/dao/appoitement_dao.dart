@@ -37,6 +37,37 @@ class AppoitementDao{
     .snapshots();
   }
 
+  Stream<QuerySnapshot> getCancelldAppointementsPatientVersion(){
+    return  _appointements
+    .where('etat',isEqualTo: 'cancelled')
+    .orderBy("date",descending: false)
+    .snapshots();
+  }
+
+  Future<int> countAppointmentsPatinetVersion() async{
+    QuerySnapshot querySnapshot = await _appointements.get();
+    return  querySnapshot.size;
+  }
+
+  Future<int> countAttendedAppointmentsDoctorVersion() async{
+    QuerySnapshot querySnapshot = await _appointements.where('etat',isEqualTo: 'attended').get();
+    return  querySnapshot.size;
+  }
+
+  Future<int> countCanceledAppointmentsDoctorVersion() async{
+    QuerySnapshot querySnapshot = await _appointements.where('etat',isEqualTo: 'cancelled').get();
+    return  querySnapshot.size;
+  }
+
+
+
+  Stream<QuerySnapshot> getAttendedAppointementsPatientVersion(){
+    return  _appointements
+    .where('etat',isEqualTo: 'attended')
+    .orderBy("date",descending: false)
+    .snapshots();
+  }
+
 Stream<QuerySnapshot> getAllAppointments() {
     DateTime today = DateTime.now(); // Obtient la date actuelle
 
@@ -52,7 +83,7 @@ Stream<QuerySnapshot> getAllAppointments() {
 
 
   Stream<QuerySnapshot> getTodaysAppointmentsDoctorVersion() {
-    DateTime today = DateTime.now(); // Obtient la date actuelle
+    DateTime today = DateTime.now(); 
 
     DateTime startOfToday = DateTime(today.year, today.month, today.day); 
     DateTime endOfToday = DateTime(today.year, today.month, today.day, 23, 59, 59); 
@@ -67,7 +98,7 @@ Stream<QuerySnapshot> getAllAppointments() {
   }
 
   Stream<QuerySnapshot> getNextAppointmentsDoctorVersion() {
-    DateTime today = DateTime.now(); // Obtient la date actuelle
+    DateTime today = DateTime.now(); 
 
     DateTime startOfToday = DateTime(today.year, today.month, today.day); 
     DateTime endOfToday = DateTime(today.year, today.month, today.day, 23, 59, 59); 

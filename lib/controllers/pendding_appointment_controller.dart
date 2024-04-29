@@ -23,6 +23,29 @@ class PenddingAppointmentController extends GetxController {
   Stream<QuerySnapshot> getUpcomingAppointements(){
     return _appoitementDao.getUpcomingAppointementsPatientVersion();
   }
+////////////////////////////////////////////////////////////////////////////////
+  Stream<QuerySnapshot> getCancelldAppointementsPatientVersion(){
+    return _appoitementDao.getCancelldAppointementsPatientVersion();
+  }
+
+  Stream<QuerySnapshot> getAttendedAppointementsPatientVersion(){
+    return _appoitementDao.getAttendedAppointementsPatientVersion();
+  }
+
+  Future<double> getAttenddedAppointmentsStatistics() async {
+  int count1 = await _appoitementDao.countAppointmentsPatinetVersion();
+  int count2 = await _appoitementDao.countAttendedAppointmentsDoctorVersion();
+  return double.parse((count2 /count1).toStringAsFixed(1)) ; // Divide by 100 to get a decimal between 0.0 and 1.0
+}
+
+Future<double> getCancelledAppointmentsStatistics() async {
+  int count1 = await _appoitementDao.countAppointmentsPatinetVersion();
+  int count2 = await _appoitementDao.countCanceledAppointmentsDoctorVersion();
+  return double.parse((count2 /count1).toStringAsFixed(1)) ; // Divide by 100 to get a decimal between 0.0 and 1.0
+}
+
+
+  ////////////////////////////////////////////////////////////////////////////////
 
   Stream<QuerySnapshot>? getTodaysAppointementsDoctorVersion(){
     try{
