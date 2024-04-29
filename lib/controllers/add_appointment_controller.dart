@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/dao/appoitement_dao.dart';
 import 'package:gestion_patients_flutter/dao/doctor_dao.dart';
+import 'package:gestion_patients_flutter/dao/patient_dao.dart';
 import 'package:gestion_patients_flutter/models/appointment.dart';
 import 'package:gestion_patients_flutter/models/enums/filtre.dart';
 import 'package:gestion_patients_flutter/models/enums/state.dart';
@@ -120,6 +121,16 @@ class AddAppointementController extends GetxController {
 
       await appoitementdao.addappointment(appointment: appointmentcreated);
      
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "the appointment is added successfully", //to translation
+        type: AlertType.comfirmation,
+        onTap: () {
+          Navigator.pop(context);
+          Get.back();
+        }
+      );
 
     } catch (e) {
       e.printError();
@@ -132,5 +143,77 @@ class AddAppointementController extends GetxController {
         Navigator.pop(context);
       });
     }
+  }
+
+  //**********************************************//
+  Future<void> doctoraddappointment({
+    required BuildContext context,
+    required String email,
+    required String date
+  }) async{
+    
+    try {
+
+      showDialog(
+            context: context,
+            builder: (context) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              );
+            },
+      barrierDismissible: false);
+
+      String patientid = await PatientDao().getPatientId(email: email);
+      
+      AppoitementDao appoitementdao = AppoitementDao(patientid);
+
+      String thechosendoctorid = Get.find<SessionVariablesController>().userId;
+
+      Filtre filtreaftreparse = Filtre.consultation;
+
+      switch(selectedkind){
+        case 'surgery':
+          filtreaftreparse = Filtre.surgery;
+          break;
+        case 'consultation':
+          filtreaftreparse = Filtre.consultation;
+          break;
+      }
+
+      Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
+        ,filtre: filtreaftreparse
+        ,doctorId: thechosendoctorid
+        ,state: appointmentState.waiting, 
+        report: null
+      );
+
+      await appoitementdao.addappointment(appointment: appointmentcreated);
+
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "the appointment is added successfully", //to translation
+        type: AlertType.comfirmation,
+        onTap: () {
+          Navigator.pop(context);
+          Get.back();
+        }
+      );
+
+
+    } catch (e) {
+      e.printError();
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "you did not entre either the department ,the appointmnet filtre or the patient email is wrong", //to translation
+        type: AlertType.warning,
+        onTap: () {
+        Navigator.pop(context);
+      });
+    }
+
   }
 }

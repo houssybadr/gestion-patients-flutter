@@ -29,9 +29,12 @@ class AddAppointementScreen extends GetView {
                 context: context,
                 date: _datecontroller.text,
               );
-              Get.back();
            }else{
-
+              Get.find<AddAppointementController>().doctoraddappointment(
+                context: context,
+                email: _emailcontroller.text,
+                date: _datecontroller.text,
+              );
            }
           }
         },
