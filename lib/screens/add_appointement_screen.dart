@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gestion_patients_flutter/Widgets/text_Field.dart';
+import 'package:gestion_patients_flutter/controllers/add_appointment_controller.dart';
 import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:get/get.dart';
 
@@ -8,13 +9,11 @@ final _addAppointemenFormKey = GlobalKey<FormState>();
 // ignore: must_be_immutable
 class AddAppointementScreen extends GetView {
   late TextEditingController _datecontroller;
-  late TextEditingController _namecontroller;
-  late TextEditingController _prenomcontroller;
+  late TextEditingController _emailcontroller;
 
   AddAppointementScreen({super.key}) {
     _datecontroller = TextEditingController();
-    _namecontroller = TextEditingController();
-    _prenomcontroller = TextEditingController();
+    _emailcontroller = TextEditingController();
   }
 
   @override
@@ -26,9 +25,11 @@ class AddAppointementScreen extends GetView {
         onPressed: () {
           if (_addAppointemenFormKey.currentState!.validate()) {
            if(Get.find<SessionVariablesController>().isPatient()){
-              if(Get.parameters['appoitmentId']!.isNotEmpty){
-                
-              }
+              Get.find<AddAppointementController>().patientaddappointment(
+                context: context,
+                date: _datecontroller.text,
+              );
+              Get.back();
            }else{
 
            }
@@ -61,43 +62,76 @@ class AddAppointementScreen extends GetView {
                 const SizedBox(
                   height: 20,
                 ),
-                CustomTextField.nom(controller: _namecontroller),
+                CustomTextField.date(
+                  controller: _datecontroller
+                ),
+                const SizedBox(
+                  height: 20
+                ),
+                /***************************/
+                GetBuilder<AddAppointementController>(
+                  builder: (addappcontr){
+                    return InputDecorator(
+                       decoration: InputDecoration(
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton(
+                          hint: const Text('Please choose a department'), // translation
+                          value: addappcontr.selecteddepartment,
+                          items: addappcontr.departmets.map((dep) {
+                              return DropdownMenuItem(
+                                value: dep,
+                                child: Text(dep),
+                              );
+                            }).toList(),
+                          onChanged: (newvalue){
+                            addappcontr.changetheselected(newvalue);
+                          }
+                        ),
+                      ),
+                    );
+                  }
+                ),
+                /***************************/
                 const SizedBox(
                   height: 20,
                 ),
-                CustomTextField.prenom(controller: _prenomcontroller),
+                GetBuilder<AddAppointementController>(
+                  builder: (addappcontr2){
+                    return InputDecorator(
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton(
+                          isDense: true,
+                          hint: const Text('Please choose the appointment kind'), // translation
+                          value: addappcontr2.selectedkind,
+                          items: addappcontr2.appointkinds.map((kind) {
+                              return DropdownMenuItem(
+                                value: kind,
+                                child: Text(kind),
+                              );
+                            }).toList(),
+                          onChanged: (newvalue){
+                            addappcontr2.changetheselectedkind(newvalue);
+                          }
+                        ),
+                      ),
+                    );
+                  }
+                ),
                 const SizedBox(
                   height: 20,
                 ),
-                CustomTextField.date(controller: _datecontroller),
-                /* const SizedBox(height: 20,),
-              DropdownButton(
-                hint: const Text('Please choose a location'),
-                value: Get.find<AddAppointementController>().selecteddepartment,
-                items: Get.find<AddAppointementController>().departmets.map((dep) {
-                    return DropdownMenuItem(
-                      value: dep,
-                      child: Text(dep),
-                    );
-                  }).toList(),
-                onChanged: (newvalue){
-                  Get.find<AddAppointementController>().changetheselected(newvalue);
-                }
-              ), */
-                /* const SizedBox(height: 20,),
-              DropdownButton(
-                hint: const Text('Please choose the appointment kind'),
-                value: Get.find<AddAppointementController>().selectedkind,
-                items: Get.find<AddAppointementController>().appointkinds.map((kind) {
-                    return DropdownMenuItem(
-                      value: kind,
-                      child: Text(kind),
-                    );
-                  }).toList(),
-                onChanged: (newvalue){
-                  Get.find<AddAppointementController>().changetheselectedkind(newvalue);
-                }
-              ), */
+                Get.find<SessionVariablesController>().isDoctor()
+                ?CustomTextField.email(
+                  controller: _emailcontroller
+                )
+                :const SizedBox(
+                  height: 20,
+                ),
               ],
             ),
           )),
