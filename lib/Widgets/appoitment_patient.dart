@@ -117,7 +117,7 @@ class PatientAppointement extends StatelessWidget {
                         Text("${patient!.fname} ${patient!.lname}"),
                         const SizedBox(height: 7),
                         
-                        Text("2024-02-03"),
+                        Text("${appointment.date.toDate().year}-${appointment.date.toDate().month}-${appointment.date.toDate().day}"),
                         
                       ],
                     ),

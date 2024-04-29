@@ -123,7 +123,7 @@ class AppointementsHistoryScreen extends GetView {
                                     
                                     child: AppointmentCont(
                                       title: controller.filtreToString(appointment.filtre),
-                                      date: DateTime.now(),
+                                      date: appointment.date.toDate(),
                                       docName: "${doctor.fname} ${doctor.lname}",
                                       image: controller.filtreToImage(appointment.filtre),
                                     ),
