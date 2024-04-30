@@ -5,7 +5,7 @@ class AddReportScreenBinding extends Bindings {
 
   @override
   void dependencies(){
-    Get.lazyPut<AddReportScreenControler>(() => AddReportScreenControler());
+    Get.put(AddReportScreenControler());
 
   }
   

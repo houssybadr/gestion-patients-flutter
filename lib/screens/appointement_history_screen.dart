@@ -1,13 +1,25 @@
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+
+import 'dart:io';
+import 'package:url_launcher/url_launcher.dart';
+
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/models/appointment.dart';
+import 'package:gestion_patients_flutter/models/report.dart';
+import 'package:gestion_patients_flutter/dao/pdf_generation.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+import 'package:gestion_patients_flutter/controllers/add_report_screen_controller.dart';
 import 'package:gestion_patients_flutter/controllers/pendding_appointment_controller.dart';
+
 import 'package:get/get.dart';
+import 'package:open_file/open_file.dart';
 
 import '../Widgets/appointment_cont.dart';
 import '../Widgets/circular_statistiques.dart';
-import '../models/appointment.dart';
+
 import '../models/doctor.dart';
+
 
 class AppointementsHistoryScreen extends GetView {
   const AppointementsHistoryScreen({Key? key}) : super(key: key);
@@ -114,16 +126,49 @@ class AppointementsHistoryScreen extends GetView {
                                 Doctor doctor = doctorSnapshot.data()!;
                                 return InkWell(
                                   radius: 20,
-                                  onTap: (){
-                                    if(Get.parameters['historyType']=='attended'){
-                                      printError(info: appointments[index].id);
-                                    }
-                                  },
+                                 onTap: () async {
+                                  if((Get.parameters['historyType']) == 'attended'){
+                                    // Show a loading dialog
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) {
+                                        return Center(
+                                          child: CircularProgressIndicator(
+                                            color: Theme.of(context).colorScheme.secondary,
+                                          ),
+                                        );
+                                      },
+                                      barrierDismissible: false,
+                                    );
+
+                                    
+                                    Report report = (await Get.find<AddReportScreenControler>().getReport(appointments[index].id))!;
+                                    if (Get.parameters['historyType'] == 'attended') {
+                                      String filePath = await PdfGenerator.generateReportPdf(
+                                        appointment: appointment,
+                                        report: report,
+                                        doctorName: '${doctor.fname} ${doctor.lname}',
+                                      );
+                                      // Open the PDF file
+                                      if (kIsWeb && !Platform.isAndroid && !Platform.isIOS) {
+                                        
+                                        //html.window.open(filePath, '_blank');
+                                      } else {
+                                        
+                                        OpenFile.open(filePath);
+                                      }
+                                  }
+
+                                  // Close the dialog
+                                  Navigator.pop(context);
+                                }
+                                },
+
                                   child: Ink(
                                     
                                     child: AppointmentCont(
                                       title: controller.filtreToString(appointment.filtre),
-                                      date: DateTime.now(),
+                                      date: appointment.date.toDate(),
                                       docName: "${doctor.fname} ${doctor.lname}",
                                       image: controller.filtreToImage(appointment.filtre),
                                     ),
@@ -144,5 +189,13 @@ class AppointementsHistoryScreen extends GetView {
         ],
       ),
     );
+  }
+}
+
+Future<void> launchInBrowser(String url) async {
+  if (await canLaunch(url)) {
+    await launch(url, forceSafariVC: false, forceWebView: false);
+  } else {
+    throw 'Could not launch $url';
   }
 }

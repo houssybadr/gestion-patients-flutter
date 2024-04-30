@@ -13,6 +13,11 @@ class AddReportScreenControler extends GetxController {
   late ReportDao _reportDao;
   late AppoitementDao appoitmentDao=AppoitementDao(Get.find<SessionVariablesController>().userId);
 
+  Future<Report?> getReport(String appointmentId) async{
+    
+    _reportDao=ReportDao(patientId: Get.find<SessionVariablesController>().userId, appointementId: appointmentId);
+    return await _reportDao.getReport();
+  }
 
   Future<void> addReport(
     {

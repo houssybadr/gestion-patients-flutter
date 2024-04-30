@@ -17,8 +17,8 @@ class Report {
   Report.fromJson(Map<String,dynamic>? json):this(
     diagnisis: json?['Diagnostique'] as String,
     exams: json?['Examens'] as String,
-    reason:json?['motif'] as String,
-    treatement: json?['treatment'] as String,
+    reason:json?['Motif'] as String,
+    treatement: json?['Traitement'] as String,
   );
 
   Map<String,dynamic> toJson()=>{
