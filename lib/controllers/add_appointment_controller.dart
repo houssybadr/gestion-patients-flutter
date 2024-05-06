@@ -82,9 +82,6 @@ class AddAppointementController extends GetxController {
   Future<void> patientaddappointment({
     required BuildContext context,
     required String date,}) async{
-    
-    DoctorDao doctordao = DoctorDao();
-    AppoitementDao appoitementdao = AppoitementDao(Get.find<SessionVariablesController>().userId);
 
     try {
       
@@ -98,6 +95,8 @@ class AddAppointementController extends GetxController {
               );
             },
             barrierDismissible: false);
+      DoctorDao doctordao = DoctorDao();
+      AppoitementDao appoitementdao = AppoitementDao(Get.find<SessionVariablesController>().userId);
 
       String thechosendoctorid = await doctordao.getRandomDoctorByDep(selecteddepartment);
 
@@ -122,6 +121,7 @@ class AddAppointementController extends GetxController {
       await appoitementdao.addappointment(appointment: appointmentcreated);
      
       Navigator.pop(context);
+
       CustomAlertDialog.show(
         context: context,
         message: "the appointment is added successfully", //to translation
@@ -208,7 +208,7 @@ class AddAppointementController extends GetxController {
       Navigator.pop(context);
       CustomAlertDialog.show(
         context: context,
-        message: "you did not entre either the department ,the appointmnet filtre or the patient email is wrong", //to translation
+        message: "there is something wrong,please try again", //to translation
         type: AlertType.warning,
         onTap: () {
         Navigator.pop(context);
@@ -216,4 +216,124 @@ class AddAppointementController extends GetxController {
     }
 
   }
+
+  //**************************************change the date of the appointment */
+  Future<void> modifyappointmentforpatient(
+    BuildContext context,
+    String newdate,
+    String appointment
+  ) async {
+    try {
+      showDialog(
+            context: context,
+            builder: (context) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              );
+            },
+            barrierDismissible: false);
+
+      AppoitementDao appoitementdao = AppoitementDao(Get.find<SessionVariablesController>().userId);
+
+
+      
+      await appoitementdao.setdate(date: DateTime.parse(newdate), documentId: appointment);
+
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "the date is modified successfully", //to translation
+        type: AlertType.comfirmation,
+        onTap: () {
+          Navigator.pop(context);
+          Get.back();
+        }
+      );
+
+
+    } catch (e) {
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "there is an error.try again please", //to translation
+        type: AlertType.warning,
+        onTap: () {
+          Navigator.pop(context);
+        }
+      );
+    }
+  }
+
+  //**************************************schedual another appointment */
+  /* Future<void> schedualanotherappoint({
+    required BuildContext context,
+    required String patientID,
+    required String date
+  }) async{
+    
+    try {
+
+      showDialog(
+            context: context,
+            builder: (context) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              );
+            },
+      barrierDismissible: false);
+      
+      AppoitementDao appoitementdao = AppoitementDao(patientID);
+
+      String thechosendoctorid = Get.find<SessionVariablesController>().userId;
+
+      Filtre filtreaftreparse = Filtre.consultation;
+
+      switch(selectedkind){
+        case 'surgery':
+          filtreaftreparse = Filtre.surgery;
+          break;
+        case 'consultation':
+          filtreaftreparse = Filtre.consultation;
+          break;
+      }
+
+      Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
+        ,filtre: filtreaftreparse
+        ,doctorId: thechosendoctorid
+        ,state: appointmentState.waiting, 
+        report: null
+      );
+
+      await appoitementdao.addappointment(appointment: appointmentcreated);
+
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "the appointment is added successfully", //to translation
+        type: AlertType.comfirmation,
+        onTap: () {
+          Navigator.pop(context);
+          Get.back();
+        }
+      );
+
+
+    } catch (e) {
+      e.printError();
+      Navigator.pop(context);
+      CustomAlertDialog.show(
+        context: context,
+        message: "there is something wrong,please try again", //to translation
+        type: AlertType.warning,
+        onTap: () {
+        Navigator.pop(context);
+      });
+    }
+
+  } */
+
 }

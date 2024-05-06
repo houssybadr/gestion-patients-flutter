@@ -18,23 +18,40 @@ class AddAppointementScreen extends GetView {
 
   @override
   Widget build(BuildContext context) {
-
+    final appointmnetId = Get.parameters['appointmentId'];
+    //final patientid = Get.parameters['patientId'];
     return Scaffold(
       appBar: AppBar(),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (_addAppointemenFormKey.currentState!.validate()) {
            if(Get.find<SessionVariablesController>().isPatient()){
-              Get.find<AddAppointementController>().patientaddappointment(
-                context: context,
-                date: _datecontroller.text,
-              );
+              if(appointmnetId == null){
+                Get.find<AddAppointementController>().patientaddappointment(
+                  context: context,
+                  date: _datecontroller.text,
+                );
+              }else{
+                Get.find<AddAppointementController>().modifyappointmentforpatient(
+                  context, 
+                  _datecontroller.text, 
+                  appointmnetId
+                );
+              }
            }else{
-              Get.find<AddAppointementController>().doctoraddappointment(
-                context: context,
-                email: _emailcontroller.text,
-                date: _datecontroller.text,
-              );
+              if(appointmnetId == null){
+                Get.find<AddAppointementController>().doctoraddappointment(
+                  context: context,
+                  email: _emailcontroller.text,
+                  date: _datecontroller.text,
+                );
+              }else{
+                /* Get.find<AddAppointementController>().schedualanotherappoint(
+                  context: context, 
+                  patientID: patientid, 
+                  date: _emailcontroller.text
+                ); */
+              }
            }
           }
         },
@@ -72,7 +89,8 @@ class AddAppointementScreen extends GetView {
                   height: 20
                 ),
                 /***************************/
-                GetBuilder<AddAppointementController>(
+                appointmnetId == null
+                ?GetBuilder<AddAppointementController>(
                   builder: (addappcontr){
                     return InputDecorator(
                        decoration: InputDecoration(
@@ -95,12 +113,16 @@ class AddAppointementScreen extends GetView {
                       ),
                     );
                   }
+                )
+                :const SizedBox(
+                  height: 20,
                 ),
                 /***************************/
                 const SizedBox(
                   height: 20,
                 ),
-                GetBuilder<AddAppointementController>(
+                appointmnetId == null
+                ?GetBuilder<AddAppointementController>(
                   builder: (addappcontr2){
                     return InputDecorator(
                       decoration: InputDecoration(
@@ -124,11 +146,14 @@ class AddAppointementScreen extends GetView {
                       ),
                     );
                   }
+                )
+                :const SizedBox(
+                  height: 20,
                 ),
                 const SizedBox(
                   height: 20,
                 ),
-                Get.find<SessionVariablesController>().isDoctor()
+                Get.find<SessionVariablesController>().isDoctor() && appointmnetId == null
                 ?CustomTextField.email(
                   controller: _emailcontroller
                 )

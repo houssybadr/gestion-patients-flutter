@@ -152,7 +152,14 @@ Stream<QuerySnapshot> getAllAppointments() {
     .set({'etat':etat},SetOptions(merge: true),);
   }
 
-  
+  Future<void> setdate({required DateTime date, required String documentId}) async{
+    await  FirebaseFirestore.instance
+    .collection(CollectionNames.PATIENT_COLLECTION_NAME)
+    .doc(_patientId)
+    .collection(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+    .doc(documentId)
+    .set({'date':date},SetOptions(merge: true),);
+  }
 
 
   /*Future<List<Appointment>> getAppointements() async{
