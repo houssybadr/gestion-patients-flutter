@@ -35,18 +35,21 @@ class AddReportScreen extends GetView {
                   flex: 2,
                   child: ElevatedButton(
                     onPressed: () async{
-                      //print(await FirebaseAuth.instance.currentUser!.email);
+                      printError(info: 'userId:${Get.find<SessionVariablesController>().userId}');
+                      printError(info: 'appontmentId:${Get.parameters['appointment']!}');
+                      printError(info: 'patientId:${Get.parameters['patientId']!}');
                       if (_addRepportScreenFormKey.currentState!.validate()) {
-                          Get.find<AddReportScreenControler>().addReport(
-                            patientId: Get.find<SessionVariablesController>().userId, 
-                            appointementId: Get.parameters['documentId'] as String,
-                            reasonForConsultation: _reasonForConsultation.text,
-                            testsConducted: _testsConducted.text, 
-                            diagnosis: _diagnosis.text, 
-                            prescribedTreatment: _prescribedTreatment.text,
-                            context: context
-                          );
-                        }
+                        await Get.find<AddReportScreenControler>().addReport(
+                          patientId: Get.parameters['patientId']!, 
+                          appointementId: Get.parameters['appointment'] as String,
+                          reasonForConsultation: _reasonForConsultation.text,
+                          testsConducted: _testsConducted.text, 
+                          diagnosis: _diagnosis.text, 
+                          prescribedTreatment: _prescribedTreatment.text,
+                          context: context
+                        );
+                      }
+                     
                       
                       
                     },
@@ -70,7 +73,7 @@ class AddReportScreen extends GetView {
                 Flexible(
                   flex: 1,
                   child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async{
                         
                         if (_addRepportScreenFormKey.currentState!.validate()) {
                           Get.find<AddReportScreenControler>().addReport(

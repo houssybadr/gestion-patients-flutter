@@ -68,6 +68,7 @@ class AddReportScreenControler extends GetxController {
           onTap: () {
             Navigator.pop(context);
             Navigator.pop(context);
+            Get.toNamed("/addApointementScreen?patientId=$patientId");
           });
       
      

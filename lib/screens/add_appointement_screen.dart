@@ -50,7 +50,7 @@ class AddAppointementScreen extends GetView {
                 Get.find<AddAppointementController>().schedualanotherappoint(
                   context: context,
                   patientID: patientID,
-                  date: _emailcontroller.text
+                  date: _datecontroller.text
                 );
               }
             }
