@@ -97,6 +97,8 @@ class myLocale implements Translations {
       "68":"ليس لديك موعد",
       "69":"مواعيد اليوم",
       "70":"التقرير",
+      "Please choose a department" :"الرجاء اختيار قسم",
+       "Please choose the appointment kind":"يرجى اختيار نوع الموعد",
     },
 
     "en": {
@@ -193,6 +195,8 @@ class myLocale implements Translations {
       "68":"You don't have an appointment",
       "69":"Today's appointments",
       "70":"Report",
+      "Please choose a department":"Please choose a department",
+       "Please choose the appointment kind": "Please choose the appointment kind",
     },
 
     'fr': {
@@ -289,6 +293,8 @@ class myLocale implements Translations {
       "68":"Vous n'avez pas de rendez-vous",
       "69":"Les rendez-vous d'aujourd'hui",
       "70":"Raport",
+      "Please choose a department": "Veuillez choisir un département",
+       "Please choose the appointment kind":"Veuillez choisir le type de rendez-vous",
     }
 
   };
