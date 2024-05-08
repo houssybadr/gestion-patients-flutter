@@ -267,7 +267,7 @@ class AddAppointementController extends GetxController {
   }
 
   //**************************************schedual another appointment */
-  /* Future<void> schedualanotherappoint({
+  Future<void> schedualanotherappoint({
     required BuildContext context,
     required String patientID,
     required String date
@@ -334,6 +334,6 @@ class AddAppointementController extends GetxController {
       });
     }
 
-  } */
+  }
 
 }

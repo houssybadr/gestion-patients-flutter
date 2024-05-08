@@ -39,19 +39,19 @@ class AddAppointementScreen extends GetView {
                 );
               }
             } else {
-              final appointmnetId = Get.parameters['appointmentId'];
-              if (appointmnetId == null) {
+              final patientID = Get.parameters['patientId'];
+              if (patientID == null) {
                 Get.find<AddAppointementController>().doctoraddappointment(
                   context: context,
                   email: _emailcontroller.text,
                   date: _datecontroller.text,
                 );
               } else {
-                /* Get.find<AddAppointementController>().schedualanotherappoint(
+                Get.find<AddAppointementController>().schedualanotherappoint(
                   context: context,
-                  patientID: patientid,
+                  patientID: patientID,
                   date: _emailcontroller.text
-                ); */
+                );
               }
             }
           }
@@ -78,6 +78,7 @@ class AddAppointementScreen extends GetView {
 
   Widget _buildMobileaddapoinmnet(BuildContext context) {
     final appointmnetId = Get.parameters['appointmentId'];
+    final patientID = Get.parameters['patientId'];
     return Form(
       key: _addAppointemenFormKey,
       child: Padding(
@@ -101,66 +102,66 @@ class AddAppointementScreen extends GetView {
             SizedBox(height: 20),
             /***************************/
             appointmnetId == null
-                ? GetBuilder<AddAppointementController>(
-                    builder: (addappcontr) {
-                      return InputDecorator(
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton(
-                            hint:  Text("Please choose a department".tr), // translation
-                            value: addappcontr.selecteddepartment,
-                            items: addappcontr.departmets.map((dep) {
-                              return DropdownMenuItem(
-                                value: dep,
-                                child: Text(dep),
-                              );
-                            }).toList(),
-                            onChanged: (newvalue) {
-                              addappcontr.changetheselected(newvalue);
-                            },
-                          ),
-                        ),
-                      );
-                    },
-                  )
-                : SizedBox(height: 20),
+            ? GetBuilder<AddAppointementController>(
+                builder: (addappcontr) {
+                  return InputDecorator(
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton(
+                        hint:  Text("Please choose a department".tr), // translation
+                        value: addappcontr.selecteddepartment,
+                        items: addappcontr.departmets.map((dep) {
+                          return DropdownMenuItem(
+                            value: dep,
+                            child: Text(dep),
+                          );
+                        }).toList(),
+                        onChanged: (newvalue) {
+                          addappcontr.changetheselected(newvalue);
+                        },
+                      ),
+                    ),
+                  );
+                },
+              )
+            : SizedBox(height: 20),
             /***************************/
             SizedBox(height: 20),
             appointmnetId == null
-                ? GetBuilder<AddAppointementController>(
-                    builder: (addappcontr2) {
-                      return InputDecorator(
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton(
-                            isDense: true,
-                            hint:  Text("Please choose the appointment kind".tr), // translation
-                            value: addappcontr2.selectedkind,
-                            items: addappcontr2.appointkinds.map((kind) {
-                              return DropdownMenuItem(
-                                value: kind,
-                                child: Text(kind),
-                              );
-                            }).toList(),
-                            onChanged: (newvalue) {
-                              addappcontr2.changetheselectedkind(newvalue);
-                            },
-                          ),
-                        ),
-                      );
-                    },
-                  )
-                : SizedBox(height: 20),
+            ? GetBuilder<AddAppointementController>(
+                builder: (addappcontr2) {
+                  return InputDecorator(
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton(
+                        isDense: true,
+                        hint:  Text("Please choose the appointment kind".tr), // translation
+                        value: addappcontr2.selectedkind,
+                        items: addappcontr2.appointkinds.map((kind) {
+                          return DropdownMenuItem(
+                            value: kind,
+                            child: Text(kind),
+                          );
+                        }).toList(),
+                        onChanged: (newvalue) {
+                          addappcontr2.changetheselectedkind(newvalue);
+                        },
+                      ),
+                    ),
+                  );
+                },
+              )
+            : SizedBox(height: 20),
             SizedBox(height: 20),
-            Get.find<SessionVariablesController>().isDoctor() && appointmnetId == null
-                ? CustomTextField.email(
-                    controller: _emailcontroller,
-                  )
-                : SizedBox(height: 20),
+            Get.find<SessionVariablesController>().isDoctor() && patientID == null
+            ? CustomTextField.email(
+                controller: _emailcontroller,
+              )
+            : SizedBox(height: 20),
           ],
         ),
       ),
@@ -169,6 +170,7 @@ class AddAppointementScreen extends GetView {
 
    Widget _buildWebAddAppointment(BuildContext context) {
     final appointmnetId = Get.parameters['appointmentId'];
+    final patientID = Get.parameters['patientId'];
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: MediaQuery.of(context).size.width * 0.1,
@@ -220,69 +222,69 @@ class AddAppointementScreen extends GetView {
                         SizedBox(height: 20),
                         /***************************/
                         appointmnetId == null
-                            ? GetBuilder<AddAppointementController>(
-                                builder: (addappcontr) {
-                                  return InputDecorator(
-                                    decoration: InputDecoration(
-                                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
-                                    ),
-                                    child: DropdownButtonHideUnderline(
-                                      child: DropdownButton(
-                                        hint:    Text("Please choose a department".tr), // translation
-                                        value: addappcontr.selecteddepartment,
-                                        items: addappcontr.departmets.map((dep) {
-                                          return DropdownMenuItem(
-                                            value: dep,
-                                            child: Text(dep),
-                                          );
-                                        }).toList(),
-                                        onChanged: (newvalue) {
-                                          addappcontr.changetheselected(newvalue);
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                            : SizedBox(height: 20),
+                        ? GetBuilder<AddAppointementController>(
+                            builder: (addappcontr) {
+                              return InputDecorator(
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                                ),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton(
+                                    hint:    Text("Please choose a department".tr), // translation
+                                    value: addappcontr.selecteddepartment,
+                                    items: addappcontr.departmets.map((dep) {
+                                      return DropdownMenuItem(
+                                        value: dep,
+                                        child: Text(dep),
+                                      );
+                                    }).toList(),
+                                    onChanged: (newvalue) {
+                                      addappcontr.changetheselected(newvalue);
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          )
+                        : SizedBox(height: 20),
                         /***************************/
                         SizedBox(height: 20),
                         appointmnetId == null
-                            ? GetBuilder<AddAppointementController>(
-                                builder: (addappcontr2) {
-                                  return InputDecorator(
-                                    decoration: InputDecoration(
-                                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
-                                    ),
-                                    child: DropdownButtonHideUnderline(
-                                      child: DropdownButton(
-                                        isDense: true,
-                                        hint:  Text("Please choose the appointment kind".tr), // translation
-                                        value: addappcontr2.selectedkind,
-                                        items: addappcontr2.appointkinds.map((kind) {
-                                          return DropdownMenuItem(
-                                            value: kind,
-                                            child: Text(kind),
-                                          );
-                                        }).toList(),
-                                        onChanged: (newvalue) {
-                                          addappcontr2.changetheselectedkind(newvalue);
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
-                            : SizedBox(height: 20),
-                        SizedBox(height: 20),
-                        Get.find<SessionVariablesController>().isDoctor() && appointmnetId == null
-                            ? SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.8, // Adjusted width for web
-                                child: CustomTextField.email(
-                                  controller: _emailcontroller,
+                        ? GetBuilder<AddAppointementController>(
+                            builder: (addappcontr2) {
+                              return InputDecorator(
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
                                 ),
-                              )
-                            : SizedBox(height: 20),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton(
+                                    isDense: true,
+                                    hint:  Text("Please choose the appointment kind".tr), // translation
+                                    value: addappcontr2.selectedkind,
+                                    items: addappcontr2.appointkinds.map((kind) {
+                                      return DropdownMenuItem(
+                                        value: kind,
+                                        child: Text(kind),
+                                      );
+                                    }).toList(),
+                                    onChanged: (newvalue) {
+                                      addappcontr2.changetheselectedkind(newvalue);
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          )
+                        : SizedBox(height: 20),
+                        SizedBox(height: 20),
+                        Get.find<SessionVariablesController>().isDoctor() && patientID == null
+                        ? SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.8, // Adjusted width for web
+                            child: CustomTextField.email(
+                              controller: _emailcontroller,
+                            ),
+                          )
+                        : SizedBox(height: 20),
                       ],
                     ),
                   ),
