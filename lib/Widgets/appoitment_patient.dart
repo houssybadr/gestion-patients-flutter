@@ -89,7 +89,7 @@ class PatientAppointement extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        if(Get.find<SessionVariablesController>().isDoctor())
+                        if(!Get.find<SessionVariablesController>().isPatient())
                         Text(
                           "${"31".tr} :",
                           style: const TextStyle(
@@ -113,7 +113,7 @@ class PatientAppointement extends StatelessWidget {
                       children: [
                         if(Get.find<SessionVariablesController>().isPatient())
                         Text("${doctor!.fname} ${doctor!.lname}"),
-                        if(Get.find<SessionVariablesController>().isDoctor())
+                        if(!Get.find<SessionVariablesController>().isPatient())
                         Text("${patient!.fname} ${patient!.lname}"),
                         const SizedBox(height: 7),
                         

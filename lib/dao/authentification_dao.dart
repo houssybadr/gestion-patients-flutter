@@ -5,17 +5,22 @@ import 'package:gestion_patients_flutter/dao/patient_dao.dart';
 import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
 
+import '../models/nurse.dart';
 import 'doctor_dao.dart';
+import 'nurse_dao.dart';
 
 class AuthentificationDao {
   
   static Future login({required String email,required String password}) async { 
       PatientDao patientDao =PatientDao();
       DoctorDao doctorDao =DoctorDao();
+      NurseDao nurseDao =NurseDao();
+
       await FirebaseAuth.instance.signInWithEmailAndPassword(email:email ,password:password );
 
       bool isPatient=await patientDao.emailExists(email: email);
       bool isDoctor=await doctorDao.emailExists(email: email);
+      bool isNurse=await nurseDao.emailExists(email: email);
 
       if(isPatient){
         
@@ -30,6 +35,14 @@ class AuthentificationDao {
         Get.find<SessionVariablesController>().userType=UserFiltre.doctor;
         Get.find<SessionVariablesController>().userFirstName=(await doctorDao.getDoctor( Get.find<SessionVariablesController>().userId)).fname;
         Get.find<SessionVariablesController>().userLastName=(await doctorDao.getDoctor( Get.find<SessionVariablesController>().userId)).lname;
+      }else if(isNurse){
+        Get.find<SessionVariablesController>().userId=await nurseDao.getNurseId(email: email);
+        Get.find<SessionVariablesController>().userType=UserFiltre.nurse;
+        Nurse nurse=await nurseDao.getNurse( Get.find<SessionVariablesController>().userId);
+        Get.find<SessionVariablesController>().userFirstName=nurse.fname;
+        Get.find<SessionVariablesController>().userLastName=nurse.lname;
+        Get.find<SessionVariablesController>().nurse=nurse;
+       
       }
   }
 

@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/dao/patient_dao.dart';
 import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
@@ -34,6 +35,8 @@ class AuthentificationController extends GetxController {
             email: email.trim(), 
             password: password.trim()
           );
+
+          printError(info: '${Get.find<SessionVariablesController>().nurse.cin}');
 
         Navigator.pop(context);
         Get.offAllNamed(

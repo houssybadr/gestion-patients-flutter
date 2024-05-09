@@ -117,6 +117,53 @@ Stream<QuerySnapshot> getAllAppointments() {
     return appointments.snapshots();
   }
 
+  Future<QuerySnapshot> getNextAppointmentsNurseVersion() {
+    DateTime today = DateTime.now(); 
+
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
+    return FirebaseFirestore.instance
+      .collection(CollectionNames.DOCTOR_COLLECTION_NAME)
+      .where('department', isEqualTo: Get.find<SessionVariablesController>().nurse.department.dlabel)
+      .get()
+      .then((querySnapshot) {
+        List<String> doctorIds = [];
+        querySnapshot.docs.forEach((doc) {
+          doctorIds.add(doc.id);
+        });
+        return FirebaseFirestore.instance
+            .collectionGroup(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+            .where('doctorId', whereIn: doctorIds)
+            .where('etat', isEqualTo: 'waiting')
+            .where('date', isGreaterThanOrEqualTo: startOfToday)
+            .orderBy('date', descending: false)
+            .limit(1)
+            .get();
+      });
+  }
+
+  Future<QuerySnapshot> getUpcommingAppointmentsNurseVersion() {
+    DateTime today = DateTime.now(); 
+
+    DateTime startOfToday = DateTime(today.year, today.month, today.day); 
+    return FirebaseFirestore.instance
+      .collection(CollectionNames.DOCTOR_COLLECTION_NAME)
+      .where('department', isEqualTo: Get.find<SessionVariablesController>().nurse.department.dlabel)
+      .get()
+      .then((querySnapshot) {
+        List<String> doctorIds = [];
+        querySnapshot.docs.forEach((doc) {
+          doctorIds.add(doc.id);
+        });
+        return FirebaseFirestore.instance
+            .collectionGroup(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+            .where('doctorId', whereIn: doctorIds)
+            .where('etat', isEqualTo: 'waiting')
+            .where('date', isGreaterThanOrEqualTo: startOfToday)
+            .orderBy('date', descending: false)
+            .get();
+      });
+  }
+
 
   Stream<QuerySnapshot> getNextPatientAppointementPatientVersion(){
 

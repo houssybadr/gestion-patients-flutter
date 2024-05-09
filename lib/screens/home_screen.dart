@@ -47,7 +47,8 @@ class HomeScreen extends GetView {
           const SizedBox(
             height: 10,
           ),
-          Padding(
+
+          if(!Get.find<SessionVariablesController>().isNurse())Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
@@ -118,6 +119,47 @@ class HomeScreen extends GetView {
                   });
               },
           
+            ),
+          ),
+          if(Get.find<SessionVariablesController>().isNurse()) Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.height * 0.02,
+            ),
+            child: FutureBuilder(
+              future: Get.find<PenddingAppointmentController>().getNextAppointmentsNurseVersion(), 
+              builder: (context,snapshot){
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
+                } else if (snapshot.hasError) {
+                  return Text('Error: ${snapshot.error}');
+                }
+                else if(snapshot.data!.docs.isEmpty){
+                  return Center(child: Padding(
+                    padding: const EdgeInsets.only(top:30.0),
+                    child: Text("68".tr),
+                  ),);
+                }
+                DocumentSnapshot appointmentDocumentSnapshot=snapshot.data!.docs.first;
+                
+                return StreamBuilder(
+                  stream: Get.find<PenddingAppointmentController>().findPatientByAppoitment(appointmentDocumentSnapshot.id,),
+                  builder: (context,snapshot){
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const SizedBox() ;
+                    } else if (snapshot.hasError) {
+                      return Text('Error: ${snapshot.error}');
+                    }
+                    DocumentSnapshot<Object?>? patientDocumentSnapshot = snapshot.data ;
+                    Patient? patient =Patient.fromJson(patientDocumentSnapshot!.data() as Map<String, dynamic>) ;
+                    return PatientAppointement.doctor(
+                      documentId: appointmentDocumentSnapshot.id, 
+                      appointment: Appointment.fromJson(appointmentDocumentSnapshot.data() as Map<String,dynamic>), 
+                      patient: patient, 
+                      patientId: patientDocumentSnapshot.id,
+                    );
+                  }
+                );
+              }
             ),
           ),
           SizedBox(height: MediaQuery.of(context).size.height * .04),

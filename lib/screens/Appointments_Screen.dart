@@ -87,7 +87,7 @@ class AppointmentsScreen extends GetView {
             child: Title(
               color: Theme.of(context).colorScheme.onBackground,
               child: Text(
-                ((Get.find<SessionVariablesController>().isPatient()))
+                ((Get.find<SessionVariablesController>().isPatient())||(Get.find<SessionVariablesController>().isNurse()))
                 ?'41'.tr
                 :"69".tr,
                 style: const TextStyle(
@@ -110,7 +110,58 @@ class AppointmentsScreen extends GetView {
                   decoration: const BoxDecoration(
                     color: Colors.transparent,
                   ),
-                  child:StreamBuilder(
+                  child:(Get.find<SessionVariablesController>().isNurse())
+                  ? FutureBuilder(
+                    future: controller.getUpcommingAppointmentsNurseVersion(), 
+                    builder: (context,snapshot){
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
+                      } else if (snapshot.hasError) {
+                        return Text('Error: ${snapshot.error}');
+                      }
+                      else if(snapshot.data!.docs.isEmpty){
+                        return Center(child: Padding(
+                          padding: const EdgeInsets.only(top:30.0),
+                          child: Text("68".tr),
+                        ),);
+                      }
+                      List<QueryDocumentSnapshot> appointments=snapshot.data!.docs;
+                      
+                      return ListView.builder(
+                        itemCount: appointments.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return StreamBuilder(
+                            stream: Get.find<PenddingAppointmentController>().findPatientByAppoitment(appointments[index].id,),
+                            builder: (context,snapshot){
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return const SizedBox() ;
+                              } else if (snapshot.hasError) {
+                                return Text('Error: ${snapshot.error}');
+                              }
+                              DocumentSnapshot<Object?>? patientDocumentSnapshot = snapshot.data ;
+                              Patient? patient =Patient.fromJson(patientDocumentSnapshot!.data() as Map<String, dynamic>) ;
+                              return Padding(
+                                 padding: EdgeInsets.only(
+                                  top: 10,
+                                  left: 5,
+                                  right: 5,
+                                  bottom: (appointments.length-1==index)
+                                      ? 10
+                                      : 0),
+                                child: PatientAppointement.doctor(
+                                  documentId: appointments[index].id, 
+                                  appointment: Appointment.fromJson(appointments[index].data() as Map<String,dynamic>), 
+                                  patient: patient, 
+                                  patientId: patientDocumentSnapshot.id,
+                                ),
+                              );
+                            }
+                          );
+                        }, 
+                      );
+                    }
+                  )
+                  :StreamBuilder(
                     stream:(Get.find<SessionVariablesController>().isPatient()) 
                     ?controller.getUpcomingAppointements()
                     :controller.getTodaysAppointementsDoctorVersion(), 
