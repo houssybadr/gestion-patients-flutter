@@ -48,6 +48,7 @@ class AddReportScreen extends GetView {
                           prescribedTreatment: _prescribedTreatment.text,
                           context: context
                         );
+                         Get.toNamed("/addApointementScreen?patientId=${Get.parameters['patientId']!}");
                       }
                      
                       

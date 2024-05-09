@@ -165,7 +165,7 @@ class PatientAppointement extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if(Get.find<SessionVariablesController>().isDoctor())
+                  if(Get.find<SessionVariablesController>().isDoctor() || Get.find<SessionVariablesController>().isNurse())
                   PopupMenuItem(
                       value: "ajouterRapport",
                       child: Row(
