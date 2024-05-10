@@ -9,15 +9,15 @@ class BottomNavBarController extends GetxController {
   final List<IconData> icons = [
     Icons.home_filled,
     Icons.add_box_rounded,
-    Icons.history_rounded,
-    Icons.notifications,
+    // Icons.history_rounded,
+    // Icons.notifications,
   ];
 
   late List<String> labels = [
     '26',
     '27',
-    '28',
-    '29',
+    // '28',
+    // '29',
   ];
 
   late PageController pageController;
@@ -28,8 +28,8 @@ class BottomNavBarController extends GetxController {
   final List<Widget> pages = const [
     HomeScreen(),
     AppointmentsScreen(),
-    HistoryScreen(),
-    NotificationsScreen(),
+    // HistoryScreen(),
+    // NotificationsScreen(),
   ];
 
   @override
