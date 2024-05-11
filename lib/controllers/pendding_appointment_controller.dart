@@ -86,6 +86,25 @@ Future<QuerySnapshot> getUpcommingAppointmentsNurseVersion(){
     }
     
   }
+
+  Future<String> findPatientIDByAppoitment(String appointmentID) async{
+    try{
+      final patientSnapshot = await _patientDao.findPatientByAppointment(appointmentID).first;
+      return patientSnapshot!.id;
+    }catch(e){
+      printError(info:e.toString());
+      return '';
+    }
+    
+  }
+
+  void updateAppoitmentnurse({required String patientId, required String documentId,required Appointment appointement}){
+    AppoitementDao appoitementDao = AppoitementDao(patientId);
+    appoitementDao.updateAppointment(
+      documentId: documentId, 
+      appointement: appointement
+    );
+  }
   
   Future<void> setStat({required String etat,required String documentId}) async{
     await _appoitementDao.setStat(etat: etat, documentId: documentId);
