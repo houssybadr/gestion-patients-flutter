@@ -5,7 +5,7 @@ class AuthentificationBindings extends Bindings {
 
   @override
   void dependencies(){
-    Get.lazyPut<CustomTextFieldController>(() => CustomTextFieldController());
+    Get.put<CustomTextFieldController>( CustomTextFieldController());
   }
   
 }

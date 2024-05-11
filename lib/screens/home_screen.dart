@@ -31,7 +31,7 @@ class HomeScreen extends GetView {
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
-            child: Title(
+            child:(!Get.find<SessionVariablesController>().isAdmin())? Title(
                 color: Theme.of(context).colorScheme.onBackground,
                 child: Row(
                   children: [
@@ -42,13 +42,13 @@ class HomeScreen extends GetView {
                           fontSize: 15, fontWeight: FontWeight.w800),
                     ),
                   ],
-                )),
+                )):null,
           ),
-          const SizedBox(
+          if(!Get.find<SessionVariablesController>().isAdmin())const SizedBox(
             height: 10,
           ),
 
-          if(!Get.find<SessionVariablesController>().isNurse())Padding(
+          if(!Get.find<SessionVariablesController>().isNurse() && !Get.find<SessionVariablesController>().isAdmin())Padding(
             padding: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.height * 0.02,
             ),
@@ -296,9 +296,61 @@ class HomeScreen extends GetView {
               }
             ),
           ),
-          const SizedBox(
+          if(!Get.find<SessionVariablesController>().isAdmin())const SizedBox(
             height: 10,
-          )
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())
+          Padding(
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
+           
+                Get.toNamed('/addStaffScreen');
+              },
+              child: Ink(
+                height: 130,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  color: Colors.deepPurple.shade100,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Add Staff".tr,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 20),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 50,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

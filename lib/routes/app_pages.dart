@@ -11,7 +11,9 @@ import 'package:gestion_patients_flutter/screens/reset_password.dart';
 import 'package:gestion_patients_flutter/screens/sign_up_screen.dart';
 import 'package:get/get.dart';
 
+import '../bindings/add_staff_bindings.dart';
 import '../screens/add_appointement_screen.dart';
+import '../screens/add_staff_screen.dart';
 
 class AppPages {
   static final routes = [
@@ -39,6 +41,13 @@ class AppPages {
       name: '/apointementsHistoryScreen',
       page: () => const AppointementsHistoryScreen(),
       binding: AppointementHistoryScreenBinding(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: 450),
+    ),
+     GetPage(
+      name: '/addStaffScreen',
+      page: () =>  AddStaffScreen(),
+      binding: AddStaffBinding(),
       transition: Transition.downToUp,
       transitionDuration: const Duration(milliseconds: 450),
     ),
