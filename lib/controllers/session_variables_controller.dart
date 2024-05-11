@@ -16,6 +16,7 @@ class SessionVariablesController extends GetxController{
   bool isPatient() => _userType == UserFiltre.patient;
   bool isDoctor() => _userType == UserFiltre.doctor;
   bool isNurse() => _userType == UserFiltre.nurse;
+  bool isAdmin() => _userType == UserFiltre.admin;
 
   String get userFirstName => _userFirstName;
   String get userId => _userId;

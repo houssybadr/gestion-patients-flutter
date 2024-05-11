@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gestion_patients_flutter/controllers/enums/user_filtre.dart';
 import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
+import 'package:gestion_patients_flutter/dao/admin_dao.dart';
 import 'package:gestion_patients_flutter/dao/patient_dao.dart';
 import 'package:gestion_patients_flutter/models/patient.dart';
 import 'package:get/get.dart';
@@ -15,12 +16,14 @@ class AuthentificationDao {
       PatientDao patientDao =PatientDao();
       DoctorDao doctorDao =DoctorDao();
       NurseDao nurseDao =NurseDao();
+      AdminDao adminDao=AdminDao();
 
       await FirebaseAuth.instance.signInWithEmailAndPassword(email:email ,password:password );
 
       bool isPatient=await patientDao.emailExists(email: email);
       bool isDoctor=await doctorDao.emailExists(email: email);
       bool isNurse=await nurseDao.emailExists(email: email);
+      bool isAdmin=await adminDao.emailExists(email: email);
 
       if(isPatient){
         
@@ -43,6 +46,13 @@ class AuthentificationDao {
         Get.find<SessionVariablesController>().userLastName=nurse.lname;
         Get.find<SessionVariablesController>().nurse=nurse;
        
+      }
+      else if(isAdmin){
+        Get.find<SessionVariablesController>().userId=await adminDao.getAdminId(email: email);
+        print('userId: ${Get.find<SessionVariablesController>().userId}');
+        Get.find<SessionVariablesController>().userType=UserFiltre.admin;
+        Get.find<SessionVariablesController>().userFirstName=(await adminDao.getAdmin( Get.find<SessionVariablesController>().userId)).fname;
+        Get.find<SessionVariablesController>().userLastName=(await adminDao.getAdmin( Get.find<SessionVariablesController>().userId)).lname;
       }
   }
 

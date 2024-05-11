@@ -36,7 +36,7 @@ class AuthentificationController extends GetxController {
             password: password.trim()
           );
 
-          printError(info: '${Get.find<SessionVariablesController>().nurse.cin}');
+         
 
         Navigator.pop(context);
         Get.offAllNamed(
