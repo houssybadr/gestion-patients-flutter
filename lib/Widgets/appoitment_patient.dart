@@ -137,7 +137,7 @@ class PatientAppointement extends StatelessWidget {
                 ),
                 padding: EdgeInsets.zero,
                 itemBuilder: (BuildContext context) => [
-                  if(Get.find<SessionVariablesController>().isPatient())
+                  if(!Get.find<SessionVariablesController>().isDoctor())
                   PopupMenuItem(
                     value: 'Modifier',
                     child: Row(
@@ -148,7 +148,7 @@ class PatientAppointement extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if(Get.find<SessionVariablesController>().isPatient())
+                  if(!Get.find<SessionVariablesController>().isDoctor())
                   PopupMenuItem(
                     value: "Annuler",
                     child: Row(
@@ -176,13 +176,23 @@ class PatientAppointement extends StatelessWidget {
                         ],
                       ))
                 ],
-                onSelected: (String value) {
+                onSelected: (String value) async {
                   switch (value) {
                     case 'Annuler':
-                        Get.find<PenddingAppointmentController>().updateAppoitment(
-                          documentId: documentId, 
-                          appointement: appointment.copyWith(state: appointmentState.cancelled), 
-                        );
+                        if(Get.find<SessionVariablesController>().isPatient()){
+                          Get.find<PenddingAppointmentController>().updateAppoitment(
+                            documentId: documentId, 
+                            appointement: appointment.copyWith(state: appointmentState.cancelled), 
+                          );
+                        }
+                        if(Get.find<SessionVariablesController>().isNurse()){
+                          final patientId = await Get.find<PenddingAppointmentController>().findPatientIDByAppoitment(documentId);
+                          Get.find<PenddingAppointmentController>().updateAppoitmentnurse(
+                            patientId: patientId,
+                            documentId: documentId, 
+                            appointement: appointment.copyWith(state: appointmentState.cancelled), 
+                          );
+                        }
                       break;
                     case 'Modifier':
                       Get.toNamed("addApointementScreen?appointmentId=$documentId");

@@ -39,19 +39,46 @@ class AddAppointementScreen extends GetView {
                 );
               }
             } else {
-              final patientID = Get.parameters['patientId'];
-              if (patientID == null) {
-                Get.find<AddAppointementController>().doctoraddappointment(
-                  context: context,
-                  email: _emailcontroller.text,
-                  date: _datecontroller.text,
-                );
+              if (Get.find<SessionVariablesController>().isDoctor()) {
+                final patientID = Get.parameters['patientId'];
+                if (patientID == null) {
+                  Get.find<AddAppointementController>().doctoraddappointment(
+                    context: context,
+                    email: _emailcontroller.text,
+                    date: _datecontroller.text,
+                  );
+                } else {
+                  Get.find<AddAppointementController>().schedualanotherappoint(
+                    context: context,
+                    patientID: patientID,
+                    date: _datecontroller.text
+                  );
+                }
               } else {
-                Get.find<AddAppointementController>().schedualanotherappoint(
-                  context: context,
-                  patientID: patientID,
-                  date: _datecontroller.text
-                );
+                final appointmnetId = Get.parameters['appointmentId'];
+                final patientID = Get.parameters['patientId'];
+                if (patientID == null) {
+                  if (appointmnetId == null) {
+                    Get.find<AddAppointementController>().nurseaddappointment(
+                      context: context,
+                      email: _emailcontroller.text,
+                      date: _datecontroller.text,
+                    );
+                  }else{
+                    Get.find<AddAppointementController>().modifyappointmentfornurse(
+                      context,
+                      _datecontroller.text,
+                      appointmnetId,
+                    );
+                  }
+                  
+                } else {
+                  Get.find<AddAppointementController>().schedualanotherappointnurse(
+                    context: context,
+                    patientID: patientID,
+                    date: _datecontroller.text
+                  );
+                }
               }
             }
           }
@@ -82,26 +109,34 @@ class AddAppointementScreen extends GetView {
     return Form(
       key: _addAppointemenFormKey,
       child: Padding(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: ListView(
           children: [
             Title(
               color: Theme.of(context).colorScheme.onBackground,
-              child: Text(
+              child: appointmnetId == null
+              ?Text(
                 '40'.tr,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                ),
+              )
+              :Text(
+                'change appointment'.tr,
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             CustomTextField.date(
               controller: _datecontroller,
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             /***************************/
-            appointmnetId == null
+            (appointmnetId == null && patientID == null) && !Get.find<SessionVariablesController>().isDoctor()
             ? GetBuilder<AddAppointementController>(
                 builder: (addappcontr) {
                   return InputDecorator(
@@ -126,9 +161,9 @@ class AddAppointementScreen extends GetView {
                   );
                 },
               )
-            : SizedBox(height: 20),
+            : const SizedBox(height: 0),
             /***************************/
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             appointmnetId == null
             ? GetBuilder<AddAppointementController>(
                 builder: (addappcontr2) {
@@ -155,13 +190,13 @@ class AddAppointementScreen extends GetView {
                   );
                 },
               )
-            : SizedBox(height: 20),
-            SizedBox(height: 20),
-            Get.find<SessionVariablesController>().isDoctor() && patientID == null
+            : const SizedBox(height: 20),
+            const SizedBox(height: 20),
+            !Get.find<SessionVariablesController>().isPatient() && patientID == null && appointmnetId == null
             ? CustomTextField.email(
                 controller: _emailcontroller,
               )
-            : SizedBox(height: 20),
+            : const SizedBox(height: 20),
           ],
         ),
       ),
@@ -201,17 +236,25 @@ class AddAppointementScreen extends GetView {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                       Center(
-                    child: Title(
-                        color: Theme.of(context).colorScheme.onBackground,
-                           child: Text(
-                             '40'.tr,
-                              style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                         ),
-                         ),
-                       ),
-                      ),
+                        child: Title(
+                            color: Theme.of(context).colorScheme.onBackground,
+                            child: appointmnetId == null
+                              ?Text(
+                                '40'.tr,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              )
+                              :Text(
+                                'change appointment'.tr,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
                         SizedBox(height: 20),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8, // Adjusted width for web
@@ -221,7 +264,7 @@ class AddAppointementScreen extends GetView {
                         ),
                         SizedBox(height: 20),
                         /***************************/
-                        appointmnetId == null
+                        (appointmnetId == null && patientID == null) && !Get.find<SessionVariablesController>().isDoctor()
                         ? GetBuilder<AddAppointementController>(
                             builder: (addappcontr) {
                               return InputDecorator(
@@ -246,7 +289,7 @@ class AddAppointementScreen extends GetView {
                               );
                             },
                           )
-                        : SizedBox(height: 20),
+                        : SizedBox(height: 0),
                         /***************************/
                         SizedBox(height: 20),
                         appointmnetId == null
@@ -277,7 +320,7 @@ class AddAppointementScreen extends GetView {
                           )
                         : SizedBox(height: 20),
                         SizedBox(height: 20),
-                        Get.find<SessionVariablesController>().isDoctor() && patientID == null
+                        !Get.find<SessionVariablesController>().isPatient() && patientID == null
                         ? SizedBox(
                             width: MediaQuery.of(context).size.width * 0.8, // Adjusted width for web
                             child: CustomTextField.email(

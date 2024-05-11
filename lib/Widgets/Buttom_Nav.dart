@@ -7,6 +7,24 @@ class ButtomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        // Check screen width
+        if (constraints.maxWidth < 600) {
+          // Mobile version
+          return BottomNavigationBarWidget();
+        } else {
+          // Web version
+          return NavigationRailWidget();
+        }
+      },
+    );
+  }
+}
+
+class BottomNavigationBarWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
     return GetBuilder<BottomNavBarController>(
       builder: (controller) {
         return Container(
@@ -36,6 +54,7 @@ class ButtomNavBar extends StatelessWidget {
                     children: [
                       Icon(
                         controller.icons[index],
+                        size: 32, // Adjust icon size
                         color: controller.selectedIndex == index
                             ? Theme.of(context).colorScheme.secondary
                             : Theme.of(context).colorScheme.onSecondary,
@@ -54,6 +73,65 @@ class ButtomNavBar extends StatelessWidget {
                 ),
               );
             }),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class NavigationRailWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<BottomNavBarController>(
+      builder: (controller) {
+        // Define the items for the NavigationRail
+        final List<Widget> railDestinations = List.generate(
+          controller.icons.length,
+          (index) {
+            return Container(
+              padding: EdgeInsets.symmetric(vertical: 16), // Add space between icons
+              child: InkWell(
+                onTap: () {
+                  controller.updateIndex(index);
+                  controller.navigateToPage(index);
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: Row(
+                  children: [
+                    Icon(
+                      controller.icons[index],
+                      size: 32, // Adjust icon size
+                      color: controller.selectedIndex == index
+                          ? Theme.of(context).colorScheme.secondary
+                          : Theme.of(context).colorScheme.onSecondary,
+                    ),
+                    SizedBox(width: 16), // Add space between icon and label
+                    Text(
+                      controller.labels[index].tr,
+                      style: TextStyle(
+                        color: controller.selectedIndex == index
+                            ? Theme.of(context).colorScheme.secondary
+                            : Theme.of(context).colorScheme.onSecondary,
+                        fontSize: 16.0, // Increase font size for better visibility
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+
+        return Scaffold(
+          body: Center(
+            child: Container(
+              width: 190, // Adjust the width of the NavigationRail
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: railDestinations,
+              ),
+            ),
           ),
         );
       },
