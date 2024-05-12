@@ -29,10 +29,24 @@ class CalendarHome extends StatelessWidget {
     "Sun".tr,
   ];
 
-  CalendarHome({super.key});
+  CalendarHome({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 600) {
+          // Mobile layout
+          return buildMobileLayout(context);
+        } else {
+          // Web layout
+          return buildWebcelender(context);
+        }
+      },
+    );
+  }
+
+  Widget buildMobileLayout(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -98,5 +112,74 @@ class CalendarHome extends StatelessWidget {
         )
       ],
     );
+  }
+
+ Widget buildWebcelender(BuildContext context) {
+  return Container(
+    padding: EdgeInsets.all(10.0),
+    decoration: BoxDecoration(
+      border: Border.all(color: Colors.grey), // Adding border
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            const Icon(
+              Icons.calendar_month_outlined,
+            ),
+            const SizedBox(width: 5),
+            Text(
+              "${_date.day} ${months[_date.month - 1]} ${_date.year}",
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+        SizedBox(height: 10),
+        GridView.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 7, // 7 days for each row
+            crossAxisSpacing: 4.0,
+            mainAxisSpacing: 4.0,
+          ),
+          itemCount: daysInMonth(_date.month, _date.year),
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            DateTime currentDate = DateTime(_date.year, _date.month, index + 1);
+            bool isCurrentDate = currentDate.day == _date.day;
+            return Container(
+              decoration: BoxDecoration(
+                color: isCurrentDate ? Colors.deepPurple.shade100 : null,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    days[currentDate.weekday - 1],
+                    style: isCurrentDate ? TextStyle(color: Colors.black54) : null,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "${currentDate.day}",
+                    style: isCurrentDate ? TextStyle(color: Colors.black54) : null,
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ],
+    ),
+  );
+}
+
+
+  int daysInMonth(int month, int year) {
+    return DateTime(year, month + 1, 0).day;
   }
 }
