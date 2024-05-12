@@ -35,19 +35,13 @@ class AddAppointementController extends GetxController {
 
   //****************date inputs**********************************//
   //if you have some date that you want to obscure
-  //the list below is a example
-  List<DateTime> datestogrey = [
-    DateTime(2024, 4, 7),
-    DateTime(2024, 4, 8),
-    DateTime(2024, 4, 9),
-  ];
 
   bool decideWhichDayToEnable(DateTime day) {
     //this test if the date is in the list it must be greyed with false statement else making it clickabel
-    if (datestogrey.contains(day)) {
-      return false;
+    if (day.isAfter(DateTime.now())) {
+      return true;
     }
-    return true;
+    return false;
   }
 
   //date choosing pop up
@@ -56,7 +50,7 @@ class AddAppointementController extends GetxController {
     //picking date
     DateTime? pickeddate = await showDatePicker(
         context: context,
-        firstDate: DateTime(DateTime.now().year - 50),
+        firstDate: DateTime(DateTime.now().year,DateTime.now().month),
         lastDate: DateTime(DateTime.now().year + 50),
         initialEntryMode: DatePickerEntryMode.calendarOnly,
         selectableDayPredicate: decideWhichDayToEnable);
@@ -433,7 +427,7 @@ class AddAppointementController extends GetxController {
       
       AppoitementDao appoitementdao = AppoitementDao(patientid);
 
-      String thechosendoctorid = await doctordao.getRandomDoctorByDep(Get.find<SessionVariablesController>().nurse.department.dlabel);
+      String thechosendoctorid = await doctordao.getRandomDoctorByDep(selecteddepartment);
 
       Filtre filtreaftreparse = Filtre.consultation;
 

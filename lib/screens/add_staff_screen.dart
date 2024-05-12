@@ -7,9 +7,22 @@ final _addStaffFormKey = GlobalKey<FormState>();
 
 // ignore: must_be_immutable
 class AddStaffScreen extends GetView {
-  final TextEditingController textEditingController=TextEditingController();
+  late TextEditingController _firstName;
+  late TextEditingController _lastName;
+  late TextEditingController _id;
+  late TextEditingController _email;
+  late TextEditingController _phoneNumber;
+  late TextEditingController _password;
 
-   AddStaffScreen({super.key});
+
+   AddStaffScreen({super.key}){
+    _firstName = TextEditingController();
+    _lastName = TextEditingController();
+    _id = TextEditingController();
+    _email = TextEditingController();
+    _phoneNumber = TextEditingController();
+    _password = TextEditingController();
+   }
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +32,15 @@ class AddStaffScreen extends GetView {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (_addStaffFormKey .currentState!.validate()) {
-            Get.back();
+            Get.find<AddStaffController>().addemployee(
+              context: context, 
+              firstName: _firstName.text, 
+              lastName: _lastName.text, 
+              id: _id.text, 
+              email: _email.text, 
+              password: _password.text, 
+              phoneNumber: _phoneNumber.text
+            );
           }
         },
         backgroundColor: Theme.of(context).colorScheme.secondary,
@@ -32,17 +53,17 @@ class AddStaffScreen extends GetView {
         builder: (BuildContext context, BoxConstraints constraints) {
           if (constraints.maxWidth > 600) {
             // Render web version
-            return _buildWebAddAppointment(context);
+            return _buildWebAddStaff(context);
           } else {
             // Render mobile version
-            return _buildMobileaddapoinmnet(context);
+            return _buildMobileaddStaff(context);
           }
         },
       ),
     );
   }
 
-  Widget _buildMobileaddapoinmnet(BuildContext context) {
+  Widget _buildMobileaddStaff(BuildContext context) {
     return Form(
       key: _addStaffFormKey,
       child: Padding(
@@ -61,51 +82,57 @@ class AddStaffScreen extends GetView {
             ),
             const SizedBox(height: 20),
             CustomTextField.prenom(
-              controller: textEditingController,
+              controller: _firstName,
             ),
             const SizedBox(height: 20),
             CustomTextField.nom(
-              controller: textEditingController,
+              controller: _lastName,
             ),
             const SizedBox(height: 20),
             CustomTextField.cin(
-              controller: textEditingController,
+              controller: _id,
             ),
             const SizedBox(height: 20),
             CustomTextField.email(
-              controller: textEditingController,
+              controller: _email,
             ),
             const SizedBox(height: 20),
-            /*CustomTextField.password(
-              controller: textEditingController,
-            ),*/
+            CustomTextField.password(
+              controller: _password,
+            ),
             const SizedBox(height: 20),
             CustomTextField.phone(
-              controller: textEditingController,
+              controller: _phoneNumber,
             ),
             const SizedBox(height: 20),
             /***************************/
-            /*GetBuilder<AddStaffController>(
+            GetBuilder<AddStaffController>(
               builder: (addappcontr) {
-                return InputDecorator(
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton(
-                      hint:  Text("Please choose a department".tr), // translation
-                      value: addappcontr.selecteddepartment,
-                      items: addappcontr.departmets.map((dep) {
-                        return DropdownMenuItem(
-                          value: dep,
-                          child: Text(dep),
-                        );
-                      }).toList(),
-                      onChanged: (newvalue) {
-                        addappcontr.changetheselected(newvalue);
-                      },
+                return Row(
+                  children: [
+                    Expanded(
+                      child: InputDecorator(
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton(
+                            hint:  Text("Please choose a department".tr), // translation
+                            value: addappcontr.selecteddepartment,
+                            items: addappcontr.departmets.map((dep) {
+                              return DropdownMenuItem(
+                                value: dep,
+                                child: Text(dep),
+                              );
+                            }).toList(),
+                            onChanged: (newvalue) {
+                              addappcontr.changetheselected(newvalue);
+                            },
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 );
               },
             ),
@@ -114,33 +141,39 @@ class AddStaffScreen extends GetView {
               builder: (controller) {
                 return Row(
                   children: [
-                    RadioListTile(
-                      value: false,
-                      title: const Text("doctor"), //translate
-                      groupValue: controller.isDoctorSelected,
-                      onChanged: (value) {
-                        controller.selectDoctor();
-                      },
+                    Expanded(
+                      child: RadioListTile(
+                        value: true,
+                        contentPadding: const EdgeInsets.all(0.0),
+                        title: const Text("doctor"), //translate
+                        groupValue: controller.isDoctorSelected,
+                        onChanged: (value) {
+                          controller.selectDoctor();
+                        },
+                      ),
                     ),
-                    RadioListTile(
-                      title: const Text("nurse"),
-                      value: true,
-                      groupValue: controller.isNurseSelected,
-                      onChanged: (value) {
-                        controller.selectNurse();
-                      },
+                    Expanded(
+                      child: RadioListTile(
+                        contentPadding: const EdgeInsets.all(0.0),
+                        title: const Text("nurse"),
+                        value: true,
+                        groupValue: controller.isNurseSelected,
+                        onChanged: (value) {
+                          controller.selectNurse();
+                        },
+                      ),
                     )
                   ],
                 );
               }
-            ),*/
+            ),
           ],
         ),
       ),
     );
   }
 
-   Widget _buildWebAddAppointment(BuildContext context) {
+   Widget _buildWebAddStaff(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: MediaQuery.of(context).size.width * 0.1,
@@ -154,19 +187,19 @@ class AddStaffScreen extends GetView {
               alignment: Alignment.centerLeft,
               child: Image(
                 height: MediaQuery.of(context).size.height * 0.6,
-                image:  AssetImage('images/appionment.png'),
+                image:  const AssetImage('images/appionment.png'),
               ),
             ),
           ),
-          SizedBox(width: 35),
+          const SizedBox(width: 35),
           Expanded(
             child: SingleChildScrollView(
               child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 600), // Limit width for web
+                constraints: const BoxConstraints(maxWidth: 600), // Limit width for web
                 child: Form(
                   key: _addStaffFormKey,
                   child: Padding(
-                    padding: EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -186,42 +219,42 @@ class AddStaffScreen extends GetView {
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8,
                           child: CustomTextField.prenom(
-                            controller: controller,
+                            controller: _firstName,
                           ),
                         ),
                         const SizedBox(height: 20),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8,
                           child: CustomTextField.nom(
-                            controller: controller,
+                            controller: _lastName,
                           ),
                         ),
                         const SizedBox(height: 20),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8,
                           child: CustomTextField.cin(
-                            controller: controller,
+                            controller: _id,
                           ),
                         ),
                         const SizedBox(height: 20),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8,
                           child: CustomTextField.email(
-                            controller: controller,
+                            controller: _email,
                           ),
                         ),
                         const SizedBox(height: 20),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8,
                           child: CustomTextField.password(
-                            controller: controller,
+                            controller: _password,
                           ),
                         ),
                         const SizedBox(height: 20),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.8,
                           child: CustomTextField.phone(
-                            controller: controller,
+                            controller: _phoneNumber,
                           ),
                         ),
                         const SizedBox(height: 20),
@@ -256,21 +289,25 @@ class AddStaffScreen extends GetView {
                           builder: (controller) {
                             return Row(
                               children: [
-                                RadioListTile(
-                                  value: false,
-                                  title: const Text("doctor"), //translate
-                                  groupValue: controller.isDoctorSelected,
-                                  onChanged: (value) {
-                                    controller.selectDoctor();
-                                  },
+                                Expanded(
+                                  child: RadioListTile(
+                                    value: true,
+                                    title: const Text("doctor"), //translate
+                                    groupValue: controller.isDoctorSelected,
+                                    onChanged: (value) {
+                                      controller.selectDoctor();
+                                    },
+                                  ),
                                 ),
-                                RadioListTile(
-                                  title: const Text("nurse"),
-                                  value: true,
-                                  groupValue: controller.isNurseSelected,
-                                  onChanged: (value) {
-                                    controller.selectNurse();
-                                  },
+                                Expanded(
+                                  child: RadioListTile(
+                                    title: const Text("nurse"),
+                                    value: true,
+                                    groupValue: controller.isNurseSelected,
+                                    onChanged: (value) {
+                                      controller.selectNurse();
+                                    },
+                                  ),
                                 )
                               ],
                             );

@@ -60,7 +60,8 @@ class AddReportScreen extends GetView {
                           testsConducted: _testsConducted.text, 
                           diagnosis: _diagnosis.text, 
                           prescribedTreatment: _prescribedTreatment.text,
-                          context: context
+                          context: context,
+                          gotonamed: true
                         );
                         // Get.toNamed("/addApointementScreen?patientId=${Get.parameters['patientId']!}");
                       }
@@ -98,7 +99,8 @@ class AddReportScreen extends GetView {
                             testsConducted: _testsConducted.text, 
                             diagnosis: _diagnosis.text, 
                             prescribedTreatment: _prescribedTreatment.text,
-                            context: context
+                            context: context,
+                            gotonamed: false
                           );
                         }
                        
@@ -532,8 +534,8 @@ class AddReportScreen extends GetView {
               diagnosis: _diagnosis.text,
               prescribedTreatment: _prescribedTreatment.text,
               context: context,
+              gotonamed: true
             );
-            Get.toNamed("/addApointementScreen?patientId=${Get.parameters['patientId']!}");
           }
         },
         style: ElevatedButton.styleFrom(
@@ -564,6 +566,7 @@ class AddReportScreen extends GetView {
               diagnosis: _diagnosis.text,
               prescribedTreatment: _prescribedTreatment.text,
               context: context,
+              gotonamed: false
             );
           }
         },

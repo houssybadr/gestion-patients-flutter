@@ -23,6 +23,10 @@ class NurseDao {
     return snapshot.data() as Nurse;
   }
 
+  Future<void> addnurse({required Nurse nurse}) async{
+    await _nurses.add(nurse);
+  }
+
   Future<bool> emailExists({required String email}) async{
     QuerySnapshot nurseSnapshot=await _nurses.where('email',isEqualTo: email).get(const GetOptions(source: Source.server));
     if(nurseSnapshot.docs.isNotEmpty){
@@ -34,5 +38,22 @@ class NurseDao {
   Future<String> getNurseId({required String email}) async{
     QuerySnapshot nurseSnapshot=await _nurses.where('email',isEqualTo: email).get(const GetOptions(source: Source.server));
     return nurseSnapshot.docs.first.id;
+  }
+
+  Stream<QuerySnapshot> getAllNursessStream() {
+  
+    CollectionReference nursesCollection =
+        FirebaseFirestore.instance.collection(CollectionNames.NURSE_COLLECTION_NAME);
+
+    return nursesCollection.snapshots();
+  }
+
+  Future<void> deleteNurse(String nurseId) async{
+    final CollectionReference nursesCollection = FirebaseFirestore.instance.collection(CollectionNames.NURSE_COLLECTION_NAME);
+    try {
+      await nursesCollection.doc(nurseId).delete();
+    } catch (e) {
+      throw Exception('Failed to delete nurse: $e');
+    }
   }
 }

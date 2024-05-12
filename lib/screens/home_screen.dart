@@ -329,7 +329,7 @@ class HomeScreen extends GetView {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      "Add Staff".tr,
+                      "Add Staff".tr,  //translation
                       style: TextStyle(
                           color: Theme.of(context).colorScheme.secondary,
                           fontWeight: FontWeight.w700,
@@ -350,6 +350,174 @@ class HomeScreen extends GetView {
                 ),
               ),
             ),
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())const SizedBox(
+            height: 10,
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())
+          Padding(
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
+           
+                Get.toNamed('/deleteScreen?kind=nurses');
+              },
+              child: Ink(
+                height: 130,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  color: Colors.deepPurple.shade100,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      "delete nurse".tr,  //translation
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 20),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 50,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())const SizedBox(
+            height: 10,
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())
+          Padding(
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
+           
+                Get.toNamed('/deleteScreen?kind=doctors');
+              },
+              child: Ink(
+                height: 130,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  color: Colors.deepPurple.shade100,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      "delete doctor".tr,  //translation
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 20),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 50,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())const SizedBox(
+            height: 10,
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())
+          Padding(
+            padding: EdgeInsets.only(
+                left: MediaQuery.of(context).size.height * 0.02,
+                right: MediaQuery.of(context).size.height * 0.02,
+                ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
+           
+                Get.toNamed('/deleteScreen?kind=patients');
+              },
+              child: Ink(
+                height: 130,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  color: Colors.deepPurple.shade100,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      "delete patient".tr,  //translation
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 20),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 50,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if(Get.find<SessionVariablesController>().isAdmin())const SizedBox(
+            height: 10,
           ),
         ],
       ),

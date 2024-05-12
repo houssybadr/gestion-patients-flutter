@@ -26,7 +26,7 @@ class MainScreen extends GetView {
         image: "images/badr.jpg", 
         name: "${Get.find<SessionVariablesController>().userFirstName} ${Get.find<SessionVariablesController>().userLastName}"
       ),
-      bottomNavigationBar: const ButtomNavBar(),
+      bottomNavigationBar: !Get.find<SessionVariablesController>().isAdmin()?const ButtomNavBar():null,
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,

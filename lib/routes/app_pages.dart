@@ -2,9 +2,11 @@ import 'package:gestion_patients_flutter/bindings/add_appointement_binding.dart'
 import 'package:gestion_patients_flutter/bindings/add_report_screen_bindings.dart';
 import 'package:gestion_patients_flutter/bindings/appoitement_history_screen_binding.dart';
 import 'package:gestion_patients_flutter/bindings/auhtentification_screens_bindings.dart';
+import 'package:gestion_patients_flutter/bindings/delete_binding.dart';
 import 'package:gestion_patients_flutter/bindings/main_screen_bindings.dart';
 import 'package:gestion_patients_flutter/screens/add_report_screen.dart';
 import 'package:gestion_patients_flutter/screens/appointement_history_screen.dart';
+import 'package:gestion_patients_flutter/screens/delete_screen.dart';
 import 'package:gestion_patients_flutter/screens/login_screen.dart';
 import 'package:gestion_patients_flutter/screens/page_views_screen.dart';
 import 'package:gestion_patients_flutter/screens/reset_password.dart';
@@ -48,6 +50,13 @@ class AppPages {
       name: '/addStaffScreen',
       page: () =>  AddStaffScreen(),
       binding: AddStaffBinding(),
+      transition: Transition.downToUp,
+      transitionDuration: const Duration(milliseconds: 450),
+    ),
+    GetPage(
+      name: '/deleteScreen',
+      page: () => DeleteScreen(),
+      binding: DeleteBinding(),
       transition: Transition.downToUp,
       transitionDuration: const Duration(milliseconds: 450),
     ),

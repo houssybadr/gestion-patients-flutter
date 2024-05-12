@@ -27,7 +27,8 @@ class AddReportScreenControler extends GetxController {
       required String prescribedTreatment,
       required String patientId,
       required String appointementId,
-      required BuildContext context
+      required BuildContext context,
+      required bool gotonamed
     }) async{
     try{
       _reportDao=ReportDao(
@@ -68,7 +69,9 @@ class AddReportScreenControler extends GetxController {
           onTap: () {
             Navigator.pop(context);
             Navigator.pop(context);
-            Get.toNamed("/addApointementScreen?patientId=$patientId");
+            if (gotonamed) {
+              Get.toNamed("/addApointementScreen?patientId=$patientId");
+            }
           });
       
      

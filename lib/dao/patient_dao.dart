@@ -68,6 +68,59 @@ class PatientDao {
       });
 }
 
+Stream<QuerySnapshot> getAllPatientsStream() {
+  
+  CollectionReference patientsCollection =
+      FirebaseFirestore.instance.collection(CollectionNames.PATIENT_COLLECTION_NAME);
+
+  return patientsCollection.snapshots();
+}
+
+
+Future<void> deletePatient(String patientId) async {
+  try {
+    // Retrieve the patient document
+    DocumentSnapshot patientSnapshot = await FirebaseFirestore.instance
+        .collection(CollectionNames.PATIENT_COLLECTION_NAME)
+        .doc(patientId)
+        .get();
+
+    // Check if patient document exists
+    if (patientSnapshot.exists) {
+      // Get the appointments subcollection from the patient document
+      QuerySnapshot appointmentsSnapshot = await patientSnapshot.reference
+          .collection(CollectionNames.APPOINTEMENT_COLLECTION_NAME)
+          .get();
+
+      // Loop through each appointment document
+      for (QueryDocumentSnapshot appointmentDoc in appointmentsSnapshot.docs) {
+        // Check if the appointment document exists
+        if (appointmentDoc.exists) {
+          // Get the reference to the report collection within the appointment
+          CollectionReference reportCollectionRef =
+              appointmentDoc.reference.collection(CollectionNames.REPORT_COLLECTION_NAME);
+          // Query the report collection for the appointment
+          QuerySnapshot reportSnapshot = await reportCollectionRef.get();
+
+          // Check if any report document exists for the appointment
+          if (reportSnapshot.docs.isNotEmpty) {
+            // Loop through each report document and print its data
+            for (QueryDocumentSnapshot reportDoc in reportSnapshot.docs) {
+              await reportDoc.reference.delete();
+            }
+          }
+          await appointmentDoc.reference.delete();
+        }
+      }
+      await patientSnapshot.reference.delete();
+    }
+  } catch (e) {
+    // Handle any errors
+    print('Error getting reports for appointments: $e');
+  }
+}
+
+
 
 }
 
