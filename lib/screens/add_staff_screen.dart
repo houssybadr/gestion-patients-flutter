@@ -187,7 +187,7 @@ class AddStaffScreen extends GetView {
               alignment: Alignment.centerLeft,
               child: Image(
                 height: MediaQuery.of(context).size.height * 0.6,
-                image:  const AssetImage('images/appionment.png'),
+                image:  const AssetImage('images/addemploye.png'),
               ),
             ),
           ),
