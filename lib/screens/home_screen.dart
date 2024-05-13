@@ -408,7 +408,7 @@ class HomeScreen extends GetView {
                       height: 10,
                     ),
                     Icon(
-                      Icons.add_circle_outline_rounded,
+                        Icons.delete_outline_rounded,
                       size: 50,
                       color: Theme.of(context).colorScheme.secondary,
                     ),
@@ -463,7 +463,7 @@ class HomeScreen extends GetView {
                       height: 10,
                     ),
                     Icon(
-                      Icons.add_circle_outline_rounded,
+                        Icons.delete_outline_rounded,
                       size: 50,
                       color: Theme.of(context).colorScheme.secondary,
                     ),
@@ -518,7 +518,7 @@ class HomeScreen extends GetView {
                       height: 10,
                     ),
                     Icon(
-                      Icons.add_circle_outline_rounded,
+                        Icons.delete_outline_rounded,
                       size: 50,
                       color: Theme.of(context).colorScheme.secondary,
                     ),
