@@ -73,7 +73,7 @@ class MainScreen extends GetView {
               : NavigationRailWidget(),
           ),
           Expanded(
-            flex: isAdmin ? 6 : 5, // Assign flex to give page view desired space
+            flex: isAdmin ? 5 : 5, // Assign flex to give page view desired space
             child: PageView(
               controller: Get.find<BottomNavBarController>().pageController,
               onPageChanged: Get.find<BottomNavBarController>().onPageChanged,
