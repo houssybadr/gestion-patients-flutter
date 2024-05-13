@@ -7,14 +7,27 @@ import 'package:gestion_patients_flutter/models/appointment.dart';
 import 'package:gestion_patients_flutter/models/report.dart';
 
 class PdfGenerator {
-  static Future<String> generateReportPdf({
-  required Appointment appointment,
-  required Report report,
-  required String doctorName,
-}) async {
-  final reportPdf = pdf.Document();
 
- reportPdf.addPage(
+
+  Future<String> generateReportPdf({
+    required Appointment appointment,
+    required Report report,
+    required String doctorName,
+  }) async {
+    
+  
+      final directory = await getExternalStorageDirectory();
+      final path = '${directory?.path}/rapport_medicale${DateTime.now().millisecondsSinceEpoch}.pdf';
+      final file = File(path);
+      await file.writeAsBytes(await pdfToBytes(appointment: appointment, report: report, doctorName: doctorName));
+      return path;
+  
+  }
+
+  Future<List<int>> pdfToBytes({ required Appointment appointment,required Report report,required String doctorName,}) async{
+    final reportPdf = pdf.Document();
+
+    reportPdf.addPage(
       pdf.Page(
         build: (pdf.Context context) {
           return pdf.Column(
@@ -27,7 +40,7 @@ class PdfGenerator {
                     'Clinique akdital',
                     style: pdf.TextStyle(fontSize: 22, fontWeight: pdf.FontWeight.bold),
                   ),
-                 
+                
                 ],
               ),
               pdf.SizedBox(height: 20),
@@ -48,7 +61,6 @@ class PdfGenerator {
                   ),
                   pdf.Row(
                     crossAxisAlignment: pdf.CrossAxisAlignment.start,
-
                     children: [
                       pdf.Text('Date du rendez-vous:', style: pdf.TextStyle(fontSize: 14, fontWeight: pdf.FontWeight.bold)),
                       pdf.SizedBox(width: 10),
@@ -58,7 +70,6 @@ class PdfGenerator {
                   pdf.SizedBox(width: 20),
                   pdf.Column(
                     crossAxisAlignment: pdf.CrossAxisAlignment.start,
-
                     children: [
                       pdf.Text('Motif du rendez-vous:', style: pdf.TextStyle(fontSize: 14, fontWeight: pdf.FontWeight.bold)),
                       pdf.SizedBox(width: 10),
@@ -67,7 +78,6 @@ class PdfGenerator {
                   ),
                   pdf.Column(
                     crossAxisAlignment: pdf.CrossAxisAlignment.start,
-
                     children: [
                       pdf.Text('Diagnostic:', style: pdf.TextStyle(fontSize: 14, fontWeight: pdf.FontWeight.bold)),
                       pdf.SizedBox(width: 10),
@@ -76,7 +86,6 @@ class PdfGenerator {
                   ),
                   pdf.Column(
                     crossAxisAlignment: pdf.CrossAxisAlignment.start,
-
                     children: [
                       pdf.Text('Examens:', style: pdf.TextStyle(fontSize: 14, fontWeight: pdf.FontWeight.bold)),
                       pdf.SizedBox(width: 10),
@@ -98,18 +107,8 @@ class PdfGenerator {
         },
       ),
     );
- if (!kIsWeb) {
-    final directory = await getExternalStorageDirectory();
-    final path = '${directory?.path}/rapport_medicale${DateTime.now().millisecondsSinceEpoch}.pdf';
-    final file = File(path);
-    await file.writeAsBytes(await reportPdf.save());
-    return path;
+    return await reportPdf.save();
   }
-  final directory = await getTemporaryDirectory(); 
-  final path = '${directory.path}/rapport_medicale_${DateTime.now().millisecondsSinceEpoch}.pdf';
-  final file = File(path);
-  await file.writeAsBytes(await reportPdf.save());
-  return file.path.split('/').last; 
-}
 
+  
 }

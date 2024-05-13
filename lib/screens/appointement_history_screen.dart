@@ -11,7 +11,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:gestion_patients_flutter/controllers/add_report_screen_controller.dart';
 import 'package:gestion_patients_flutter/controllers/pendding_appointment_controller.dart';
-
+import 'package:universal_html/html.dart' show AnchorElement;
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:open_file/open_file.dart';
 
@@ -158,20 +160,28 @@ class AppointementsHistoryScreen extends GetView {
                                       barrierDismissible: false,
                                     );
 
-                                    
+                                    PdfGenerator pdfGenerator=PdfGenerator();
                                     Report report = (await Get.find<AddReportScreenControler>().getReport(appointments[index].id))!;
                                     if (Get.parameters['historyType'] == 'attended') {
-                                      String filePath = await PdfGenerator.generateReportPdf(
-                                        appointment: appointment,
-                                        report: report,
-                                        doctorName: '${doctor.fname} ${doctor.lname}',
-                                      );
-                                      // Open the PDF file
-                                      if (kIsWeb && !Platform.isAndroid && !Platform.isIOS) {
+                                      
+                                       
+                                      if (kIsWeb) {
                                         
-                                        //html.window.open(filePath, '_blank');
+                                        List<int> bytes= await pdfGenerator.pdfToBytes(
+                                          appointment: appointment,
+                                          report: report,
+                                          doctorName: '${doctor.fname} ${doctor.lname}',
+                                        );
+                                        AnchorElement(
+                                        href:
+                                            'data:application/octet-stream;charset=utf-16le;base64,${base64.encode(bytes)}'
+                                        )..setAttribute('download', 'rapport.pdf')..click();
                                       } else {
-                                        
+                                        String filePath = await pdfGenerator.generateReportPdf(
+                                          appointment: appointment,
+                                          report: report,
+                                          doctorName: '${doctor.fname} ${doctor.lname}',
+                                        );
                                         OpenFile.open(filePath);
                                       }
                                   }
@@ -325,22 +335,34 @@ class AppointementsHistoryScreen extends GetView {
                                     );
 
                                     
+                                    PdfGenerator pdfGenerator=PdfGenerator();
                                     Report report = (await Get.find<AddReportScreenControler>().getReport(appointments[index].id))!;
-                                    if (Get.parameters['historyType'] == 'attended') {
-                                      String filePath = await PdfGenerator.generateReportPdf(
-                                        appointment: appointment,
-                                        report: report,
-                                        doctorName: '${doctor.fname} ${doctor.lname}',
-                                      );
-                                      // Open the PDF file
-                                      if (kIsWeb && !Platform.isAndroid && !Platform.isIOS) {
+                                    
+                                       
+                                      if (kIsWeb) {
                                         
-                                        //html.window.open(filePath, '_blank');
+                                        List<int> bytes= await pdfGenerator.pdfToBytes(
+                                          appointment: appointment,
+                                          report: report,
+                                          doctorName: '${doctor.fname} ${doctor.lname}',
+                                        );
+                                        AnchorElement(
+                                        href:
+                                            'data:application/octet-stream;charset=utf-16le;base64,${base64.encode(bytes)}'
+                                        )
+                                        ..setAttribute('download', 'rapport.pdf')
+                                        ..click();
                                       } else {
-                                        
+                                        if (Get.parameters['historyType'] == 'attended') {
+                                          String filePath = await pdfGenerator.generateReportPdf(
+                                          appointment: appointment,
+                                          report: report,
+                                          doctorName: '${doctor.fname} ${doctor.lname}',
+                                        );
                                         OpenFile.open(filePath);
                                       }
                                   }
+
 
                                   // Close the dialog
                                   Navigator.pop(context);
