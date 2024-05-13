@@ -4,9 +4,7 @@ import 'package:get/get.dart';
 import 'package:gestion_patients_flutter/controllers/buttomNav_Controller.dart';
 import 'package:gestion_patients_flutter/controllers/session_variables_controller.dart';
 import 'package:gestion_patients_flutter/screens/appointments_screen.dart';
-import 'package:gestion_patients_flutter/screens/history_screen.dart';
 import 'package:gestion_patients_flutter/screens/home_screen.dart';
-import 'package:gestion_patients_flutter/screens/notifications_screen.dart';
 import 'package:gestion_patients_flutter/widgets/app_bar.dart';
 import 'package:gestion_patients_flutter/widgets/side_menu.dart';
 
@@ -53,8 +51,6 @@ class MainScreen extends GetView {
           children: const [
             HomeScreen(),
             AppointmentsScreen(),
-            // HistoryScreen(),
-            // NotificationsScreen(),
           ],
         ),
       ),
@@ -62,6 +58,7 @@ class MainScreen extends GetView {
   }
 
   Widget _buildWebView(BuildContext context) {
+    bool isAdmin = Get.find<SessionVariablesController>().isAdmin();
     return Scaffold(
       appBar: CustomAppBar(
         title: Get.find<SessionVariablesController>().userFirstName,
@@ -70,12 +67,13 @@ class MainScreen extends GetView {
       body: Row(
         children: [
           Expanded(
-            flex: 1, // Assign flex to give navigation rail desired space
-            child: !Get.find<SessionVariablesController>().isAdmin() ? NavigationRailWidget() : SizedBox(width: 0,), // Provide a non-null default widget when NavigationRailWidget is null // Provide a non-null default widget when NavigationRailWidget is null
-
+         flex: isAdmin ? 0 : 1, // Assign flex only if user is not an admin
+          child: isAdmin
+              ? SizedBox.shrink() // Use a zero-sized container if user is admin
+              : NavigationRailWidget(),
           ),
           Expanded(
-            flex: 5, // Assign flex to give page view desired space
+            flex: isAdmin ? 6 : 5, // Assign flex to give page view desired space
             child: PageView(
               controller: Get.find<BottomNavBarController>().pageController,
               onPageChanged: Get.find<BottomNavBarController>().onPageChanged,
