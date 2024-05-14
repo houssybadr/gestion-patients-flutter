@@ -51,11 +51,20 @@ class AddAppointementController extends GetxController {
   //if you have some date that you want to obscure
 
   bool decideWhichDayToEnable(DateTime day) {
-    //this test if the date is in the list it must be greyed with false statement else making it clickabel
-    if (day.isAfter(DateTime.now())) {
-      return true;
+    if (day.year < DateTime.now().year) {
+      false;
+    } else {
+      if (day.month < DateTime.now().month) {
+        return false;
+      } else {
+        if (day.day < DateTime.now().day) {
+          return false;
+        } else {
+          return true;
+        }
+      }
     }
-    return false;
+    return true;
   }
 
   //date choosing pop up
