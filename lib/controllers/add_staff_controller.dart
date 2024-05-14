@@ -12,8 +12,10 @@ import 'package:get/get.dart';
 class AddStaffController extends GetxController{
 
   List<String> departmets = [
-    "ophtalmologie",
-    "cardiologie",
+    "81".tr,
+    "82".tr,
+    "83".tr,
+    "84".tr,
   ];
   String? selecteddepartment;  
   void changetheselected(String? value){

@@ -14,8 +14,10 @@ import 'package:get/get.dart';
 class AddAppointementController extends GetxController {
   //*****************for the drop down logic*********************//
   List<String> departmets = [
-    "ophtalmologie",
-    "cardiologie",
+    "81".tr,
+    "82".tr,
+    "83".tr,
+    "84".tr,
   ];
   String? selecteddepartment;  
   void changetheselected(String? value){
@@ -24,9 +26,21 @@ class AddAppointementController extends GetxController {
   }
 
   List<String> appointkinds = [
-    'surgery',
-    'consultation',
+    "66".tr,
+    "67".tr,
+    "71".tr,
+    "73".tr,
+    "72".tr,
+    "74".tr
   ];
+
+  List<String> appointementkindsforpatient= [
+    "66".tr,
+    "72".tr,
+    "73".tr
+  ];
+
+  
   String? selectedkind;  
   void changetheselectedkind(String? value){
     selectedkind = value;
@@ -104,6 +118,18 @@ class AddAppointementController extends GetxController {
         case 'consultation':
           filtreaftreparse = Filtre.consultation;
           break;
+        case "follow up consultation":
+          filtreaftreparse=Filtre.followUpConsultaion;
+        break;
+        case "medical exam" :
+          filtreaftreparse=Filtre.medicalExam;
+        break;
+        case "surgery follow up":
+          filtreaftreparse=Filtre.surgeryFollowUp;
+        break;
+        case "urgency":
+          filtreaftreparse=Filtre.urgency;
+        break;
       }
 
       Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
@@ -132,7 +158,7 @@ class AddAppointementController extends GetxController {
       Navigator.pop(context);
       CustomAlertDialog.show(
         context: context,
-        message: "you did not entre either the department or the appointmnet filtre", //to translation
+        message: "Some thing is wrong try again", //to translation
         type: AlertType.warning,
         onTap: () {
         Navigator.pop(context);
@@ -175,6 +201,18 @@ class AddAppointementController extends GetxController {
         case 'consultation':
           filtreaftreparse = Filtre.consultation;
           break;
+        case "follow up consultation":
+          filtreaftreparse=Filtre.followUpConsultaion;
+        break;
+        case "medical exam" :
+          filtreaftreparse=Filtre.medicalExam;
+        break;
+        case "surgery follow up":
+          filtreaftreparse=Filtre.surgeryFollowUp;
+        break;
+        case "urgency":
+          filtreaftreparse=Filtre.urgency;
+        break;
       }
 
       Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
@@ -294,6 +332,18 @@ class AddAppointementController extends GetxController {
         case 'consultation':
           filtreaftreparse = Filtre.consultation;
           break;
+        case "follow up consultation":
+          filtreaftreparse=Filtre.followUpConsultaion;
+        break;
+        case "medical exam" :
+          filtreaftreparse=Filtre.medicalExam;
+        break;
+        case "surgery follow up":
+          filtreaftreparse=Filtre.surgeryFollowUp;
+        break;
+        case "urgency":
+          filtreaftreparse=Filtre.urgency;
+        break;
       }
 
       Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
@@ -365,6 +415,18 @@ class AddAppointementController extends GetxController {
         case 'consultation':
           filtreaftreparse = Filtre.consultation;
           break;
+        case "follow up consultation":
+          filtreaftreparse=Filtre.followUpConsultaion;
+        break;
+        case "medical exam" :
+          filtreaftreparse=Filtre.medicalExam;
+        break;
+        case "surgery follow up":
+          filtreaftreparse=Filtre.surgeryFollowUp;
+        break;
+        case "urgency":
+          filtreaftreparse=Filtre.urgency;
+        break;
       }
 
       Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)
@@ -438,6 +500,18 @@ class AddAppointementController extends GetxController {
         case 'consultation':
           filtreaftreparse = Filtre.consultation;
           break;
+        case "follow up consultation":
+          filtreaftreparse=Filtre.followUpConsultaion;
+        break;
+        case "medical exam" :
+          filtreaftreparse=Filtre.medicalExam;
+        break;
+        case "surgery follow up":
+          filtreaftreparse=Filtre.surgeryFollowUp;
+        break;
+        case "urgency":
+          filtreaftreparse=Filtre.urgency;
+        break;
       }
 
       Appointment appointmentcreated = Appointment(date: Timestamp.fromMillisecondsSinceEpoch(DateTime.parse(date).millisecondsSinceEpoch)

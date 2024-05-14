@@ -45,6 +45,19 @@ class Appointment {
     case "surgery":
       filtre = Filtre.surgery;
       break;
+    case "follow up consultation":
+      filtre = Filtre.followUpConsultaion;
+      break;
+    case "medical exam":
+      filtre = Filtre.medicalExam;
+      break;
+    case "surgery follow up":
+      filtre = Filtre.surgeryFollowUp;
+      break;
+    case "urgency":
+      filtre = Filtre.urgency;
+      break;
+    
     default:
   }
   
@@ -73,6 +86,18 @@ class Appointment {
         break;
       case Filtre.surgery:
         appoitmentFiltre="surgery";
+        break;
+      case Filtre.followUpConsultaion:
+        appoitmentFiltre="follow up consultation";
+        break;
+      case Filtre.medicalExam :
+        appoitmentFiltre="medical exam";
+        break;
+      case Filtre.surgeryFollowUp:
+        appoitmentFiltre="surgery follow up";
+        break;
+      case Filtre.urgency:
+        appoitmentFiltre="urgency";
         break;
     }
 

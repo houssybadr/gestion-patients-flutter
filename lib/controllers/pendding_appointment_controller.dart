@@ -123,7 +123,15 @@ Future<QuerySnapshot> getUpcommingAppointmentsNurseVersion(){
       case Filtre.surgery:
         return "images/surgery.png";
       case Filtre.consultation:
-        return "images/consultation.jpeg".tr;
+        return "images/consultation.jpeg";
+      case Filtre.followUpConsultaion:
+        return "images/followupconsultaion.jpg";
+      case Filtre.medicalExam :
+        return "images/medicalexam.jpg";
+      case Filtre.surgeryFollowUp:
+        return "images/followupsurgery.jpeg";
+      case Filtre.urgency:
+        return "images/urgency.png";
     }
   }
 
@@ -133,6 +141,14 @@ Future<QuerySnapshot> getUpcommingAppointmentsNurseVersion(){
         return "66".tr;
       case Filtre.surgery:
         return "67".tr;
+      case Filtre.followUpConsultaion:
+        return "71".tr;
+      case Filtre.medicalExam :
+        return "73".tr;
+      case Filtre.surgeryFollowUp:
+        return "74".tr;
+      case Filtre.urgency:
+        return "72".tr;
     }
   }
   

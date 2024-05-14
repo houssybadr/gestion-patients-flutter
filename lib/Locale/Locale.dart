@@ -99,6 +99,15 @@ class myLocale implements Translations {
       "70":"التقرير",
       "Please choose a department" :"الرجاء اختيار قسم",
        "Please choose the appointment kind":"يرجى اختيار نوع الموعد",
+      "71":"استشارةالتتبع",
+      "72":"طوارء",
+      "73":"فحص طبي",
+      "74":"ما بعد الجراحة",
+      "80":"اختر اليوم",
+      "81":"طب العيون",
+      "82":"طب القلب",
+      "83":"طب النساء والتوليد",
+      "84":"طب الأعصاب"
     },
 
     "en": {
@@ -196,7 +205,16 @@ class myLocale implements Translations {
       "69":"Today's appointments",
       "70":"Report",
       "Please choose a department":"Please choose a department",
-       "Please choose the appointment kind": "Please choose the appointment kind",
+       "Please choose the appointment kind": "Please choose the appointment kind", 
+      "71":"follow up consultation",
+      "72":"urgency",
+      "73":"medical exam",
+      "74":"surgery follow up",
+      "80":"choose date",
+      "81":"ophtalmology",
+      "82":"cardiology",
+      "83":"Gynecology",
+      "84":"Neurology"
     },
 
     'fr': {
@@ -295,6 +313,15 @@ class myLocale implements Translations {
       "70":"Raport",
       "Please choose a department": "Veuillez choisir un département",
        "Please choose the appointment kind":"Veuillez choisir le type de rendez-vous",
+      "71":"Consultation de suivi",
+      "72":"urgence",
+      "73":"Examen médical",
+      "74":"Suivi post opératoire",
+      "80":"choisi la date",
+      "81":" Ophtalmologie",
+      "82":"Cardiologie",
+      "83":"Gynécologie",
+      "84":"Neurologie"
     }
 
   };

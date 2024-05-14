@@ -176,12 +176,19 @@ class AddAppointementScreen extends GetView {
                         isDense: true,
                         hint:  Text("Please choose the appointment kind".tr), // translation
                         value: addappcontr2.selectedkind,
-                        items: addappcontr2.appointkinds.map((kind) {
-                          return DropdownMenuItem(
-                            value: kind,
-                            child: Text(kind),
-                          );
-                        }).toList(),
+                        items: !Get.find<SessionVariablesController>().isPatient()
+                          ?addappcontr2.appointkinds.map((kind) {
+                            return DropdownMenuItem(
+                              value: kind,
+                              child: Text(kind),
+                            );
+                          }).toList()
+                          :addappcontr2.appointementkindsforpatient.map((kind) {
+                            return DropdownMenuItem(
+                              value: kind,
+                              child: Text(kind),
+                            );
+                          }).toList(),
                         onChanged: (newvalue) {
                           addappcontr2.changetheselectedkind(newvalue);
                         },
@@ -304,12 +311,19 @@ class AddAppointementScreen extends GetView {
                                     isDense: true,
                                     hint:  Text("Please choose the appointment kind".tr), // translation
                                     value: addappcontr2.selectedkind,
-                                    items: addappcontr2.appointkinds.map((kind) {
-                                      return DropdownMenuItem(
-                                        value: kind,
-                                        child: Text(kind),
-                                      );
-                                    }).toList(),
+                                    items: !Get.find<SessionVariablesController>().isPatient()
+                                          ?addappcontr2.appointkinds.map((kind) {
+                                            return DropdownMenuItem(
+                                              value: kind,
+                                              child: Text(kind),
+                                            );
+                                          }).toList()
+                                          :addappcontr2.appointementkindsforpatient.map((kind) {
+                                            return DropdownMenuItem(
+                                              value: kind,
+                                              child: Text(kind),
+                                            );
+                                          }).toList(),
                                     onChanged: (newvalue) {
                                       addappcontr2.changetheselectedkind(newvalue);
                                     },

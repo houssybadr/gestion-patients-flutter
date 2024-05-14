@@ -204,7 +204,7 @@ class CustomTextField extends StatelessWidget {
                 color: Theme.of(context).colorScheme.onPrimary,
               ),
               decoration: InputDecoration(
-                  labelText: "Appointment date".tr,
+                  labelText: "80".tr,
                   prefixIcon: const Icon(Icons.calendar_month_sharp)),
               onTap: () {
                 textfieldcont.choosedatefromcalendar(context, controller);
