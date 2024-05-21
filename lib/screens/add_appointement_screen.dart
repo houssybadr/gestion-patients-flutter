@@ -146,7 +146,13 @@ class AddAppointementScreen extends GetView {
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton(
                         hint:  Text("Please choose a department".tr), // translation
-                        value: addappcontr.selecteddepartment,
+                        value: (addappcontr.selecteddepartment=="ophtalmologie")
+                          ?'81'.tr
+                          :(addappcontr.selecteddepartment=="cardiologie")
+                            ?'82'.tr
+                            :(addappcontr.selecteddepartment=="gynécologie")
+                              ?'83'.tr
+                              :'84'.tr,
                         items: addappcontr.departmets.map((dep) {
                           return DropdownMenuItem(
                             value: dep,

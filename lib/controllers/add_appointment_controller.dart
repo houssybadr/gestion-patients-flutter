@@ -19,9 +19,20 @@ class AddAppointementController extends GetxController {
     "83".tr,
     "84".tr,
   ];
+  
   String? selecteddepartment;  
   void changetheselected(String? value){
-    selecteddepartment = value;
+    final String value2=value!.toLowerCase().trim();
+    if(value2=="ophtalmology" || value2=="ophtalmologie" || value2=="طب العيون"){
+      selecteddepartment="ophtalmologie";
+    }else if(value2=="gynécologie" || value2=="gynecology" || value2=="طب النساء والتوليد"){
+      selecteddepartment="gynécologie";
+    }else if(value2=="cardiology" || value2=="cardiologie" || value2=="طب القلب"){
+      selecteddepartment="cardiologie";
+    }else if(value2=="neurologie" || value2=="neurology" || value2=="طب الأعصاب"){
+      selecteddepartment="neurologie";
+    }
+    printError(info: selecteddepartment!);
     update();
   }
 

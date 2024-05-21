@@ -859,6 +859,7 @@ child:Row(
                       ),
                     );
                   } else if (snapshot.hasError) {
+                    printError(info: '${snapshot.error}');
                     return Text('Error: ${snapshot.error}');
                   } else if (snapshot.data!.docs.isEmpty) {
                     return Center(

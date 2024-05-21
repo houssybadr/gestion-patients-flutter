@@ -211,8 +211,8 @@ class myLocale implements Translations {
       "73":"medical exam",
       "74":"surgery follow up",
       "80":"choose date",
-      "81":"ophtalmology",
-      "82":"cardiology",
+      "81":"Ophtalmology",
+      "82":"Cardiology",
       "83":"Gynecology",
       "84":"Neurology"
     },
@@ -318,10 +318,10 @@ class myLocale implements Translations {
       "73":"Examen médical",
       "74":"Suivi post opératoire",
       "80":"choisi la date",
-      "81":" Ophtalmologie",
-      "82":"Cardiologie",
-      "83":"Gynécologie",
-      "84":"Neurologie"
+      "81": "Ophtalmologie",
+      "82": "Cardiologie",
+      "83": "Gynécologie",
+      "84": "Neurologie"
     }
 
   };
