@@ -279,29 +279,35 @@ class AddAppointementScreen extends GetView {
                         /***************************/
                         (appointmnetId == null && patientID == null) && !Get.find<SessionVariablesController>().isDoctor()
                         ? GetBuilder<AddAppointementController>(
-                            builder: (addappcontr) {
-                              return InputDecorator(
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
-                                ),
-                                child: DropdownButtonHideUnderline(
-                                  child: DropdownButton(
-                                    hint:    Text("Please choose a department".tr), // translation
-                                    value: addappcontr.selecteddepartment,
-                                    items: addappcontr.departmets.map((dep) {
-                                      return DropdownMenuItem(
-                                        value: dep,
-                                        child: Text(dep),
-                                      );
-                                    }).toList(),
-                                    onChanged: (newvalue) {
-                                      addappcontr.changetheselected(newvalue);
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                          )
+                builder: (addappcontr) {
+                  return InputDecorator(
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton(
+                        hint:  Text("Please choose a department".tr), // translation
+                        value: (addappcontr.selecteddepartment=="ophtalmologie")
+                          ?'81'.tr
+                          :(addappcontr.selecteddepartment=="cardiologie")
+                            ?'82'.tr
+                            :(addappcontr.selecteddepartment=="gynécologie")
+                              ?'83'.tr
+                              :'84'.tr,
+                        items: addappcontr.departmets.map((dep) {
+                          return DropdownMenuItem(
+                            value: dep,
+                            child: Text(dep),
+                          );
+                        }).toList(),
+                        onChanged: (newvalue) {
+                          addappcontr.changetheselected(newvalue);
+                        },
+                      ),
+                    ),
+                  );
+                },
+              )
                         : SizedBox(height: 0),
                         /***************************/
                         SizedBox(height: 20),
