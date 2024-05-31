@@ -62,20 +62,7 @@ class AddAppointementController extends GetxController {
   //if you have some date that you want to obscure
 
   bool decideWhichDayToEnable(DateTime day) {
-    if (day.year < DateTime.now().year) {
-      false;
-    } else {
-      if (day.month < DateTime.now().month) {
-        return false;
-      } else {
-        if (day.day < DateTime.now().day) {
-          return false;
-        } else {
-          return true;
-        }
-      }
-    }
-    return true;
+    return DateTime.now().isAtSameMomentAs(day) || DateTime.now().isBefore(day);
   }
 
   //date choosing pop up
